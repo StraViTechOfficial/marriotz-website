@@ -10,10 +10,10 @@ New website for Marriotz Electromech & Engineering Projects (MEEP), a turnkey el
 | Path | Holds |
 |---|---|
 | `docs/status.md` | Where we are. The lead keeps it current |
-| `docs/plan.md` | Pages, sections, the three scenes |
-| `docs/roadmap.md` | Phases, gates, why the work is split this way |
-| `docs/agents.md` | Who builds what, file ownership, each agent's brief |
-| `docs/build-guide.md` | Shared parts, wording, photos, checking. Every builder reads it |
+| `docs/plan.md` | Old plan, superseded by `DESIGN.md`. Its page list and client-to-confirm list still hold |
+| `docs/roadmap.md` | Old plan, superseded |
+| `docs/agents.md` | Old plan, superseded |
+| `docs/build-guide.md` | Wording table and photo warnings still hold; the rest is superseded |
 | `docs/decisions.md` | Settled, proposed and rejected |
 | `docs/handoff/` | Builders' notes |
 | `DESIGN.md` | What the founder wants, the look, the moving elements, the section order |
