@@ -16,6 +16,7 @@ Settled points. Do not ask them again. Change one only when the founder does.
 
 | F9 | Use real photographs wherever a section needs one; no blank areas. Any relevant image may stand in for now, from the client's site or elsewhere. The founder will replace them before launch |
 | F10 | Plan, look, three builders and local git (P1 to P7) approved |
+| F11 | First Home rejected in full. Restart from five references, section by section, desktop then phone, with parallax scrolling and no drawn 3D-looking scene. Overrides F2, F10 and P1 to P4 wherever they conflict |
 
 ## Proposed by the lead, approved by the founder (F10)
 | # | Proposal | Why |

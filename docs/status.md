@@ -3,34 +3,22 @@
 Replace this file's contents as work moves. Never append history.
 
 **Updated:** 17 December 2026
-**Phase:** 1, built, **waiting for the founder's approval of the look.** Home went further than Phase 1 asked: the founder wanted real photographs and no blank areas (decision F9), so every section of Home exists.
-**Running now:** the dev server on http://localhost:8090 (`npm run dev` if it is down). No agents.
+**Phase:** restart of the design. **The founder rejected the whole first Home** (UI, UX, opening, navbar, calls to action, images, responsiveness, the drawn line scene). Do not build on it or defend it. It stays in git at `2e2cb38` only so nothing is lost.
 
-## Next
-1. Founder looks at Home. Fix what they say.
-2. On approval, Phase 2 (`docs/roadmap.md`): lift Home's parts into shared parts, fill `docs/build-guide.md` section 3, then start the three builders.
+## How we work now (founder's word)
+1. Agree five reference sites from this trade.
+2. Design **section by section**, not page by page: desktop first, then phone. The founder approves each section before the next.
+3. Scroll effect wanted: **parallax**. No drawn or 3D-looking scene.
+4. StraViTech's own sites are the quality bar.
+5. Judge the work in a real browser: Claude in Chrome, browser "MUIZ WORKING" only.
 
 ## Waiting on the founder
-| # | Question | Recommended |
-|---|---|---|
-| 1 | Is the look right? | |
-| 2 | After the 132 kV line, should the route stay as the four photographs, or be drawn as six more scroll stops? | Keep the photographs |
+- Claude in Chrome was not connected in this session. Connect it.
+- Which references to follow. Proposed: Giga Energy, EPEC Group, IKE Electric, Powersystems UK, Vikran Engineering. Picked from page code and research notes, **not yet looked at on screen**.
 
-## What exists
-| Thing | Where |
-|---|---|
-| Home, all sections | `src/app/page.tsx`, `src/components/home/` |
-| Drawn line, true perspective, from the figures in `research/04` | `npm run draw` runs `tools/draw/power.ts`, using `src/components/drawing/` |
-| Photos and where each came from | `src/content/photos.ts`; made by `node tools/photos.mjs` |
-| Type and colour specimen | `/specimen` |
+## Next
+1. Read `research/07-business.md`: what the firm sells, to whom, how a job runs, what the site must say in what order.
+2. Once Chrome is connected: walk the references, the StraViTech sites and the rejected Home. Then rewrite `DESIGN.md` (sections 2, 3 and 5 no longer hold).
+3. Design section 1, navbar and hero, for the factory or plant head. Show it on desktop, then phone.
 
-Not started: the other 16 pages and the 404. Links to them lead to a plain "not found" for now.
-
-## Known gaps
-- The enquiry form does not send, and says so.
-- Scene 1 has no progress mark or skip link yet; both come with the scene frame in Phase 2.
-- Most client photos are 500 px wide. Ask Marriotz for the originals.
-- The lead scored Home about 1.5 on the slop scale; nobody else has reviewed it.
-
-## Told to the founder, outside the build
-Marriotz's current enquiry form appears to send nowhere, judging by its code. Worth telling the client now.
+No builders start. No other page starts.

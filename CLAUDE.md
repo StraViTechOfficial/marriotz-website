@@ -18,7 +18,7 @@ New website for Marriotz Electromech & Engineering Projects (MEEP), a turnkey el
 | `docs/decisions.md` | Settled, proposed and rejected |
 | `docs/handoff/` | Builders' notes |
 | `DESIGN.md` | Look, scroll rules, slop reject list, the gate |
-| `research/` | Six reports. `04` before drawing equipment, `03` before writing about approvals, `06` for the project table |
+| `research/` | Seven reports. `07` (the business) before planning any section. `04` before drawing equipment, `03` before writing about approvals, `06` for the project table |
 | `source/` | The old site's pages, text and photos |
 | `tools/shot.cjs` | Screenshots |
 
