@@ -1,0 +1,25 @@
+{
+  "name": "marriotz-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "draw": "node tools/draw/power.ts",
+    "dev": "next dev -p 8090",
+    "build": "next build",
+    "start": "next start -p 8090",
+    "types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}

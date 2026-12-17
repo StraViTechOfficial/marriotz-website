@@ -1,0 +1,34 @@
+/* Every value on the site comes from here. Reasons are in DESIGN.md sections 2 to 4. */
+:root {
+  /* Enamel: the painted steel of HT and LT panels */
+  --enamel: #e6e7e3;
+  --enamel-light: #f3f3f0;
+  --enamel-deep: #c9ccc6;
+  --ink: #1d211f;
+  --ink-soft: #4a504c;
+
+  /* MEEP amber: logo and the one main action, always with ink on it */
+  --amber: #fca80c;
+  --amber-press: #e69500;
+
+  /* Conductors: grey when dead, phase colours only when live */
+  --dead: #8a908b;
+  --phase-r: #c8322b;
+  --phase-y: #e0a100;
+  --phase-b: #1f5fa8;
+
+  --sky: #dfe5e3; /* behind the landscape; flat, never a gradient */
+
+  --display: var(--font-anek), "Arial Narrow", sans-serif;
+  --text: var(--font-hind), Arial, sans-serif;
+  --size-body: 1.125rem;
+  --size-small: 1rem;
+  --size-h2: clamp(1.75rem, 2.4vw, 2.25rem);
+  --size-title: clamp(2.125rem, 4.2vw, 3.75rem); /* section headings */
+  --size-opening: max(2.875rem, min(6.6vw, 12svh)); /* follows the picture's height as well as the width */
+  --size-reading: clamp(3.5rem, 6vw, 5.5rem);
+
+  --gutter: clamp(1.25rem, 4.4vw, 4rem);
+  --header: 4.5rem;
+  --radius-control: 2px;
+}

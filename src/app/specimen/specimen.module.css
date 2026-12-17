@@ -1,0 +1,9 @@
+.page { padding: 3rem var(--gutter) 4rem; }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 3rem 5rem; }
+.sample h2 { margin: 1rem 0 1.5rem; font-size: clamp(2.875rem, 5.2vw, 4.75rem); font-stretch: 88%; font-weight: 700; line-height: 0.96; letter-spacing: -0.015em; }
+.reading { font: 700 var(--size-reading) / 1 var(--display); font-stretch: 120%; letter-spacing: -0.02em; }
+.sample h3 { margin: 1.5rem 0 0.75rem; font-size: var(--size-h2); line-height: 1.08; }
+.sample table { width: 100%; margin-top: 1.5rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.sample th, .sample td { padding: 0.6rem 1rem 0.6rem 0; border-bottom: 1px solid var(--enamel-deep); text-align: left; }
+.colours { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 3rem; list-style: none; font-size: var(--size-small); }
+.colours span { display: block; width: 7rem; height: 4.5rem; margin-bottom: 0.5rem; }
