@@ -3,9 +3,8 @@
 New website for Marriotz Electromech & Engineering Projects (MEEP), a turnkey electrical contractor in Pune. Built by StraViTech in Next.js. The old site, marriotz.com, is a source of content and business facts only, never of design.
 
 ## Session start
-1. Read `docs/status.md`: the phase, what is running, what is next.
-2. Read `DESIGN.md`, `docs/plan.md` and `docs/roadmap.md`.
-3. Say in two or three lines where we are and what comes next, then continue. Settled points are in `docs/decisions.md`; do not ask them again.
+1. Read `docs/status.md`, then what it lists under "Read".
+2. Say in two or three lines where we are and what comes next, then continue. Settled points are in `docs/decisions.md`; do not ask them again.
 
 ## File map
 | Path | Holds |
@@ -17,22 +16,24 @@ New website for Marriotz Electromech & Engineering Projects (MEEP), a turnkey el
 | `docs/build-guide.md` | Shared parts, wording, photos, checking. Every builder reads it |
 | `docs/decisions.md` | Settled, proposed and rejected |
 | `docs/handoff/` | Builders' notes |
-| `DESIGN.md` | Look, scroll rules, slop reject list, the gate |
-| `research/` | Seven reports. `07` (the business) before planning any section. `04` before drawing equipment, `03` before writing about approvals, `06` for the project table |
+| `DESIGN.md` | What the founder wants, the look, the moving elements, the section order |
+| `research/` | Eight reports and `captures/`. `08` (rivals on screen) and `07` (the business) before planning any section. `04` before drawing equipment, `03` before writing about approvals, `06` for the project table |
 | `source/` | The old site's pages, text and photos |
 | `tools/shot.cjs` | Screenshots |
 
 `research/` and `source/` are internal. `research/` holds blunt notes about the client. Never publish, quote or send it, and never push either folder to a remote.
 
 ## Working with agents
-The main session is the lead: it makes the shared parts, builds Home, and checks every page. Builders start only after the founder approves the first screen and the shared parts exist. Give each builder its brief from `docs/agents.md` and the paths to read; do not retype the documents. Update `docs/status.md` whenever a phase, page or agent changes state.
+The main session designs and builds, one section at a time. No builder agents until the founder has approved the look.
 
 ## Founder's rulings
 - **First draft uses the client's content as it stands** on marriotz.com: names, projects, numbers, services, team, testimonials. Do not hold the draft back over mismatches. 60+ team members means the 18 named people plus field workers.
 - **No AI slop at all.** The page must not read as an AI draft.
-- **Three scroll scenes, never for the sake of it.** Each one conveys its content through the scrolling.
+- **A normal business website that looks cool. No storytelling, no drawn or 3D-looking scenes.** Two or three moving things in all: a turning windmill, solar, electricity in the substation. Parallax or continuous animation.
+- **For all customers,** not one kind of buyer.
+- **Section by section,** desktop then phone. He approves each before the next.
+- **Real photographs, no blank areas.** Any relevant image may stand in for now.
 - **References are references.** Do not copy the look or effects of mohammedadilsyed.vercel.app.
-- **The plan is played back and approved before building.**
 
 ## Working rules
 1. Plan a section (its job, its form, its real content) before coding it. Then build it, look at it, score it, fix it.
@@ -47,6 +48,6 @@ The main session is the lead: it makes the shared parts, builds Home, and checks
 
 ## Technical ground rules
 - Next.js App Router, TypeScript, plain CSS with tokens and CSS Modules. No Tailwind, no UI kit, no smooth-scroll library.
-- GSAP ScrollTrigger for scrubbing only. Hold scenes with CSS `position: sticky`, never GSAP `pin`. Use `svh`, never `dvh`, for scene heights.
-- Every page is complete HTML before JavaScript. With reduced motion or no JS, each scene shows finished drawings with all its text.
+- GSAP ScrollTrigger for parallax; CSS for continuous motion. Move only `transform` and `opacity`. Use `svh`, never `dvh`.
+- Every page is complete HTML before JavaScript, and still readable with reduced motion.
 - Check at 1440, 1024, 768 and 375 px, with reduced motion and with JS off.
