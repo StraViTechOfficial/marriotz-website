@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "draw": "node tools/draw/power.ts",
     "dev": "next dev -p 8090",
     "build": "next build",
     "start": "next start -p 8090",
@@ -17,9 +16,14 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "topojson-server": "^3.0.1",
+    "topojson-simplify": "^3.0.3",
     "typescript": "^7.0.2"
   }
 }

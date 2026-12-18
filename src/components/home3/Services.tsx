@@ -1,0 +1,65 @@
+import Image from "next/image";
+import Link from "next/link";
+import { SERVICES } from "@/content/m/services";
+import { projectsFor } from "@/content/m/projects";
+import sh from "./shared.module.css";
+import s from "./Services.module.css";
+
+// Photo per card, with a caption that says only what is known about it (src/content/photos.ts).
+const PHOTO: Record<string, { src: string; caption: string }> = {
+  "turnkey-electrical-projects": { src: "/photos/cable-tray.jpg", caption: "HT/LT cabling on tray, Capgemini, Hinjewadi" },
+  "ehv-substations-and-lines": { src: "/photos/switchyard.jpg", caption: "Outdoor switchyard: gantries, isolators and breakers" },
+  "panels-bus-duct-automation": { src: "/photos/bus-duct.jpg", caption: "LT panels with bus duct overhead" },
+  "approvals-and-liaisoning": { src: "/photos/iljin-gate.jpg", caption: "A new substation's gate on the day of charging, Iljin, Kesurdi MIDC" },
+};
+const total = String(SERVICES.length).padStart(2, "0");
+
+// Home 4. The four service groups as cards that stack as you scroll (CSS sticky). Each fact is said once: a header
+// row with the index and link; the title, the six things the service includes, who it is for (and, for approvals,
+// the authorities); a captioned photo and the count of related projects, which opens the map filtered to that work.
+export function Services() {
+  return (
+    <section className={`${sh.paper} ${sh.pad}`} aria-labelledby="services-title">
+      <div className="wrap">
+        <div className={s.head}>
+          <h2 id="services-title" className={sh.h2}>Services for industry, utilities and buildings</h2>
+          <div className={s.side2}>
+            <p className={sh.lead}>Four groups of work under one contract: design, approvals, supply, erection, testing and charging.</p>
+            <Link href="/services" className={s.ruleLink}>All services <span aria-hidden="true">→</span></Link>
+          </div>
+        </div>
+        <ol className={s.stack}>
+          {SERVICES.map((sv, i) => {
+            const ph = PHOTO[sv.slug] ?? { src: sv.photo, caption: "" };
+            const related = projectsFor(sv.slug).length;
+            return (
+              <li key={sv.slug} id={`service-${sv.slug}`} className={s.card} style={{ ["--i" as string]: i } as React.CSSProperties}>
+                <div className={s.bar}>
+                  <span className={s.n}>{sv.n} / {total}</span>
+                  <Link href={`/services/${sv.slug}`} className={s.more}>See the service<span aria-hidden="true">→</span></Link>
+                </div>
+                <div className={s.text}>
+                  <h3><Link href={`/services/${sv.slug}`}>{sv.title}</Link></h3>
+                  <ul className={s.points}>{sv.capabilities.map((c) => <li key={c}>{c}</li>)}</ul>
+                  <dl className={s.meta}>
+                    <div><dt>For</dt><dd>{sv.sectors.join(" · ")}</dd></div>
+                    {sv.facts.filter((f) => f.k === "Authorities").map((f) => <div key={f.k}><dt>With</dt><dd>{f.v}</dd></div>)}
+                  </dl>
+                </div>
+                <figure className={s.side}>
+                  <div className={s.photo}>
+                    <Image src={ph.src} alt="" fill sizes="(max-width: 860px) 100vw, 40vw" />
+                    {ph.caption ? <figcaption>{ph.caption}</figcaption> : null}
+                  </div>
+                  <Link href={`/?work=${sv.slug}#project-map`} className={s.related}>
+                    <span>Related projects</span><b>{related}</b><span aria-hidden="true">→</span>
+                  </Link>
+                </figure>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}

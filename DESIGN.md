@@ -1,5 +1,7 @@
 # Marriotz design rules
 
+> **Superseded on 17 December 2026 by `docs/plan.md`,** except section 6 (standing rules). Colours: charcoal, white and MEEP amber still stand.
+
 **Status:** rewritten 17 December 2026 after the founder rejected the first Home. Sections 1, 2 and 6 are his word. Sections 3 to 5 are proposals he approves section by section.
 Evidence: `research/08-rival-review.md` and the pictures in `research/captures/`.
 
@@ -50,3 +52,15 @@ Everything else: short, quiet entrances and hover states at most. Blades are a s
 - Avoid the AI-template look: pills and small capitals above every heading, coloured words in headings, rows of identical icon cards, glow, popups, loading screens.
 - Electrical drawings and lines must be right: an engineer will look.
 - Works at 1440, 1024, 768 and 375 px, with no sideways scroll. Motion stops for people who ask for reduced motion. Text readable on photos. Touch targets 44 px.
+
+### Added 18 Dec 2026 from the Home v3.1 review (R1 to R6) and later rulings that day
+- **R1 Purpose, not surface.** Take what a reference's pattern is for and build it from our content. Never carry a template's signature marks (bracket labels, `(01)` numbers, monogram squares).
+- **R2 Trade terms.** Plain means clear, not childish: load study, SLD, Electrical Inspector, energisation, LILO, bay extension.
+- **R3 Every element has a job.** It informs or it does something. Decoration carries no text. No stat boxes beside things that already say the number.
+- **R4 Scroll picks, the clock plays.** Scroll position chooses the step; the change plays on its own clock, smoothly, forward only. Never tie a drawing 1:1 to the scroll.
+- **R5 Re-read the rulings** in `docs/decisions.md` before building a section.
+- **R6 No slogans as headlines.** A headline says what the company does or what the section shows.
+- **Say each fact once.** If a title, list or caption already says it, nothing else on the section repeats it: no label over a heading that says the same, no index that copies the cards below, no summary that lists the list.
+- **No scroll snap, no scroll hijacking** on vertical scroll (it rocks on a trackpad). Sideways snap inside a card rail is fine.
+- **Maps are true top views** (Mercator, north up), made by `tools/make-map.mjs`; never squashed or tilted.
+- **2D only.** No WebGL, no 3D models, no blur.

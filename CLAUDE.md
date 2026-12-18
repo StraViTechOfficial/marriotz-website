@@ -10,13 +10,14 @@ New website for Marriotz Electromech & Engineering Projects (MEEP), a turnkey el
 | Path | Holds |
 |---|---|
 | `docs/status.md` | Where we are. The lead keeps it current |
-| `docs/plan.md` | Old plan, superseded by `DESIGN.md`. Its page list and client-to-confirm list still hold |
+| `docs/plan.md` | **The plan.** Home's 11 sections, references, video, map |
+| `docs/brief.md` | What Marriotz does: services, projects by district, contact |
 | `docs/roadmap.md` | Old plan, superseded |
 | `docs/agents.md` | Old plan, superseded |
 | `docs/build-guide.md` | Wording table and photo warnings still hold; the rest is superseded |
 | `docs/decisions.md` | Settled, proposed and rejected |
 | `docs/handoff/` | Builders' notes |
-| `DESIGN.md` | What the founder wants, the look, the moving elements, the section order |
+| `DESIGN.md` | Only section 6, standing rules, still holds |
 | `research/` | Eight reports and `captures/`. `08` (rivals on screen) and `07` (the business) before planning any section. `04` before drawing equipment, `03` before writing about approvals, `06` for the project table |
 | `source/` | The old site's pages, text and photos |
 | `tools/shot.cjs` | Screenshots |
@@ -29,7 +30,7 @@ The main session designs and builds, one section at a time. No builder agents un
 ## Founder's rulings
 - **First draft uses the client's content as it stands** on marriotz.com: names, projects, numbers, services, team, testimonials. Do not hold the draft back over mismatches. 60+ team members means the 18 named people plus field workers.
 - **No AI slop at all.** The page must not read as an AI draft.
-- **A normal business website that looks cool. No storytelling, no drawn or 3D-looking scenes.** Two or three moving things in all: a turning windmill, solar, electricity in the substation. Parallax or continuous animation.
+- **A normal, professional business website. No storytelling, no drawn or 3D-looking scenes.** Follow basegrid.webflow.io and kontrek.webflow.io for layout and animation, with our content and code (`docs/plan.md`). Hero has a background video.
 - **For all customers,** not one kind of buyer.
 - **Section by section,** desktop then phone. He approves each before the next.
 - **Real photographs, no blank areas.** Any relevant image may stand in for now.
@@ -50,4 +51,4 @@ The main session designs and builds, one section at a time. No builder agents un
 - Next.js App Router, TypeScript, plain CSS with tokens and CSS Modules. No Tailwind, no UI kit, no smooth-scroll library.
 - GSAP ScrollTrigger for parallax; CSS for continuous motion. Move only `transform` and `opacity`. Use `svh`, never `dvh`.
 - Every page is complete HTML before JavaScript, and still readable with reduced motion.
-- Check at 1440, 1024, 768 and 375 px, with reduced motion and with JS off.
+- Check at 1345 x 600 first (the founder's real window), then 1440, 1024, 768 and 375 px, with reduced motion and with JS off.

@@ -1,74 +1,62 @@
-# Site plan
+# Plan: the Home page
 
-Progress is in `docs/status.md`. The order of work is in `docs/roadmap.md`.
+Agreed by the founder on 17 December 2026. This replaces the old plan in full (it is in git at `bc98c5d`).
+Progress is in `docs/status.md`. All content comes from `docs/brief.md`.
 
-**Subject:** Marriotz takes power from the 132 kV line to the last socket, with the approvals.
-**Reader:** a plant or project head, a developer, or a larger contractor, checking whether this firm can do the job.
-**Action:** send a drawing or a load requirement, or call.
+**Goal:** a professional electrical contractor's website, with the look and motion of two references and Marriotz's own content.
+**Done when:** all 11 sections are built and approved one by one, on desktop and phone.
 
-## Pages (17, plus a 404)
-Home · Services · five service pages · Projects · six project pages · About · Contact · Privacy
-Menu: Services, Projects, Approvals, About, Contact.
-
-## Home
-| # | Section | Job | Form |
-|---|---|---|---|
-| 1 | Opening | Say what they do, at what voltage, where | Headline over a full-width photograph of the switchyard |
-| 2 | Follow the power (scene 1) | Show one firm covers the whole route | Held drawing. Stop 1, the 132 kV line, is built |
-| 2b | Down to 230 volts | The rest of the route, in photographs | Four photos stepping down the page as the voltage falls. Built; whether it replaces drawn stops 2 to 7 is the founder's choice |
-| 3 | Six projects | Evidence | Iljin large, five as rows with kV, capacity, place |
-| 4 | Approvals | Show who does what | Plain table: Marriotz, the authority, you |
-| 5 | Zurich Infra on the 132 kV tower line | One client's word | One large quote, almost empty section |
-| 6 | The firm | Show the people and size | Founder, 15+ years, 46+ projects, 60+ people, in sentences |
-| 7 | Clients | Recognition | Still set of logos |
-| 8 | Send your drawing | Enquiry | Short form beside phone, email and address |
-
-## Services
-Overview: the five families placed on a voltage ladder from 132 kV to 230 V.
-
-| Page | Covers | Sections |
+## References
+| Use | Site | Saved strip in `research/captures/picked/` |
 |---|---|---|
-| Substations and lines | EHV substations, lines, LILO, bay extensions | Opening; scene 2; what we build (ratings table); projects at this voltage; questions; enquiry |
-| HT equipment | VCB panels, RMU, metering kiosk, transformers, capacitor banks, relay and metering panels | Opening photo; equipment with ratings; where each sits (still diagram); projects; questions; enquiry |
-| Cables, bus ducts and panels | HT/LT cable, trays, bus duct, PCC, MCC, PLC, SCADA, control desks | Opening photo; a cable trench in section (still); panel types compared; projects; enquiry |
-| Building electrical and solar | Internal and external electrification, lighting, earthing, lightning protection, solar | Opening; scene 3; by building type; projects; questions; enquiry |
-| Approvals and charging | Load sanction, plan approval, inspection, charging permission | Opening; steps in order; who does what; documents needed; projects with approvals; questions; enquiry |
+| Layout and animation | https://basegrid.webflow.io | `basegrid.jpg` |
+| Layout and animation | https://kontrek.webflow.io | `kontrek.jpg` |
+| Electrical feel: the founder liked it better than the other electrical sites | https://www.oconnellelectric.com | `oconnell.jpg` |
+| Section order only | https://www.jpr.com.au | `jpr.jpg` |
 
-## Projects
-- List: all projects in one table, filtered by voltage, sector and whether approvals were included. Completed and ongoing.
-- Six pages: Iljin, Nipro, White Hills, Khed SEZ, DC&T, MSEDCL Rastapeth. Each: facts, what was needed, what was done, equipment, photos, related service.
+Follow the references' layout, spacing, type sizes and motion closely, with our own code. Do not take their code, photos, text or logos. Open the live page before each section: strips do not show motion.
+The founder did not want the look of the five large companies (Quanta, VINCI, L&T, Kinden, Elecnor).
 
-## About
-What the firm does; the founder; management and engineers; site team by role; what clients say (the remaining testimonials); office.
+## Sections
+"His word" is what the founder asked for. "Proposed" is mine: he may change it when the section comes up.
 
-## Contact
-Form (name and phone required; place, requirement, load and file optional), phone, WhatsApp, email, office map link.
-
-## The three scenes
-
-### 1. Follow the power: Home. Scrolling is distance
-**Conveys:** one firm works at every point between the grid and the socket. Every stop names the work and a real project.
-
-| Stop | Reading | Work | Project |
+| # | Section | His word | Proposed |
 |---|---|---|---|
-| Transmission line | 132 kV | Tower lines | Nipro |
-| Line looped into the site | 132 kV | LILO, bay extension | Iljin |
-| Substation and transformer | 132 to 22 kV | Substation building | Khed SEZ (33/11 kV, 20 MVA) |
-| Switchgear and buried cable | 22 kV | VCB panels, HT cable | White Hills |
-| RMU and transformer | 22 kV to 433 V | RMU, distribution transformer | DC&T (11 kV, 2000 kVA) |
-| Bus duct and panel | 433 V | 6300 A bus duct, LT panels | White Hills or Orbittal |
-| Distribution board and light | 230 V | Internal electrification | Capgemini, Hyatt |
+| 1 | Navbar | Proper, very professional | Kontrek: solid dark bar, small logo, links in the centre, amber quote button |
+| 2 | Hero | A video running in the background, with text that properly conveys what Marriotz does | BaseGrid's text block: headline, one line and buttons together on the left, centred in height |
+| 3 | Figures and client logos | A continuous marquee, "trusted by" | Logos run in the marquee. The four figures stand still beside or above it, so they can be read |
+| 4 | About | Proper image and layout, like BaseGrid and Kontrek | BaseGrid: large photo with short text |
+| 5 | Services | As suggested | BaseGrid: large cards that stack on scroll |
+| 6 | Industries we serve | As suggested | Photo tiles |
+| 7 | Projects | As suggested, named by kV and MVA | Cards with photo, client, kV or MVA, place |
+| 8 | Where we have worked | Map of India, heat map or better. Clicking a place or project opens that project | See "The map" below. Its position after Projects is mine |
+| 9 | How we work | As suggested | Approvals, build, switch-on. Kontrek's plan, build, deliver block |
+| 10 | Testimonials | As suggested; he liked how the templates show these | BaseGrid: heading stays in the centre, quotes move past on both sides |
+| 11 | Contact and footer | As suggested | Form, phone, WhatsApp, address, large name |
 
-Moves: hills slow, line and towers faster, equipment at normal speed, foreground fastest. The phase colours follow the reader. The reading falls.
-Print each project's own voltage where it differs from the drawing. Check each project's stated scope before tying it to a stop: the Iljin text does not use the word LILO.
+The map needs a page for each project, so simple project pages are part of this work.
 
-### 2. Bare plot to live substation: Substations page. Scrolling is time
-**Conveys:** building and approvals run together, and a finished yard stays dead until the charging permission arrives.
-View fixed. Survey, foundations and earth mat, gantries, equipment, transformer, cables and gravel, testing. A row of approvals fills alongside. Everything is complete but grey; the permission arrives; the three colours run through the yard.
+## The video
+- Show what Marriotz does: substation, switchyard, power lines, crew, panels. Read `docs/brief.md` first.
+- `source/images/header-39-video.mp4` was checked: food-plant pipework. Do not use it.
+- **Done (F21):** made by us from five freely licensed photographs (`tools/hero-video.cjs`, `tools/hero-encode.sh`). Client site footage can replace them later.
+- Pexels, Pixabay and Unsplash refused scripts earlier. Wikimedia Commons answers them. If a good clip can only be downloaded by hand, give him the link.
+- 10 to 20 seconds, silent, looping, about 5 MB at most, with a still picture for slow phones and reduced motion. Dark enough for white text.
+- Never caption a stock clip as Marriotz's own work. Show him two or three choices before building.
 
-### 3. Down through the building: Building page. Scrolling is depth
-**Conveys:** how much electrical work sits behind a finished building.
-No holding: one tall cutaway, read downwards. Roof (lightning protection, solar), office floor (lighting, boards), riser (cables, bus duct), plant room (panel, transformer, generator), below ground (earthing, incoming cable). Projects: Capgemini, Hyatt, Ahura, Sharayu Toyota.
+## The map
+- Every located project is in Maharashtra: 30 of 39, across 8 districts. Nothing is outside the state. A heat map of all India would show one spot.
+- Proposed: the India outline with Maharashtra lit, next to or zooming into Maharashtra with its districts shaded by number of projects, and a marker for each place. Hover shows client, kV and place. Click opens the project page. Show this to him before building.
+- Library to try first: `react-simple-maps` (d3-geo and TopoJSON, plain SVG). Check that it works with React 19; if not, use `d3-geo` directly.
+- District shapes: github.com/udit-001/india-maps-data or github.com/guneetnarula/indian-district-boundaries. Neither is checked against the Survey of India. India's outer border, including Jammu & Kashmir and Ladakh, must match the official map.
+- Nine projects have no stated place. List them beside the map; do not guess a pin.
+
+## Rules learned from the rejected hero
+- Check at **1345 x 600** first: that is the founder's real window. Then 1440, 1024, 768 and 375.
+- Logo small. Headline, text and buttons in one block, centred in height. Nothing stranded at the bottom.
+- No text over busy parts of a picture.
+- No visible pause button floating on the hero. If a looping video needs one, keep it small, and ask him.
 
 ## Client to confirm before launch (does not block the draft)
-Licences for stand-in photos (marked `swap` in `src/content/photos.ts`); Licence and legal name; project roles and years; 132 kV and 220 kV work; experience, project and team figures; permission for names, logos, team and testimonials; original photos; an engineer's check of drawings and approval steps; where enquiries should be sent.
+Licences for stand-in photos (the video's credits are in `videoCredits`, `src/content/photos.ts`; three CC BY need a credit line on the site); the name behind the unnamed red-P client logo; licence and legal name; project roles and years; 132 kV and 220 kV work; experience, project and team figures; permission for names, logos, team and testimonials; original photos; places of the nine unplaced projects; where enquiries should be sent; whether +91 89287 71438 is on WhatsApp and who answers it.
+Added with Home v3.1 (18 Dec): in "How a project runs", whether Marriotz does protection coordination and fault-level/earthing studies in-house; whether it inspects equipment at the makers' works or only receives test certificates; whether it handles MSETCL connectivity and bay approvals itself; whether testing uses its own instruments; whether every job gets an as-built file; whether it offers O&M or AMC. Also: Zurich Infra Structures' quote paired with the Nipro 132 kV line; the service-card captions; 46+ projects claimed against 40 listed.

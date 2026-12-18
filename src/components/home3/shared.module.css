@@ -1,0 +1,12 @@
+/* Shared heading and ground styles for Home v3 sections. */
+.h2 { margin-top: 0.9rem; font-size: clamp(2rem, 3.6vw, 3.4rem) !important; font-stretch: var(--display-stretch); font-weight: 600 !important;
+  line-height: 1.02 !important; letter-spacing: -0.005em !important; }
+.muted { color: #8d9296; }
+.lead { margin-top: 1rem; max-width: 32rem; font-size: 1rem; line-height: 1.6; color: var(--muted); }
+.onBlack .lead { color: var(--on-black); }
+.black { background: var(--black); color: var(--white); }
+.paper { background: var(--paper) var(--grain); }
+.white { background: var(--white); }
+.pad { padding-block: clamp(5rem, 10vw, 8rem); }
+/* One clipped corner (bottom-right), BaseGrid's notch. */
+.notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }

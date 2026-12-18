@@ -1,0 +1,54 @@
+/* The elevation drawing on the dark section. Crisp lines, flat fills, no blur. Amber only for live power. */
+.svg { display: block; width: 100%; height: auto; overflow: hidden; }
+.svg path, .svg rect, .svg circle, .svg line { vector-effect: non-scaling-stroke; stroke-linecap: round; stroke-linejoin: round; }
+
+.ground { stroke: #8d949a; stroke-width: 1.4; }
+.yard { fill: #3a3e42; stroke: none; }                 /* cement yard surface */
+.footing { fill: #50555a; stroke: #6e757b; stroke-width: 0.8; }
+.trench { fill: #17191c; stroke: #5d646a; stroke-width: 0.9; }
+.mat { fill: none; stroke: #6b5a3c; stroke-width: 1; stroke-dasharray: 6 4; }
+
+.steel { fill: none; stroke: #b9c0c6; stroke-width: 1.05; }
+.plate { fill: #8e969c; stroke: #b9c0c6; stroke-width: 0.8; }
+.thin { fill: none; stroke: #9aa2a8; stroke-width: 0.9; }
+.porc { fill: #8a4a2c; stroke: #a85d39; stroke-width: 0.6; }
+.rib { fill: none; stroke: #b8673f; stroke-width: 1.6; }
+.tank { fill: #4c5856; stroke: #8fa09c; stroke-width: 0.9; }
+.fin { fill: #3f4947; stroke: #7f8f8b; stroke-width: 0.6; }
+.pipe { fill: none; stroke: #8fa09c; stroke-width: 2.2; }
+.alu { fill: #aeb6bb; stroke: #d3d8dc; stroke-width: 0.7; }
+.blade { fill: none; stroke: #d3d8dc; stroke-width: 2.4; }
+.string { fill: none; stroke: #b8673f; stroke-width: 3; stroke-dasharray: 1.6 1.6; stroke-linecap: butt; }
+.earth { fill: none; stroke: #6b5a3c; stroke-width: 1; }
+.earthwire { fill: none; stroke: #7d858b; stroke-width: 0.8; }
+
+.wall { fill: #24282c; stroke: #aab2b8; stroke-width: 1.1; }
+.roof { fill: #6a7076; stroke: #aab2b8; stroke-width: 0.9; }
+.panel { fill: #2f3539; stroke: #9aa2a8; stroke-width: 0.9; }
+.meter { fill: #1b1f22; stroke: #9aa2a8; stroke-width: 0.8; }
+.lamp { fill: #3b4146; }
+.win { fill: #2c3135; stroke: #7d858b; stroke-width: 0.8; }
+
+.cond { fill: none; stroke: #c9ced2; stroke-width: 1.1; }
+.cable { fill: none; stroke: #6e767c; stroke-width: 2.6; }
+
+/* Lit elements sit over the unlit ones. */
+.lampOn { fill: var(--brand); }
+.winOn { fill: #f3b23a; stroke: #f7c76a; stroke-width: 0.8; }
+.live path { fill: none; stroke: var(--brand); stroke-width: 1.8; }
+.glow path { fill: none; stroke: var(--brand); stroke-width: 6; opacity: 0.12; }
+
+/* Design stage: every piece in thin dashed outline, no fills. Hidden in the finished drawing. */
+.ghost * { fill: none !important; stroke: #7f8a94 !important; stroke-width: 0.75 !important; stroke-dasharray: 3 2.5; }
+.ghost, .pegs { opacity: 0; }
+.pegs path { fill: none; stroke: #e2e6e9; stroke-width: 1.4; }
+.hoist { opacity: 0; }
+.hoist path { fill: none; stroke: #9aa2a8; stroke-width: 1; }
+
+
+/* Current flowing along the live routes once the supply is on: short bright dashes moving with the power.
+   Runs only after BuildMotion sets data-flowing on the section. Never with reduced motion. */
+.flow path { fill: none; stroke: #fff4d6; stroke-width: 2.4; stroke-dasharray: 14 66; opacity: 0; transition: opacity 0.8s; }
+:global([data-flowing]) .flow path { opacity: 0.9; animation: flow var(--d, 0.9s) linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -80; } }
+@media (prefers-reduced-motion: reduce) { .flow { display: none; } }

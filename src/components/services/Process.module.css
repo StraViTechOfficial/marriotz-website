@@ -1,0 +1,37 @@
+/* Adler's dark methodology band. Adler's charcoal (#202020) becomes Marriotz ink. */
+.band { padding-block: var(--section-y); background: var(--ink); color: var(--white); }
+.head { margin-bottom: 2.5rem; text-align: left; }
+@media (min-width: 768px) { .head { margin-bottom: 4rem; text-align: center; } }
+.eyebrow { display: block; margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand); }
+.title { margin-bottom: 0.75rem; font-size: 1.875rem; font-weight: 600 !important; line-height: 1 !important; letter-spacing: -0.01em !important; color: var(--white); }
+.title span { color: var(--brand); }
+@media (min-width: 768px) { .title { margin-bottom: 1rem; font-size: 3rem; } }
+.lead { max-width: 42rem; margin-inline: auto; font-size: 0.75rem; line-height: 1.625; color: #d1d5db; }
+@media (min-width: 768px) { .lead { font-size: 0.875rem; } }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.625rem; list-style: none; padding: 0; margin: 0; }
+@media (min-width: 640px) { .grid { gap: 1rem; } }
+@media (min-width: 768px) { .grid { gap: 1.5rem; } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.card { position: relative; display: flex; flex-direction: column; height: 100%; padding: 0.875rem; overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 0.15); background: rgb(255 255 255 / 0.05); border-radius: var(--r-md); transition: border-color 0.3s; }
+@media (min-width: 640px) { .card { padding: 1.5rem; } }
+.card:hover { border-color: var(--brand); }
+.top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+@media (min-width: 640px) { .top { margin-bottom: 1rem; } }
+.icon { display: grid; place-items: center; padding: 0.5rem; border-radius: var(--r-sm); color: var(--brand);
+  background: rgb(252 168 12 / 0.2); border: 1px solid rgb(252 168 12 / 0.3); transition: background-color 0.3s, color 0.3s; }
+@media (min-width: 640px) { .icon { padding: 0.625rem; } }
+.card:hover .icon { background: var(--brand); color: var(--ink); }
+.num { padding: 0.125rem 0.5rem; border-radius: 6px; background: rgb(255 255 255 / 0.1); font-size: 0.625rem; font-weight: 700; color: var(--brand); }
+@media (min-width: 640px) { .num { padding: 0.25rem 0.625rem; font-size: 0.75rem; } }
+.cardTitle { margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 700 !important; line-height: 1.375 !important; letter-spacing: 0 !important;
+  color: var(--white); transition: color 0.2s; }
+@media (min-width: 640px) { .cardTitle { margin-bottom: 0.5rem; font-size: 1rem; } }
+@media (min-width: 768px) { .cardTitle { font-size: 1.125rem; } }
+.card:hover .cardTitle { color: var(--brand); }
+.text { flex-grow: 1; font-size: 0.625rem; line-height: 1.35; color: #d1d5db; }
+@media (min-width: 640px) { .text { font-size: 0.75rem; line-height: 1.625; } }
+.next { display: none; position: absolute; right: 0.75rem; bottom: 0.5rem; font: 0.75rem/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: rgb(255 255 255 / 0.2); }
+@media (min-width: 1024px) { .next { display: block; } }

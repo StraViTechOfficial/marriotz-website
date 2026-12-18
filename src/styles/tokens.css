@@ -1,34 +1,82 @@
-/* Every value on the site comes from here. Reasons are in DESIGN.md sections 2 to 4. */
+/* Every value on the site comes from here. Reasons are in DESIGN.md section 3. */
 :root {
-  /* Enamel: the painted steel of HT and LT panels */
-  --enamel: #e6e7e3;
-  --enamel-light: #f3f3f0;
-  --enamel-deep: #c9ccc6;
-  --ink: #1d211f;
-  --ink-soft: #4a504c;
+  --ink: #171a1c; /* near-black charcoal: text, dark grounds */
+  --ink-soft: #454b50;
+  --white: #ffffff;
+  --line: #d9dcde;
+  --line-on-dark: rgb(255 255 255 / 0.14); /* hairlines on dark */
+  --wash: #f1f2f3; /* hover ground on white */
+  --on-dark-soft: #c9cbc8; /* second-level text on dark */
 
   /* MEEP amber: logo and the one main action, always with ink on it */
   --amber: #fca80c;
-  --amber-press: #e69500;
+  --amber-press: #e99800;
 
-  /* Conductors: grey when dead, phase colours only when live */
-  --dead: #8a908b;
-  --phase-r: #c8322b;
-  --phase-y: #e0a100;
-  --phase-b: #1f5fa8;
-
-  --sky: #dfe5e3; /* behind the landscape; flat, never a gradient */
-
-  --display: var(--font-anek), "Arial Narrow", sans-serif;
-  --text: var(--font-hind), Arial, sans-serif;
-  --size-body: 1.125rem;
-  --size-small: 1rem;
-  --size-h2: clamp(1.75rem, 2.4vw, 2.25rem);
-  --size-title: clamp(2.125rem, 4.2vw, 3.75rem); /* section headings */
-  --size-opening: max(2.875rem, min(6.6vw, 12svh)); /* follows the picture's height as well as the width */
-  --size-reading: clamp(3.5rem, 6vw, 5.5rem);
+  --sans: var(--font-mona), Arial, sans-serif;
+  --size-small: 0.9375rem;
+  --size-nav: 1.1875rem; /* navbar, set at 75% width: matches Kontrek's 20 px condensed capitals */
+  --size-body: 1.0625rem;
+  --size-lead: clamp(1.0625rem, 1.35vw, 1.25rem);
+  --size-hero: clamp(2.5rem, min(5.1vw, 12svh), 6rem); /* set at 75% width; held by height too, for the 1345 x 600 window */
+  --size-figure: clamp(3.25rem, 5.2vw, 5rem); /* the four figures, at 75% width */
 
   --gutter: clamp(1.25rem, 4.4vw, 4rem);
-  --header: 4.5rem;
-  --radius-control: 2px;
+  --header: 5.25rem;
+  --radius: 4px;
+  --touch: 3.25rem;
+}
+@media (max-width: 720px), (max-height: 480px) {
+  :root { --header: 4rem; }
+}
+
+/* ---------- Site v2 (Adler-pattern build, 18 Dec 2026). Marriotz amber + charcoal in Adler's layout. ---------- */
+:root {
+  --brand: #fca80c;          /* Marriotz amber: buttons, bars, dots. Ink text on it, never white */
+  --brand-press: #e99800;
+  --brand-head: #c98500;     /* amber for large heading words on white: 3:1, large text only */
+  --brand-ink: #8a5a00;      /* amber for small text on white or tint: 5.9:1 */
+  --brand-soft: #fff4dc;     /* icon wells, chips */
+  --brand-line: #f6d79a;     /* chip and card borders */
+  --tint: #faf7f1;           /* alternating section ground (Adler's pale band) */
+  --tint-line: #ede7da;
+  --card: #ffffff;
+  --text: #1d2125;
+  --muted: #5d656c;          /* body copy and leads */
+  --faint: #8a9198;
+  --border: #e6e8ea;
+  --footer: #15181b;         /* Adler's navy footer becomes Marriotz charcoal */
+  --footer-text: #aab0b5;
+  --shadow-card: 0 1px 2px rgb(16 24 32 / 0.04), 0 6px 18px rgb(16 24 32 / 0.06);
+  --shadow-lift: 0 14px 40px rgb(16 24 32 / 0.14);
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-pill: 999px;
+  --wrap: 1280px;            /* content width, as Adler */
+  --pad-x: clamp(1.25rem, 4vw, 2.5rem);
+  --section-y: clamp(4rem, 8vw, 6.5rem);
+  --nav-h: 4.5rem;
+  --h1: clamp(2.1rem, 3.6vw, 3.25rem);
+  --h2: clamp(1.75rem, 3vw, 2.6rem);
+  --h3: 1.25rem;
+  --banner-title: clamp(2.6rem, 6vw, 4.5rem);
+}
+/* Display type for the redesign (Option A): Mona Sans condensed, for hero lines, statements and big figures. */
+:root {
+  --display-stretch: 75%;
+  --h-hero: clamp(2.9rem, min(7.2vw, 13.5svh), 7.75rem);
+  --h-statement: clamp(1.9rem, 3.9vw, 3.75rem);
+  --figure: clamp(2.6rem, min(5vw, 9svh), 4.75rem);
+  --glass: rgb(16 18 20 / 0.55);   /* dark glass over film */
+  --hair-dark: rgb(255 255 255 / 0.14);
+}
+/* Home v3 (BaseGrid manner, 18 Dec 2026): deep black, light textured paper, dark cards, notched photo corners. */
+:root {
+  --black: #0c0d0e;
+  --card-dark: #1a1c1e;
+  --paper: #efeeea;
+  --paper-line: #dcdad4;
+  --on-black: #9ea3a7;      /* body text on black */
+  --notch: 1.6rem;          /* the clipped corner on photos and cards */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.06'/%3E%3C/svg%3E");
 }

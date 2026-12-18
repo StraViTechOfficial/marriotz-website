@@ -21,3 +21,13 @@ export const photos = {
   cableTray: p("cable-tray", 500, 500, "Rows of black cable strapped down around a bend in a wide cable tray", "marriotz.com, Capgemini"),
   yardFromAbove: p("yard-from-above", 2880, 1920, "An outdoor substation seen from above, blue transformers and breakers on gravel", "Wikimedia Commons, Saiphani02, CC BY 4.0", true),
 };
+
+// Photographs in the hero video (tools/hero-video.cjs). All allow business use and changes. None shows a Marriotz project.
+// "credit" must appear on the site before launch, with a link to the licence, where the licence is CC BY.
+export const videoCredits = [
+  { shot: "Towers at dusk", credit: "ImagePerson", licence: "CC BY 4.0", page: "https://commons.wikimedia.org/w/index.php?curid=143531046" },
+  { shot: "Switchyard, Jamshedpur", credit: "Shubham Kr Soni", licence: "CC0", page: "https://commons.wikimedia.org/wiki/File:Power_Grid_Jamsedpur.jpg" },
+  { shot: "Crane lift", credit: "Savannah River Site, US Department of Energy", licence: "Public domain", page: "https://commons.wikimedia.org/wiki/File:SRR_Construction_Employees_Reach_12-Year_Milestone_of_Working_Safe_(4730838849).jpg" },
+  { shot: "Breakers", credit: "High Contrast", licence: "CC BY 3.0 DE", page: "https://commons.wikimedia.org/wiki/File:Electric_insulators,_Jochenstein.jpg" },
+  { shot: "Electrician at a panel", credit: "PEO ACWA", licence: "CC BY 2.0", page: "https://commons.wikimedia.org/w/index.php?curid=134544464" },
+] as const;

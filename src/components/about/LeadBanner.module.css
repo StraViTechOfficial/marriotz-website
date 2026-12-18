@@ -1,0 +1,5 @@
+/* Adler's Quality page banner is taller (462 px) and carries a three-line lead. */
+.tall { min-height: clamp(19rem, 32vw, 29rem); }
+.title { text-transform: uppercase; max-width: 15em; margin-inline: auto; }
+.sub { max-width: 42rem; margin: 1rem auto 0; font-size: clamp(0.95rem, 1.25vw, 1.125rem); font-weight: 500; line-height: 1.6;
+  color: rgb(255 255 255 / 0.85); }

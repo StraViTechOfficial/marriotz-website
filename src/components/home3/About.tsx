@@ -1,0 +1,30 @@
+import Image from "next/image";
+import { Cta } from "./kit";
+import sh from "./shared.module.css";
+import s from "./About.module.css";
+
+// Home 3. BaseGrid's about band: a tall site photo, then the claim, one numbered paragraph, a small second photo.
+export function About() {
+  return (
+    <section className={`${sh.black} ${sh.pad} ${sh.onBlack}`} aria-labelledby="about-title">
+      <div className={`wrap ${s.grid}`}>
+        <div className={`${s.big} ${sh.notch}`}>
+          <Image src="/photos/yard-from-above.jpg" alt="A Marriotz substation yard seen from above" fill sizes="(max-width: 860px) 100vw, 45vw" />
+        </div>
+        <div className={s.copy}>
+          <h2 id="about-title" className={sh.h2}>One contractor, from the approval to the switch-on</h2>
+          <div className={s.row}>
+            <div>
+              <span className={s.n}>01</span>
+              <p>Marriotz Electromech &amp; Engineering Projects designs, supplies, installs, tests and commissions electrical systems from ELV to EHV, and handles the approvals with MSEDCL, MSETCL, MIDC and PWD. Over 15 years, 46+ projects, with in-house capability for every operation.</p>
+              <div className={s.act}><Cta href="/about">About us</Cta></div>
+            </div>
+            <div className={`${s.small} ${sh.notch}`}>
+              <Image src="/photos/men-on-transformer.jpg" alt="Marriotz team working on a power transformer" fill sizes="220px" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

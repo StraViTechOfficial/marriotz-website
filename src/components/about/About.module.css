@@ -1,0 +1,175 @@
+/* About page, measured from adlercontracts.in/about at 1440 px. Adler green -> Marriotz amber. */
+
+/* Shared centred head (tag, h2, lead) */
+.head { display: grid; justify-items: center; text-align: center; gap: 1rem; margin-bottom: clamp(2.25rem, 4vw, 3.5rem); }
+.head h2 { font-size: clamp(1.75rem, 2.8vw, 2.5rem); font-weight: 600; }
+.head p { max-width: 42rem; color: var(--muted); font-size: 1rem; line-height: 1.625; }
+
+/* 1. Intro: "Powering Possibilities." */
+.intro { text-align: center; padding-block: clamp(3.5rem, 6.5vw, 6rem); }
+.introTitle { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 400 !important; line-height: 1 !important; color: var(--brand-head); }
+.introText { max-width: 60rem; margin: 2rem auto 0; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.625; color: var(--muted); }
+
+/* 2. Four figures: white cards, amber top bar */
+.stats { background: var(--tint); padding-top: clamp(3rem, 5.5vw, 5rem); }
+.statGrid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.stat { display: grid; justify-items: center; gap: 0.75rem; padding: 2rem 1rem; background: var(--card); border-top: 4px solid var(--brand);
+  border-radius: 4px; box-shadow: var(--shadow-card); text-align: center; }
+.statValue { font-size: clamp(2.5rem, 4.2vw, 3.75rem); line-height: 1; color: var(--brand-head); white-space: nowrap; }
+.statLabel { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+
+/* 3. Mission / Vision */
+.mv { background: var(--tint); padding-block: clamp(4rem, 9vw, 8.5rem) clamp(4rem, 6.5vw, 6rem); }
+.mvGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.mvCard { padding: clamp(2rem, 3.4vw, 3rem); background: var(--card); border-left: 4px solid var(--brand); border-radius: 4px; box-shadow: var(--shadow-card); }
+.mvVision { border-left-color: var(--brand-head); }
+.mvIcon { display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 50%; background: var(--tint); color: var(--brand-head); }
+.mvCard h3 { margin-top: 1.5rem; font-size: clamp(1.75rem, 2.5vw, 2.25rem); font-weight: 400 !important; color: var(--brand-head); }
+.mvCard p { margin-top: 1rem; font-size: clamp(1rem, 1.25vw, 1.125rem); line-height: 1.625; color: var(--muted); }
+
+/* 4. Pillars + "What sets Marriotz apart" */
+.pillars { background: var(--white); border-bottom: 1px solid var(--border); }
+.pillarsHead { display: grid; justify-items: center; text-align: center; gap: 0.25rem; }
+.eyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand-ink); }
+.pillarsHead h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 600; line-height: 1.2 !important; }
+.bar { color: var(--text); font-weight: 600; }
+.pillarsHead p { max-width: 42rem; margin-top: 0.5rem; color: var(--muted); line-height: 1.625; }
+.pillarGrid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.pillar { padding: 1.5rem; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+.pillarIcon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: var(--r-md); background: var(--brand-soft);
+  border: 1px solid var(--brand-line); color: var(--brand-ink); }
+.pillarNo { display: block; margin-top: 1.5rem; font-size: 0.75rem; font-weight: 700; color: var(--brand-ink); }
+.pillar h4 { margin-top: 0.25rem; font-size: 1.25rem; font-weight: 700; }
+.pillar p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.625; color: var(--muted); }
+
+.apart { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3.5rem; margin-top: clamp(3rem, 5vw, 3.5rem);
+  padding: clamp(2rem, 4vw, 3.5rem); background: #202020; border-radius: 16px; overflow: hidden; isolation: isolate; color: var(--white); }
+.apart::before { content: ""; position: absolute; top: -8rem; right: -8rem; width: 16rem; height: 16rem; border-radius: 50%; z-index: -1;
+  background: rgb(252 168 12 / 0.16); filter: blur(60px); }
+.apartText h2 { font-size: clamp(1.6rem, 2.5vw, 2.25rem); font-weight: 600; line-height: 1.15; }
+.apartAccent { color: var(--brand); }
+.apartText p { margin-top: 1.5rem; max-width: 32rem; font-size: 0.875rem; line-height: 1.625; color: #d4d6da; }
+.apartList { list-style: none; display: grid; gap: 0.75rem; }
+.apartList li { display: flex; align-items: center; gap: 0.75rem; padding: 0.875rem; border-radius: var(--r-md); background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.15); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.025em; line-height: 1.4; }
+.apartIcon { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 6px; background: var(--brand); color: var(--ink); }
+
+/* 5. Core strengths & engineering team */
+.team { background: var(--white); }
+.crew { position: relative; height: clamp(18rem, 28vw, 25rem); border-radius: 16px; overflow: hidden; background: #202020;
+  border: 1px solid var(--border); box-shadow: var(--shadow-lift); color: var(--white); isolation: isolate; }
+.crew img { object-fit: cover; object-position: center 80%; z-index: -2; }
+.crew::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(20 22 24 / 0.85), rgb(20 22 24 / 0.2) 55%, transparent); }
+.crewText { position: absolute; left: 2rem; bottom: 1.75rem; max-width: 36rem; padding-right: 1rem; }
+.crewChip { display: inline-block; padding: 0.25rem 0.75rem; border-radius: var(--r-pill); background: var(--brand); color: var(--ink);
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; }
+.crewText h3 { margin-top: 0.5rem; font-size: clamp(1.4rem, 2.2vw, 1.875rem); font-weight: 700; line-height: 1.2; }
+.crewText p { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.45; color: rgb(255 255 255 / 0.8); }
+.crewBadge { position: absolute; right: 2rem; bottom: 1.75rem; display: inline-flex; align-items: center; gap: 0.6rem; padding: 0.5rem 1rem;
+  border-radius: var(--r-md); background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.2); backdrop-filter: blur(6px);
+  font-size: 0.875rem; font-weight: 600; }
+.crewBadge i { width: 10px; height: 10px; border-radius: 50%; background: var(--brand); }
+.diffGrid { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2.25rem; }
+.diff { padding: 1.5rem; background: var(--tint); border: 1px solid var(--border); border-radius: var(--r-md); box-shadow: var(--shadow-card); }
+.diffIcon { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--r-sm); background: var(--brand-soft);
+  border: 1px solid var(--brand-line); color: var(--brand-ink); }
+.diff h4 { margin-top: 1.25rem; font-size: 1.125rem; font-weight: 700; line-height: 1.55; }
+.diff p { margin-top: 0.5rem; font-size: 0.875rem; line-height: 1.625; color: var(--muted); }
+.guarantee { display: flex; flex-direction: column; padding: 1.5rem 1.5rem 1.25rem; border-radius: var(--r-md); color: var(--white);
+  background: linear-gradient(135deg, #6b4700 0%, var(--footer) 100%); box-shadow: var(--shadow-card); }
+.gEyebrow { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+.guarantee h4 { margin-top: 0.4rem; font-size: 1.25rem; font-weight: 700; }
+.guarantee p { margin-top: 0.4rem; font-size: 0.78rem; line-height: 1.625; color: rgb(255 255 255 / 0.8); }
+.gFoot { display: flex; justify-content: space-between; margin-top: auto; padding-top: 0.75rem; border-top: 1px solid rgb(255 255 255 / 0.1);
+  font-size: 0.75rem; font-weight: 600; color: var(--brand); }
+
+/* 6. Quality & Safety First + training framework */
+.qf { background: var(--tint); border-block: 1px solid var(--tint-line); }
+.qfHead { display: grid; justify-items: center; text-align: center; gap: 1.25rem; margin-bottom: clamp(2.5rem, 4vw, 3.5rem); }
+.qfHead h2 { font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 400 !important; line-height: 1 !important; text-transform: uppercase; letter-spacing: 0 !important; }
+.qfDark { color: var(--brand-ink); }
+.qfHead p { max-width: 42rem; color: var(--muted); line-height: 1.5; }
+.fwGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+.fw { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-card); }
+.fwPhoto { position: relative; height: 16rem; background: #202020; color: var(--white); isolation: isolate; }
+.fwPhoto img { object-fit: cover; z-index: -2; }
+.fwPhoto::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(20 22 24 / 0.8), rgb(20 22 24 / 0.1) 50%, transparent); }
+.fwChip { position: absolute; top: 0.75rem; left: 0.75rem; display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.25rem 0.75rem;
+  border-radius: var(--r-pill); background: var(--brand); color: var(--ink); font-size: 0.7rem; font-weight: 700; }
+.fwChip i { width: 5px; height: 5px; border-radius: 50%; background: var(--ink); }
+.fwPhoto h3 { position: absolute; left: 1rem; bottom: 0.9rem; font-size: 1.25rem; font-weight: 700; }
+.fwList { list-style: none; display: grid; gap: 0.875rem; padding: 1.5rem 2rem 1rem; }
+.fwList li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 500; color: #424242; }
+.fwList svg { flex: none; color: var(--brand-head); }
+.fwFoot { display: flex; justify-content: space-between; margin: auto 2rem 1.5rem; padding-top: 0.75rem; border-top: 1px solid var(--border);
+  font-size: 0.6875rem; font-weight: 600; color: var(--muted); }
+.fwFoot span:last-child { color: var(--brand-ink); }
+
+.train { position: relative; margin-top: clamp(2.5rem, 4vw, 2.75rem); padding: clamp(1.5rem, 3.4vw, 3rem); border-radius: 16px; overflow: hidden; isolation: isolate;
+  background: linear-gradient(135deg, #24292e 0%, var(--footer) 100%); color: var(--white); box-shadow: var(--shadow-lift); }
+.train::before { content: ""; position: absolute; right: -6rem; bottom: -8rem; width: 24rem; height: 24rem; border-radius: 50%; z-index: -1;
+  background: rgb(252 168 12 / 0.08); filter: blur(60px); }
+.trainHead { display: flex; align-items: center; gap: 1rem; }
+.trainIcon { flex: none; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: var(--r-md); background: rgb(255 255 255 / 0.1);
+  border: 1px solid rgb(255 255 255 / 0.1); color: var(--brand); }
+.trainEyebrow { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brand); }
+.trainHead h3 { margin-top: 0.15rem; font-size: clamp(1.4rem, 2.1vw, 1.875rem); font-weight: 700; line-height: 1.2; }
+.trainChip { margin-left: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.25rem 0.75rem; border-radius: var(--r-pill);
+  background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.2); font-size: 0.75rem; font-weight: 600; white-space: nowrap; }
+.trainChip i { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.trainPhotos { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1.5rem; }
+.trainPhotos li { position: relative; height: 11rem; border-radius: var(--r-md); overflow: hidden; border: 1px solid rgb(255 255 255 / 0.15); isolation: isolate; }
+.trainPhotos img { object-fit: cover; z-index: -2; }
+.trainPhotos li::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, rgb(20 22 24 / 0.8), transparent 60%); }
+.trainPhotos span { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.7rem; font-size: 0.6875rem; font-weight: 700; }
+.trainItems { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem 1.5rem; margin-top: 1.5rem; padding-top: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.1); }
+.trainItems li { display: flex; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-weight: 600; color: rgb(255 255 255 / 0.9); }
+.trainItems i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+
+/* 7. Team grid, in the card shape of Adler's "Strategic Collaborations" */
+.people { background: var(--white); }
+.peopleTitle { font-size: clamp(2rem, 3.4vw, 3rem) !important; font-weight: 400 !important; text-transform: uppercase; letter-spacing: 0 !important; line-height: 1 !important; }
+.peopleGrid { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.person { display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; min-height: 8.5rem; padding: 1.75rem 2rem;
+  border: 1px solid var(--border); border-radius: 4px; transition: border-color 0.2s, box-shadow 0.2s; }
+.person:hover { border-color: var(--brand-line); box-shadow: var(--shadow-card); }
+.personName { font-size: 1.375rem; line-height: 1.25; color: var(--brand-head); }
+.personRole { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); line-height: 1.45; }
+.personExp { font-size: 0.8125rem; line-height: 1.45; color: var(--muted); }
+.personMore { grid-column: span 2; align-items: center; text-align: center; background: var(--tint); font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .statGrid, .pillarGrid { grid-template-columns: repeat(2, 1fr); }
+  .apart { grid-template-columns: 1fr; gap: 2rem; }
+  .peopleGrid { grid-template-columns: repeat(3, 1fr); }
+  .personMore { grid-column: 1 / -1; }
+  .diffGrid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .mvGrid, .fwGrid { grid-template-columns: 1fr; }
+  .trainPhotos, .trainItems { grid-template-columns: 1fr 1fr; }
+  .trainPhotos li:last-child { grid-column: 1 / -1; }
+  .crewBadge { display: none; }
+}
+@media (max-width: 600px) {
+  .statGrid { gap: 0.75rem; }
+  .stat { padding: 1.5rem 0.5rem; }
+  .statLabel { font-size: 0.65rem; letter-spacing: 0.08em; }
+  .pillarGrid, .diffGrid, .trainPhotos, .trainItems { grid-template-columns: 1fr; }
+  .peopleGrid { grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  .person { min-height: 0; padding: 1rem; }
+  .personName { font-size: 1.05rem; }
+  .personRole { font-size: 0.6rem; letter-spacing: 0.08em; }
+  .personExp { font-size: 0.75rem; }
+  .crewText { left: 1.25rem; bottom: 1.25rem; }
+  .trainHead { flex-wrap: wrap; }
+  .trainChip { margin-left: 0; }
+  .fwList { padding-inline: 1.5rem; }
+  .fwFoot { margin-inline: 1.5rem; }
+}
+
+/* base.css resets h1 to h3 only */
+.pillar h4, .diff h4, .guarantee h4 { margin-bottom: 0; }

@@ -1,0 +1,20 @@
+/* Adler's ticker band: charcoal, thin amber rules, faded edges, two rows scrolling opposite ways. */
+.band { position: relative; padding-block: 0.875rem; overflow: hidden; background: var(--footer);
+  border-block: 1px solid rgb(252 168 12 / 0.2); }
+.band::before, .band::after { content: ""; position: absolute; top: 0; bottom: 0; z-index: 1; width: 6rem; pointer-events: none; }
+.band::before { left: 0; background: linear-gradient(to right, var(--footer), transparent); }
+.band::after { right: 0; background: linear-gradient(to left, var(--footer), transparent); }
+
+.row { display: flex; width: max-content; }
+.top { margin-bottom: 0.625rem; animation: slide 60s linear infinite; }
+.bottom { animation: slide 70s linear infinite reverse; }
+.track { display: flex; align-items: center; list-style: none; }
+.track li { display: flex; align-items: center; white-space: nowrap; }
+.top span { margin-inline: 1.5rem; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 0.9); }
+.top b { font-size: 0.7rem; color: var(--brand); }
+.bottom span { margin-inline: 1.5rem; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: rgb(255 255 255 / 0.55); }
+.bottom b { font-size: 0.5rem; color: var(--brand); }
+
+@keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .top, .bottom { animation: none; } }
+@media (max-width: 640px) { .top span { font-size: 0.75rem; margin-inline: 1rem; } .bottom span { margin-inline: 1rem; } }

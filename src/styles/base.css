@@ -1,13 +1,9 @@
 *, *::before, *::after { box-sizing: border-box; }
 body, h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; }
-body {
-  background: var(--enamel);
-  color: var(--ink);
-  font: 400 var(--size-body) / 1.5 var(--text);
-}
-h1, h2, h3 { font-family: var(--display); font-weight: 650; line-height: 1.12; text-wrap: balance; }
+html { scroll-padding-top: var(--header); -webkit-text-size-adjust: 100%; }
+body { background: var(--white); color: var(--ink); font: 400 var(--size-body) / 1.5 var(--sans); }
+h1, h2, h3 { font-weight: 600; line-height: 1.06; letter-spacing: -0.022em; }
 img { display: block; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }

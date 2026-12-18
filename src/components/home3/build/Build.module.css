@@ -1,0 +1,119 @@
+/* Home 5. Without JS, reduced motion and phones: a normal section, six cards in a list, the drawing complete.
+   Live (desktop): the section is six stages tall; its frame sticks under the bar, one stage per scroll. */
+.build { position: relative; background: var(--black); color: var(--white); }
+.build[data-live] { height: calc(100svh + 6 * 60svh); } /* six equal bands of scroll, one per stage */
+.pin { padding-block: clamp(4rem, 8vw, 6rem); }
+.build[data-live] .pin { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); display: grid;
+  padding-block: clamp(0.9rem, 3svh, 2rem); }
+.layout { display: grid; grid-template-columns: minmax(0, 0.37fr) minmax(0, 0.63fr); gap: clamp(1.5rem, 3vw, 3rem); align-items: center; }
+
+.title { font-size: clamp(2rem, min(3.2vw, 7svh), 3rem) !important; font-stretch: var(--display-stretch); font-weight: 600 !important; line-height: 1.02 !important; }
+.intro { margin-top: 0.7rem; max-width: 34rem; font-size: 0.95rem; line-height: 1.55; color: var(--on-dark-soft); }
+
+/* Progress: six segments; done and current in amber. Shown only while live. */
+.rail { display: none; }
+.build[data-live] .rail { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.3rem; margin-top: clamp(0.9rem, 2.5svh, 1.5rem); list-style: none; }
+.rail li { position: relative; height: 1.35rem; font-size: 0.7rem; color: rgb(255 255 255 / 0.4); font-variant-numeric: tabular-nums; }
+.rail li::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: rgb(255 255 255 / 0.14); }
+.rail li::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--brand);
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
+
+/* Cards. Static: a list. */
+.deck { display: grid; gap: 1rem; margin-top: 2rem; list-style: none; }
+.card { position: relative; padding: clamp(1rem, 2.4svh, 1.4rem) clamp(1.1rem, 2vw, 1.5rem); background: #1b1e21; border: 1px solid var(--line-on-dark); }
+.cardBar { padding-bottom: 0.6rem; margin-bottom: clamp(0.6rem, 1.6svh, 0.9rem); border-bottom: 1px solid var(--line-on-dark);
+  font-size: 0.78rem; color: var(--on-dark-soft); font-variant-numeric: tabular-nums; }
+.card h3 { font-size: clamp(1.4rem, min(2vw, 4.6svh), 1.85rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1.05; letter-spacing: 0; }
+.summary { margin-top: 0.4rem; font-size: 0.9rem; line-height: 1.5; color: var(--on-dark-soft); }
+.work { display: grid; gap: 0.3rem; margin-top: clamp(0.6rem, 1.8svh, 0.95rem); list-style: none; font-size: 0.86rem; line-height: 1.4; }
+.work li { position: relative; padding-left: 0.95rem; }
+.work li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 0.4rem; height: 2px; background: var(--brand); }
+.receives { display: flex; gap: 0.75rem; align-items: baseline; margin-top: clamp(0.7rem, 2svh, 1.1rem); padding-top: 0.7rem;
+  border-top: 1px solid var(--line-on-dark); font-size: 0.88rem; font-weight: 550; }
+.receives span { flex: none; font-size: 0.75rem; font-weight: 500; color: var(--brand); }
+
+/* Live: the cards sit on one spot. The current one is up; earlier ones tuck behind it, leaving a lip each
+   (two at most); the next one waits below, out of sight, and slides up when its stage comes. */
+.build[data-live] .layout { height: 100%; align-items: stretch; }
+.build[data-live] .side { display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.build[data-live] .sheet { align-self: center; }
+.build[data-live] .deck { display: block; position: relative; flex: none; height: clamp(16rem, calc(100svh - var(--nav-h) - 13rem), 23rem); margin-top: 0.6rem; padding-top: 1.1rem; overflow: hidden; }
+.build[data-live] .card { position: absolute; inset: 1.1rem 0 0; display: flex; flex-direction: column; z-index: var(--i); opacity: 0;
+  transform: translateY(105%); transform-origin: 50% 0;
+  transition: transform 0.85s cubic-bezier(0.2, 0.75, 0.1, 1), opacity 0.5s; will-change: transform; }
+.build[data-live] .receives { margin-top: auto; }
+.build[data-live] .work { margin-bottom: 0.9rem; }
+.build[data-live] .card::after { content: ""; position: absolute; inset: -1px; background: var(--black); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+
+.build[data-at="0"] .card[data-card="0"] { opacity: 1; transform: none; }
+.build[data-at="0"] .rail li[data-rail="0"]::after { transform: none; }
+.build[data-at="0"] .rail li[data-rail="0"] { color: var(--white); }
+.build[data-at="1"] .card[data-card="0"] { opacity: 1; transform: translateY(-0.55rem) scale(0.965); } .build[data-at="1"] .card[data-card="0"]::after { opacity: 0.25; }
+.build[data-at="1"] .card[data-card="1"] { opacity: 1; transform: none; }
+.build[data-at="1"] .rail li[data-rail="0"]::after { transform: none; }
+.build[data-at="1"] .rail li[data-rail="1"]::after { transform: none; }
+.build[data-at="1"] .rail li[data-rail="1"] { color: var(--white); }
+.build[data-at="2"] .card[data-card="0"] { opacity: 1; transform: translateY(-1.10rem) scale(0.930); } .build[data-at="2"] .card[data-card="0"]::after { opacity: 0.50; }
+.build[data-at="2"] .card[data-card="1"] { opacity: 1; transform: translateY(-0.55rem) scale(0.965); } .build[data-at="2"] .card[data-card="1"]::after { opacity: 0.25; }
+.build[data-at="2"] .card[data-card="2"] { opacity: 1; transform: none; }
+.build[data-at="2"] .rail li[data-rail="0"]::after { transform: none; }
+.build[data-at="2"] .rail li[data-rail="1"]::after { transform: none; }
+.build[data-at="2"] .rail li[data-rail="2"]::after { transform: none; }
+.build[data-at="2"] .rail li[data-rail="2"] { color: var(--white); }
+.build[data-at="3"] .card[data-card="0"] { opacity: 0; transform: translateY(-1.1rem) scale(0.93); }
+.build[data-at="3"] .card[data-card="1"] { opacity: 1; transform: translateY(-1.10rem) scale(0.930); } .build[data-at="3"] .card[data-card="1"]::after { opacity: 0.50; }
+.build[data-at="3"] .card[data-card="2"] { opacity: 1; transform: translateY(-0.55rem) scale(0.965); } .build[data-at="3"] .card[data-card="2"]::after { opacity: 0.25; }
+.build[data-at="3"] .card[data-card="3"] { opacity: 1; transform: none; }
+.build[data-at="3"] .rail li[data-rail="0"]::after { transform: none; }
+.build[data-at="3"] .rail li[data-rail="1"]::after { transform: none; }
+.build[data-at="3"] .rail li[data-rail="2"]::after { transform: none; }
+.build[data-at="3"] .rail li[data-rail="3"]::after { transform: none; }
+.build[data-at="3"] .rail li[data-rail="3"] { color: var(--white); }
+.build[data-at="4"] .card[data-card="0"] { opacity: 0; transform: translateY(-1.1rem) scale(0.93); }
+.build[data-at="4"] .card[data-card="1"] { opacity: 0; transform: translateY(-1.1rem) scale(0.93); }
+.build[data-at="4"] .card[data-card="2"] { opacity: 1; transform: translateY(-1.10rem) scale(0.930); } .build[data-at="4"] .card[data-card="2"]::after { opacity: 0.50; }
+.build[data-at="4"] .card[data-card="3"] { opacity: 1; transform: translateY(-0.55rem) scale(0.965); } .build[data-at="4"] .card[data-card="3"]::after { opacity: 0.25; }
+.build[data-at="4"] .card[data-card="4"] { opacity: 1; transform: none; }
+.build[data-at="4"] .rail li[data-rail="0"]::after { transform: none; }
+.build[data-at="4"] .rail li[data-rail="1"]::after { transform: none; }
+.build[data-at="4"] .rail li[data-rail="2"]::after { transform: none; }
+.build[data-at="4"] .rail li[data-rail="3"]::after { transform: none; }
+.build[data-at="4"] .rail li[data-rail="4"]::after { transform: none; }
+.build[data-at="4"] .rail li[data-rail="4"] { color: var(--white); }
+.build[data-at="5"] .card[data-card="0"] { opacity: 0; transform: translateY(-1.1rem) scale(0.93); }
+.build[data-at="5"] .card[data-card="1"] { opacity: 0; transform: translateY(-1.1rem) scale(0.93); }
+.build[data-at="5"] .card[data-card="2"] { opacity: 0; transform: translateY(-1.1rem) scale(0.93); }
+.build[data-at="5"] .card[data-card="3"] { opacity: 1; transform: translateY(-1.10rem) scale(0.930); } .build[data-at="5"] .card[data-card="3"]::after { opacity: 0.50; }
+.build[data-at="5"] .card[data-card="4"] { opacity: 1; transform: translateY(-0.55rem) scale(0.965); } .build[data-at="5"] .card[data-card="4"]::after { opacity: 0.25; }
+.build[data-at="5"] .card[data-card="5"] { opacity: 1; transform: none; }
+.build[data-at="5"] .rail li[data-rail="0"]::after { transform: none; }
+.build[data-at="5"] .rail li[data-rail="1"]::after { transform: none; }
+.build[data-at="5"] .rail li[data-rail="2"]::after { transform: none; }
+.build[data-at="5"] .rail li[data-rail="3"]::after { transform: none; }
+.build[data-at="5"] .rail li[data-rail="4"]::after { transform: none; }
+.build[data-at="5"] .rail li[data-rail="5"]::after { transform: none; }
+.build[data-at="5"] .rail li[data-rail="5"] { color: var(--white); }
+
+/* The drawing: 60% of the width, held by the screen's height while live. */
+.sheet { position: relative; margin: 0; width: 100%; }
+.swipe { display: none; margin-top: 0.5rem; font-size: 0.8rem; color: var(--on-dark-soft); }
+@media (min-width: 900px) { .build:not([data-live]) .layout { align-items: start; } .build:not([data-live]) .sheet { position: sticky; top: calc(var(--nav-h) + 2rem); } }
+
+@media (max-width: 899px) {
+  .layout { grid-template-columns: 1fr; }
+  .sheet { order: -1; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .sheet::-webkit-scrollbar { display: none; }
+  .sheet svg { width: 46rem; max-width: none; }
+  .swipe { display: block; }
+}
+
+/* Short windows (the founder's 1345 x 600): tighter cards so the longest stage fits without clipping. */
+@media (min-width: 900px) and (max-height: 720px) {
+  .intro { font-size: 0.88rem; line-height: 1.45; margin-top: 0.5rem; }
+  .build[data-live] .rail { margin-top: 0.7rem; }
+  .card h3 { font-size: 1.35rem; }
+  .summary { font-size: 0.84rem; line-height: 1.4; }
+  .work { gap: 0.15rem; font-size: 0.82rem; line-height: 1.35; margin-top: 0.5rem; }
+  .receives { font-size: 0.82rem; padding-top: 0.5rem; }
+  .build[data-live] .deck { height: calc(100svh - var(--nav-h) - 11.5rem); }
+}

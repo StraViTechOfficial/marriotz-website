@@ -1,40 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Footer } from "@/components/site/Footer";
-import { Header } from "@/components/site/Header";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 
-const anek = localFont({
-  src: "../fonts/anek-latin.woff2",
-  weight: "100 800",
-  variable: "--font-anek",
+const mona = localFont({
+  src: "../fonts/mona-sans.woff2",
+  weight: "200 900",
+  variable: "--font-mona",
   declarations: [{ prop: "font-stretch", value: "75% 125%" }],
-});
-const hind = localFont({
-  src: [
-    { path: "../fonts/hind-400.woff2", weight: "400" },
-    { path: "../fonts/hind-500.woff2", weight: "500" },
-    { path: "../fonts/hind-600.woff2", weight: "600" },
-  ],
-  variable: "--font-hind",
 });
 
 export const metadata: Metadata = {
-  title: "Turnkey electrical contractor in Pune, 132 kV to 230 V | Marriotz",
+  title: { default: "Marriotz Electromech & Engineering Projects | Turnkey Electrical Contractor, Pune", template: "%s | Marriotz" },
   description:
-    "Marriotz builds tower lines, substations, cabling and building wiring in Maharashtra, and takes the drawings through approval to charging permission.",
+    "Marriotz is a turnkey electrical contractor in Pune. Design, supply, installation, testing and commissioning of substations, lines, panels, solar and building wiring.",
   robots: { index: false, follow: false }, // until launch
 };
-export const viewport: Viewport = { themeColor: "#f3f3f0" };
+export const viewport: Viewport = { themeColor: "#171a1c" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${anek.variable} ${hind.variable}`}>
+    <html lang="en-IN" className={mona.variable}>
       <body>
-        <Header />
         {children}
-        <Footer />
       </body>
     </html>
   );

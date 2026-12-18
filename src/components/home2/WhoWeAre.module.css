@@ -1,0 +1,39 @@
+/* Who we are, after Adler: two columns in 1150 px; tinted text card with amber left bar, value rows, 4:5 framed photo. */
+.head { display: grid; justify-items: center; gap: 1.1rem; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
+.head h2 { font-size: var(--h2); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; max-width: 1150px; margin-inline: auto; }
+
+.card { padding: 0.75rem 1.25rem 0.75rem 1.5rem; border-left: 4px solid var(--brand); border-radius: 0 var(--r-md) var(--r-md) 0; background: var(--tint); }
+.card p { font-size: 1rem; line-height: 1.625; color: var(--ink-soft); }
+.card .led { margin-top: 1rem; padding-top: 0.5rem; border-top: 1px solid var(--tint-line); font-size: 0.875rem; font-weight: 600; line-height: 1.45; color: var(--brand-ink); }
+
+.values { display: grid; gap: 1rem; margin-top: 2rem; list-style: none; }
+.values li { display: flex; gap: 1rem; padding: 1rem; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--tint);
+  box-shadow: 0 1px 2px rgb(16 24 32 / 0.04); transition: border-color 0.2s; }
+.values li:hover { border-color: var(--brand-line); }
+.n { padding-top: 2px; font-size: 1.125rem; font-weight: 700; line-height: 1.5; color: var(--brand-head); }
+.values h3 { font-size: 1rem !important; font-weight: 700 !important; letter-spacing: 0 !important; line-height: 1.5 !important; color: var(--text); }
+.values p { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.6; color: var(--muted); }
+.btn { margin-top: 2rem; }
+
+.media { position: relative; width: 100%; max-width: 28rem; margin-inline: auto; }
+.frame { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border: 1px solid var(--border); border-radius: 1rem; background: var(--footer);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25); }
+.frame img { object-fit: cover; }
+.frame::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(21 24 27 / 0.88), transparent); }
+.frame figcaption { position: absolute; left: 1.5rem; right: 9rem; bottom: 1.6rem; z-index: 1; font-size: 1.125rem; font-weight: 600; line-height: 1.4; color: var(--white); }
+.frame figcaption span { display: block; margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--brand); }
+.badge { position: absolute; right: -1rem; bottom: -1.1rem; z-index: 2; display: grid; padding: 1rem 1.1rem; border-radius: var(--r-md); background: var(--brand);
+  color: var(--ink); font-size: 0.6875rem; font-weight: 600; box-shadow: 0 10px 24px rgb(252 168 12 / 0.35); }
+.badge strong { font-size: 1.875rem; font-weight: 700; line-height: 1.2; }
+.badge small { font-size: 1.25rem; }
+
+@media (max-width: 1024px) {
+  .grid { grid-template-columns: 1fr; gap: 3.5rem; }
+  .media { order: -1; max-width: 26rem; }
+}
+@media (max-width: 640px) {
+  .badge { right: 0.75rem; }
+  .frame figcaption { right: 1.5rem; bottom: 4.5rem; }
+}
+@media (max-width: 480px) { .btn { white-space: normal; } }
