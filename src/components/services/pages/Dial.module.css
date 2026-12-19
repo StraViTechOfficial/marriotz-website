@@ -1,0 +1,51 @@
+/* /services disc. Base = stacked blocks (phone, short window, reduced motion, no JavaScript); [data-hold] = the held disc. */
+@property --sw { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.dial { --ease: cubic-bezier(0.2, 0.7, 0.1, 1); margin-top: var(--nav-h); background: var(--black); color: var(--white); overflow: clip; }
+.disc, .cue { display: none; }
+.dial .text h2 { text-wrap: balance; margin: 0.2rem 0 0.8rem; font-size: clamp(2.2rem, 9vw, 3rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 0.98; letter-spacing: -0.005em; }
+.text p { margin-bottom: 1rem; line-height: 1.45; color: var(--on-dark-soft); }
+.text ul { list-style: none; }
+.text li { position: relative; display: flex; align-items: center; min-height: 2.75rem; padding-left: 1.1rem; border-top: 1px solid var(--line-on-dark); font-weight: 500; }
+.text li::before { content: ""; position: absolute; left: 0; top: calc(50% - 0.175rem); width: 0.35rem; height: 0.35rem; background: var(--brand); }
+.text li:last-child { border-bottom: 1px solid var(--line-on-dark); }
+.open { margin-top: 1.25rem; }
+.entry { display: grid; gap: 1.5rem; padding: 0 var(--pad-x) 2.5rem; }
+/* stacked photo: cut by a true circle through its two top corners */
+.photo { position: relative; aspect-ratio: 3 / 2; margin-inline: calc(var(--pad-x) * -1); background: var(--brand); clip-path: circle(61.3% at 50% 21.875%); }
+.photo span { display: block; height: 100%; clip-path: circle(calc(61.3% - 4px) at 50% 21.875%); }
+.photo img { width: 100%; height: 100%; object-fit: cover; }
+
+.dial[data-hold] { height: calc(100svh - var(--nav-h) + 165svh); }
+.dial[data-hold] .pin { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); overflow: hidden; }
+.dial[data-hold] .disc { display: block; position: absolute; top: 50%; left: calc(var(--cx, 200px) - var(--r, 334px)); width: calc(var(--r, 334px) * 2); height: calc(var(--r, 334px) * 2); margin-top: calc(var(--r, 334px) * -1); border-radius: 50%; overflow: hidden; isolation: isolate; }
+.disc div, .disc img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.disc img { object-fit: cover; }
+.disc::after { content: ""; position: absolute; inset: 0; z-index: 3; border: 4px solid var(--brand); border-radius: 50%; }
+.dial[data-hold] .entry { position: absolute; inset: 0; display: block; padding: 0; pointer-events: none; }
+.dial[data-hold] .photo { display: none; }
+.dial[data-hold] .text { position: absolute; left: 49vw; right: max(var(--pad-x), calc((100vw - var(--wrap)) / 2)); max-width: 48rem; top: 50%; transform: translateY(-50%); opacity: 0; visibility: hidden; }
+.dial[data-hold] .text h2 { margin: 0 0 0.5rem; font-size: clamp(2rem, min(4.1vw, 9.4svh), 6rem); }
+.dial[data-hold] .text p { margin-bottom: clamp(0.5rem, 1.8svh, 1.2rem); font-size: clamp(1rem, min(1.15vw, 2.4svh), 1.5rem); }
+.dial[data-hold] .text li { min-height: clamp(2.2rem, 6svh, 4.2rem); font-size: clamp(0.95rem, min(1.15vw, 2.4svh), 1.5rem); }
+.dial[data-hold] .open { margin-top: clamp(0.9rem, 2.6svh, 1.6rem); }
+.dial[data-hold] .entry[data-on] { z-index: 3; pointer-events: auto; }
+.dial[data-hold] .entry[data-on] .text { opacity: 1; visibility: visible; }
+.dial[data-hold] [data-on] h2, .dial[data-hold] [data-on] .text p, .dial[data-hold] [data-on] li, .dial[data-hold] [data-on] .open { animation: arrive 0.45s var(--ease) 0.2s both; }
+.dial[data-hold] [data-on] li { animation-delay: calc(0.28s + var(--k) * 0.045s); }
+.dial[data-hold] [data-on] .open { animation-delay: 0.62s; }
+@keyframes arrive { from { opacity: 0; transform: translateX(24px); } }
+
+/* Scroll symbol: a mouse in a ring that fills in the five seconds before the next turn; pause beside it */
+.dial[data-hold] .cue { position: absolute; z-index: 5; left: 42vw; bottom: clamp(0.6rem, 2.6svh, 2rem); display: flex; align-items: center; transform: translateX(-50%); }
+.cue button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--on-dark-soft); cursor: pointer; transition: color 0.25s; }
+.cue button:hover { color: var(--white); }
+.cue svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ringBg { opacity: 0.28; }
+.ring { stroke: var(--brand); stroke-width: 2; stroke-dasharray: 119.4; stroke-dashoffset: 119.4; transform: rotate(-90deg); transform-origin: 22px 22px; }
+.dot { animation: dot 2.2s ease-in-out infinite; }
+@keyframes dot { 0%, 25% { transform: none; opacity: 1; } 65% { transform: translateY(5px); opacity: 0; } 66% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+.playIcon { display: none; }
+.cue[data-off] .playIcon { display: block; }
+.cue[data-off] .pauseIcon { display: none; }
+.cue[data-end] button { visibility: hidden; }
+.dial[data-away] .dot { animation-play-state: paused; }

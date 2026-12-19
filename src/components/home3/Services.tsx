@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { SERVICES } from "@/content/m/services";
 import { projectsFor } from "@/content/m/projects";
 import sh from "./shared.module.css";
@@ -51,7 +51,7 @@ export function Services() {
                     <Image src={ph.src} alt="" fill sizes="(max-width: 860px) 100vw, 40vw" />
                     {ph.caption ? <figcaption>{ph.caption}</figcaption> : null}
                   </div>
-                  <Link href={`/?work=${sv.slug}#project-map`} className={s.related}>
+                  <Link href={`/projects?work=${sv.slug}#project-map`} className={s.related}>
                     <span>Related projects</span><b>{related}</b><span aria-hidden="true">→</span>
                   </Link>
                 </figure>

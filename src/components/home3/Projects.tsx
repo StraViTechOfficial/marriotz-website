@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { FEATURED, PROJECTS } from "@/content/m/projects";
-import { Cta, Rule } from "./kit";
+import { Arrow, Cta, Rule } from "./kit";
 import { ProjectsMotion } from "./ProjectsMotion";
 import sh from "./shared.module.css";
 import s from "./Projects.module.css";
@@ -10,16 +10,11 @@ import s from "./Projects.module.css";
 // photo set, status, voltage, sector, a short scope and a spec block. The rail swipes sideways; buttons step it.
 // The cards rise in and their photos are uncovered as the section arrives (ProjectsMotion).
 // Without JS: the rail still scrolls sideways and every card shows its first photo.
-const Arrow = ({ back }: { back?: boolean }) => (
-  <svg viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" style={back ? { transform: "scaleX(-1)" } : undefined}>
-    <path d="M0 6h16M11 1l5 5-5 5" />
-  </svg>
-);
 
 export function Projects() {
   const n = FEATURED.length;
   return (
-    <section className={`${sh.black} ${sh.pad} ${sh.onBlack} ${s.section}`} aria-labelledby="projects-title" data-projects>
+    <section className={`${sh.black} ${sh.pad} ${sh.onBlack} ${s.section} ${s.tail}`} aria-labelledby="projects-title" data-projects>
       <div className="wrap">
         <Rule dark aside={`${n} of ${PROJECTS.length}`}>Selected projects</Rule>
         <div className={s.head}>
@@ -36,7 +31,7 @@ export function Projects() {
               <button type="button" className={s.step} data-rail-prev aria-label="Previous projects" disabled><Arrow back /></button>
               <button type="button" className={s.step} data-rail-next aria-label="Next projects"><Arrow /></button>
             </div>
-            <Cta href="/projects">All projects</Cta>
+            <Cta href="/projects">All {PROJECTS.length} projects</Cta>
           </div>
         </div>
       </div>

@@ -1,32 +1,25 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SERVICES } from "@/content/m/services";
-import { PageBanner } from "@/components/ui/ui";
-import { ServiceDetail } from "@/components/services/ServiceDetail";
+import { SERVICE_PAGES } from "@/content/m/service-pages";
+import { ServicePage } from "@/components/services/pages/ServicePage";
 
 type Props = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return SERVICES.map((s) => ({ slug: s.slug }));
+  return SERVICE_PAGES.map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const sv = SERVICES.find((s) => s.slug === slug);
-  if (!sv) return {};
-  return { title: `${sv.title} | Marriotz Electromech & Engineering Projects`, description: sv.short };
+  const page = SERVICE_PAGES.find((p) => p.slug === slug);
+  return page ? { title: page.name, description: page.sub } : {};
 }
 
-export default async function ServicePage({ params }: Props) {
+export default async function Page({ params }: Props) {
   const { slug } = await params;
-  const sv = SERVICES.find((s) => s.slug === slug);
-  if (!sv) notFound();
-  return (
-    <>
-      <PageBanner title={sv.title} sub="Detailed breakdown of our engineering capabilities." image={sv.banner} />
-      <ServiceDetail service={sv} />
-    </>
-  );
+  const page = SERVICE_PAGES.find((p) => p.slug === slug);
+  if (!page) notFound();
+  return <ServicePage page={page} />;
 }

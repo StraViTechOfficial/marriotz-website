@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import s from "./kit.module.css";
 
 /** Section rule: a hairline across the top of a section, a small plain label under its left end and,
@@ -26,3 +26,10 @@ export function Cta({ href, children, tone = "amber" }: { href: string; children
   );
   return /^(https?:|mailto:|tel:)/.test(href) ? <a className={cls} href={href}>{inner}</a> : <Link className={cls} href={href}>{inner}</Link>;
 }
+
+// The rail arrow (projects and client references)
+export const Arrow = ({ back }: { back?: boolean }) => (
+  <svg viewBox="0 0 18 12" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" style={back ? { transform: "scaleX(-1)" } : undefined}>
+    <path d="M0 6h16M11 1l5 5-5 5" />
+  </svg>
+);

@@ -102,3 +102,4 @@
 .card { isolation: isolate; } /* keeps the photo's layer inside the card, under the site header */
 /* Buttons and counters do nothing without the script: shown once ProjectsMotion is running. */
 .section:not([data-ready]) .flipBtn, .section:not([data-ready]) .steps, .section:not([data-ready]) .progress { visibility: hidden; }
+.tail { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); } /* the testimonials follow on the same black */

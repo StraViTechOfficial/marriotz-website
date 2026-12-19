@@ -7,8 +7,23 @@
 .col a { color: var(--text); text-decoration: none; transition: color 0.2s; }
 .col a:hover { color: var(--brand-ink); }
 .addr { color: var(--muted); line-height: 1.5; }
-.word { margin-top: clamp(2.5rem, 6vw, 4.5rem); font-size: clamp(4.5rem, 17.5vw, 17rem); font-stretch: var(--display-stretch); font-weight: 650; line-height: 0.8;
-  letter-spacing: -0.02em; text-transform: uppercase; color: var(--ink); white-space: nowrap; overflow: hidden; }
+/* The name set huge, with "Electromech / & Engineering Projects" beside it in Bricolage Grotesque. Sizes are shares of
+   the wrap's width (cqi), measured so both lines fill the space beside MARRIOTZ and match its height. Phones: the
+   lines go under it. */
+.word { container-type: inline-size; margin-top: clamp(2.5rem, 6vw, 4.5rem); white-space: nowrap; overflow: hidden; }
+.word > span { vertical-align: top; }
+.big { display: inline-block; font-size: 15.1cqi; font-stretch: var(--display-stretch); font-weight: 650; line-height: 0.8; letter-spacing: -0.02em;
+  text-transform: uppercase; color: var(--ink); }
+.side { display: inline-flex; flex-direction: column; justify-content: space-between; height: calc(15.1cqi * 0.8); margin-left: 1.5cqi; }
+.l1, .l2 { display: block; line-height: 0.9; }
+.l1 { font-size: 8.2cqi; color: var(--ink); }
+.l2 { font-size: 4.5cqi; color: var(--brand-ink); }
+@container (max-width: 639px) {
+  .big { display: block; font-size: 30cqi; }
+  .side { display: flex; height: auto; gap: 0.35rem; margin: 0.9rem 0 0; }
+  .l1 { font-size: 16.4cqi; }
+  .l2 { font-size: 9.1cqi; }
+}
 .bottom { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding-block: 1.5rem; margin-top: 1.25rem; border-top: 1px solid var(--paper-line);
   font-size: 0.8rem; color: var(--muted); }
 @media (max-width: 900px) { .top { grid-template-columns: 1fr 1fr; } }

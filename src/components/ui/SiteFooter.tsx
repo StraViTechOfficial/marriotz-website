@@ -1,8 +1,12 @@
-import Link from "next/link";
+import Link from "@/components/ui/Link";
 import { COMPANY, CONTACT, NAV } from "@/content/m/company";
 import { SERVICES } from "@/content/m/services";
 import { Cta } from "@/components/home3/kit";
+import { Bricolage_Grotesque } from "next/font/google";
 import s from "./SiteFooter.module.css";
+
+// The two lines beside the wordmark (founder's pick, 19 Dec 2026: option 4 of the font lab). Self-hosted by next/font.
+const bric = Bricolage_Grotesque({ subsets: ["latin"], weight: "500", display: "swap" });
 
 // BaseGrid's footer: white, a line about the firm with one action, three columns, and the name set huge.
 export function SiteFooter() {
@@ -15,7 +19,7 @@ export function SiteFooter() {
         </div>
         <nav className={s.col} aria-label="Footer">
           <h3>Explore</h3>
-          <ul>{NAV.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/contact">Contact</Link></li></ul>
+          <ul>{NAV.map((l) => <li key={l.label}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/contact">Get in touch</Link></li></ul>
         </nav>
         <div className={s.col}>
           <h3>Services</h3>
@@ -31,7 +35,10 @@ export function SiteFooter() {
         </div>
       </div>
       <div className="wrap">
-        <p className={s.word} aria-hidden="true">Marriotz</p>
+        <p className={s.word} aria-hidden="true">
+          <span className={s.big}>Marriotz</span>
+          <span className={`${s.side} ${bric.className}`}><span className={s.l1}>Electromech</span><span className={s.l2}>&amp; Engineering Projects</span></span>
+        </p>
         <div className={s.bottom}>
           <span>© {new Date().getFullYear()} {COMPANY.name}</span>
           <span>Pune, Maharashtra</span>

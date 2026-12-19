@@ -1,0 +1,28 @@
+/* 404: black, full window under the bar, one line drawing */
+.page { display: flex; flex-direction: column; justify-content: space-between; min-height: 100svh; padding-top: calc(var(--nav-h) + clamp(2rem, 7svh, 5rem)); background: var(--black); color: var(--white); overflow: hidden; }
+.inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2rem clamp(2rem, 6vw, 6rem); align-items: center; }
+.title.title { font-size: clamp(2.6rem, min(5vw, 11svh), 4.8rem); font-stretch: var(--display-stretch); line-height: 0.98; letter-spacing: -0.01em; }
+.lead { margin: 1.1rem 0 1.9rem; max-width: 28rem; font-size: var(--size-lead); line-height: 1.55; color: var(--on-dark-soft); text-wrap: pretty; }
+.ways { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.code { font-size: clamp(9rem, min(25vw, 52svh), 24rem); font-stretch: var(--display-stretch); font-weight: 650; line-height: 0.8; letter-spacing: -0.02em; color: #24272a; user-select: none; }
+
+/* The line crosses the whole window; the switch sits right of the middle */
+.line { width: clamp(9rem, 16vw, 14rem); margin: clamp(1.25rem, 4svh, 3rem) 0 clamp(2rem, 7svh, 4.5rem) 49vw; } /* the wires run far past both sides of the drawing; .page clips them */
+.line svg { display: block; width: 100%; overflow: visible; }
+.line path, .hinge { stroke-width: 3; vector-effect: non-scaling-stroke; }
+.on { stroke: var(--brand); }
+.dead { stroke: #3b3f43; }
+.hinge { fill: var(--black); stroke: var(--brand); }
+.blade { transform-origin: 62px 90px; transform: rotate(-38deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .blade { animation: open 0.7s cubic-bezier(0.6, 0, 0.2, 1) 0.5s both; }
+  .dead { animation: off 0.2s linear 0.65s both; }
+}
+@keyframes open { from { transform: none; } }
+@keyframes off { from { stroke: var(--brand); } }
+
+@media (max-width: 860px) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .code { order: -1; font-size: clamp(8rem, 46vw, 16rem); }
+  .line { margin-left: 18vw; }
+}

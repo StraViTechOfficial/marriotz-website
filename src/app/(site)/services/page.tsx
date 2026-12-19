@@ -1,24 +1,22 @@
 import type { Metadata } from "next";
-import { PageBanner } from "@/components/ui/ui";
-import { ServiceCards } from "@/components/services/ServiceCards";
-import { Process } from "@/components/services/Process";
+import { SERVICE_PAGES } from "@/content/m/service-pages";
+import { Contact } from "@/components/home3/Contact";
+import { Dial } from "@/components/services/pages/Dial";
 
 export const metadata: Metadata = {
-  title: "Engineering Services | Marriotz Electromech & Engineering Projects",
+  title: "Electrical Contracting Services",
   description:
-    "Turnkey electrification, EHV substations and lines up to 220 kV, HT/LT panels, bus duct and automation, and statutory approvals with MSEDCL, MSETCL, MIDC and PWD.",
+    "Turnkey electrification, substations and lines up to 132 kV, HT/LT panels, bus duct and automation, and approvals with MSEDCL, MSETCL, MIDC and the Electrical Inspector.",
 };
+
+const ENTRIES = SERVICE_PAGES.map(({ slug, name, short, photo, items }) => ({ slug, name, short, photo, items: items.map(({ id, title }) => ({ id, title })) }));
 
 export default function ServicesPage() {
   return (
     <>
-      <PageBanner
-        title="ENGINEERING SERVICES"
-        sub="Electrical contracting from design and approvals to installation, testing and commissioning."
-        image="/img/services/switchgear-testing-v2.jpg"
-      />
-      <ServiceCards />
-      <Process />
+      <h1 className="visually-hidden">Our services</h1>
+      <Dial entries={ENTRIES} />
+      <Contact />
     </>
   );
 }

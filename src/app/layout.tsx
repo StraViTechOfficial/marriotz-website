@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#171a1c" };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={mona.variable}>
+    <html lang="en-IN" className={mona.variable} suppressHydrationWarning /* the About page marks <html> before paint so its head opens without a flash */>
       <body>
         {children}
       </body>

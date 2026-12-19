@@ -5,7 +5,6 @@ import { About } from "@/components/home3/About";
 import { Services } from "@/components/home3/Services";
 import { Build } from "@/components/home3/build/Build";
 import { Projects } from "@/components/home3/Projects";
-import { Reach } from "@/components/home3/Reach";
 import { Testimonials } from "@/components/home3/Testimonials";
 import { Faq } from "@/components/home3/Faq";
 import { Contact } from "@/components/home3/Contact";
@@ -29,7 +28,6 @@ export default function Home() {
       <Services />
       <Build />
       <Projects />
-      <Reach />
       <Testimonials />
       <Faq />
       <Contact />

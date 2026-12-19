@@ -1,87 +1,58 @@
-/* Home 8: client references on black. Heading on top; the clients left, the chosen quote over its project photo right.
-   The stage holds all six panels in one grid cell, so it is as tall as the longest quote and never jumps on a switch. */
-.refs { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 2fr); column-gap: clamp(2rem, 4vw, 4rem); align-items: stretch; }
-.head { grid-column: 1 / -1; margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem); }
-.head h2 { margin-top: 0; }
+/* Home 8: client references in BaseGrid's manner. The track is one grid cell holding two layers: the centre
+   (sticky, the heading) and the two columns of cards, which scroll past it at page speed. */
+.section { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(5rem, 10vw, 8rem); }
+/* Since the map left Home (19 Dec) this follows the black projects rail: a hairline marks where one ends */
+.section { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1); }
+.track { display: grid; }
+.track > * { grid-area: 1 / 1; }
 
-/* Clients: the selector. One amber bar slides to the chosen row (JS sets its place and height). */
-.clients { position: relative; display: grid; align-content: start; border-top: 1px solid var(--line-on-dark); }
-.bar { position: absolute; left: 0; top: 0; width: 3px; height: 1px; background: var(--brand); transform-origin: 0 0; transform: scaleY(0);
-  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); z-index: 1; }
-.client { display: grid; gap: 0.2rem; padding: 0.8rem 0.5rem 0.8rem 1.15rem; border: 0; border-bottom: 1px solid var(--line-on-dark); background: none;
-  color: var(--on-black); text-align: left; font: inherit; cursor: pointer; transition: color 0.25s, background-color 0.25s; }
-.client b { font-size: 1rem; font-weight: 600; line-height: 1.3; }
-.client small { font-size: 0.8rem; color: var(--on-black); }
-.client:hover { color: var(--white); background: rgb(255 255 255 / 0.03); }
-.client[aria-selected="true"] { color: var(--white); background: rgb(255 255 255 / 0.05); }
-.client:focus-visible { outline: 2px solid var(--brand); outline-offset: -2px; }
+/* Centre: heading, one line on what the cards are, and the next step. Held mid-screen while the cards pass. */
+.centre { position: sticky; top: var(--nav-h); z-index: 1; display: grid; place-items: center; align-self: start; height: calc(100svh - var(--nav-h));
+  pointer-events: none; }
+.centreIn { display: grid; justify-items: center; gap: 1.1rem; max-width: min(24rem, 100% - 2 * min(26rem, 33%) - 2rem); text-align: center; pointer-events: auto; }
+.centreIn h2 { margin: 0; font-size: clamp(2rem, min(3.4vw, 8svh), 3.4rem) !important; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .centreIn > * { animation: rise linear both; animation-timeline: view(); animation-range: entry 10% entry 70%; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(2.5rem); } }
 
-/* Stage: photo left, quote right. The card colour sits on the stage, not the panels, so the old photo shows
-   through while the new one fades in over it. */
-.stage { display: grid; min-width: 0; }
-.panels { display: grid; background: var(--card-dark); border: 1px solid var(--line-on-dark); }
-.panel { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.1fr); margin: 0; }
-.refs[data-ready] .panel:not([data-on]):not([data-out]) { visibility: hidden; }
-.refs[data-ready] .panel[data-out] { z-index: 1; }
-.refs[data-ready] .panel[data-on] { z-index: 2; }
-.photo { position: relative; overflow: hidden; min-height: 100%; }
-.photo span { position: absolute; inset: 0; }
+/* Two columns at the edges; the right one (first in reading order) starts higher */
+.cols { display: flex; flex-direction: row-reverse; justify-content: space-between; padding-bottom: 8svh; }
+.col { display: grid; align-content: start; gap: clamp(3rem, 9svh, 6rem); width: min(27rem, 34%); }
+.col:first-child { padding-top: 4svh; }
+.col:last-child { padding-top: 38svh; }
+
+/* A reference card */
+.card { display: flex; flex-direction: column; gap: 1.1rem; margin: 0; padding: clamp(1.25rem, 2vw, 1.75rem); border: 1px solid var(--line-on-dark); background: var(--card-dark); }
+.photo { position: relative; aspect-ratio: 16 / 7; overflow: hidden; }
 .photo img { object-fit: cover; }
-.body { display: flex; flex-direction: column; gap: 1.5rem; padding: clamp(1.5rem, 2.8vw, 2.5rem); min-width: 0; }
-.who { display: none; }
-.quote { margin: 0; font-size: clamp(1.1rem, 1.45vw, 1.35rem); font-weight: 450; line-height: 1.45; letter-spacing: -0.005em; color: var(--white); }
-.ref { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: end; justify-content: space-between; margin: auto 0 0; padding-top: 1.25rem;
-  border-top: 1px solid var(--line-on-dark); color: var(--white); text-decoration: none; }
-.ref > span:first-child { display: grid; gap: 0.2rem; min-width: 0; }
-.ref small { font-size: 0.75rem; color: var(--brand); }
-.ref b { font-size: 1rem; font-weight: 600; line-height: 1.3; }
-.ref em { font-style: normal; font-size: 0.82rem; color: var(--on-black); }
-.go { font-size: 0.8rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+.photo::after { content: ""; position: absolute; inset: auto 0 0; height: 60%; background: linear-gradient(to top, rgb(0 0 0 / 0.75), transparent); }
+.caption { position: absolute; left: 0; bottom: 0; z-index: 1; margin: 0; padding: 0.8rem 2.2rem 0.8rem 0.9rem; font-size: 0.85rem; font-weight: 600; line-height: 1.3; color: var(--white); }
+.facts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.facts li { padding: 0.25rem 0.55rem; border: 1px solid var(--line-on-dark); font-size: 0.72rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--on-black); }
+.facts li:first-child { border-color: color-mix(in srgb, var(--brand) 55%, transparent); color: var(--brand); }
+.quote { margin: 0; font-size: clamp(1rem, 1.2vw, 1.1rem); line-height: 1.6; color: rgb(255 255 255 / 0.88); }
+.foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-top: auto; padding-top: 1rem; border-top: 1px solid var(--line-on-dark); }
+.who { display: grid; gap: 0.2rem; min-width: 0; flex: 1 1 12rem; }
+.who b { font-size: 1rem; font-weight: 650; color: var(--white); }
+.who small { font-size: 0.8rem; color: var(--on-black); }
+.go { font-size: 0.75rem; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; color: var(--white); text-decoration: none; }
 .go i { display: inline-block; font-style: normal; color: var(--brand); transition: transform 0.25s; }
-a.ref:hover .go i { transform: translateX(3px); }
-a.ref:hover b { color: var(--brand); }
-a.ref:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
+.go:hover { color: var(--brand); }
+.go:hover i { transform: translateX(3px); }
+.go:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
 
-/* Previous / next with a count: phones only (the client list does this job on wider screens) */
-.pager { display: none; }
-
-/* No JS: no selector; every quote with its client, one after another */
-.refs:not([data-ready]) { grid-template-columns: minmax(0, 1fr); }
-.refs:not([data-ready]) .clients, .refs:not([data-ready]) .pager { display: none; }
-.refs:not([data-ready]) .panels { gap: 1px; background: var(--line-on-dark); }
-.refs:not([data-ready]) .panel { grid-area: auto; background: var(--card-dark); }
-.refs:not([data-ready]) .who { display: grid; }
-
-/* Short windows (the founder's 1345 x 600): keep the stage inside one screen */
-@media (min-width: 861px) and (max-height: 720px) {
-  .quote { font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.42; }
-  .body { gap: 1.1rem; padding: 1.6rem 1.8rem; }
-  .client { padding-block: 0.7rem; }
+/* Phones and narrow tablets: heading on top, the six cards as one sideways strip, in reading order */
+@media (max-width: 899px) {
+  .track { display: block; }
+  .centre { position: static; height: auto; display: block; margin-bottom: 2rem; }
+  .centreIn { max-width: none; justify-items: start; text-align: left; }
+  .cols { display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 26rem); gap: 1rem; padding: 0 var(--pad-x) 0.25rem;
+    margin-inline: calc(-1 * var(--pad-x)); scroll-padding-inline: var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .cols::-webkit-scrollbar { display: none; }
+  .col { display: contents; }
+  .card { order: var(--o); scroll-snap-align: start; }
 }
-
-/* Phone: one client at a time. Photo on top, the client named in the panel, previous / next under it. */
-@media (max-width: 860px) {
-  .refs { grid-template-columns: minmax(0, 1fr); }
-  .clients { display: none; }
-  .panel { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
-  .body { gap: 1.1rem; padding: 1.25rem; }
-  .who { display: grid; gap: 0.15rem; }
-  .who b { font-size: 1rem; font-weight: 650; color: var(--white); }
-  .who span { font-size: 0.8rem; color: var(--on-black); }
-  .quote { font-size: 1.05rem; }
-  .ref { flex-direction: column; align-items: start; }
-  .panels { touch-action: pan-y; }
-  .refs[data-ready] .pager { display: flex; align-items: center; gap: 0.5rem; margin-top: 1rem; }
-  .pager p { margin: 0 auto 0 0; font-size: 0.9rem; color: var(--on-black); font-variant-numeric: tabular-nums; }
-  .pager p b { color: var(--white); }
-  .pager button { display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border: 1px solid var(--line-on-dark); background: none;
-    color: var(--white); font: inherit; font-size: 1.1rem; cursor: pointer; }
-  .pager button:active { border-color: var(--brand); }
-  .pager button:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
-}
-/* Narrow phones: photo on top (source photos are 500 px, so it never grows past that) */
-@media (max-width: 600px) {
-  .panel { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
-  .photo { min-height: 0; aspect-ratio: 16 / 10; }
-}
-@media (prefers-reduced-motion: reduce) { .bar, .client, .go i { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { .go i { transition: none; } }

@@ -31,3 +31,44 @@ export const FAQS: FaqItem[] = [
     a: "We are based in Rahatni, Pune, and work across Maharashtra, with projects in Pune, Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
   },
 ];
+
+// Home FAQ (home3/Faq.tsx): the same facts, ordered by what buyers ask first (research, 19 Dec), "industries" folded
+// into voltage, and "How do we start?" added. Each answer points to the page that shows it. Nothing here goes beyond
+// what marriotz.com states (no prices, timelines or licence numbers).
+export type HomeFaq = { q: string; a: string; link?: { href: string; text: string } };
+export const HOME_FAQ: HomeFaq[] = [
+  {
+    q: "Do you take complete turnkey projects?",
+    a: "Yes. We take the full electrical scope: planning, design and consultation, supply, installation, testing and commissioning, with in-house capability for every operation.",
+    link: { href: "/services/turnkey-electrical-projects", text: "Turnkey electrical projects" },
+  },
+  {
+    q: "Can you get MSEDCL / MSETCL approvals and charging permission?",
+    a: "Yes. We handle liaisoning with MSEDCL, MSETCL, MIDC and PWD for load sanction, plan approval, electrical inspection and charging permission, as we did for Nipro India's 132 kV substation at Shirwal.",
+    link: { href: "/services/approvals-and-liaisoning", text: "Approvals and liaisoning" },
+  },
+  {
+    q: "What voltage levels and sites do you work on?",
+    a: "From ELV and LT systems up to EHV: HT VCB panels up to 33 kV, 33/11 kV and 132/22 kV substations, and EHV lines up to 220 kV. For factories and industrial parks, utilities such as MSEDCL, IT offices and data centres, housing, hotels and wind power.",
+    link: { href: "/services/ehv-substations-and-lines", text: "Substations and lines" },
+  },
+  {
+    q: "Can you work from BOQs and drawings provided by consultants?",
+    a: "Yes. Send us the BOQ, single-line diagram or drawings. Our design and estimation team reviews them, prepares the estimate and executes to the approved design.",
+    link: { href: "/contact", text: "Send your drawings" },
+  },
+  {
+    q: "What testing is done before handover?",
+    a: "Every installation is tested before handover, with pre-commissioning tests on transformers, panels, cables and earthing, followed by commissioning and statutory documentation.",
+    link: { href: "/quality-safety", text: "Quality and safety" },
+  },
+  {
+    q: "Where do you work?",
+    a: "We are based in Rahatni, Pune, and work across Maharashtra, with projects in Pune, Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
+    link: { href: "/projects", text: "All projects" },
+  },
+  {
+    q: "How do we start?",
+    a: "Call or email us with the single-line diagram or BOQ, the load you need and the site location. Our design and estimation team reviews them and comes back with the estimate.",
+  },
+];

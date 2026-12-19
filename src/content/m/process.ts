@@ -51,3 +51,17 @@ export const STAGES: Stage[] = [
     receives: "Charging permission, test reports and as-built drawings",
   },
 ];
+
+// Home "How a project runs" cards (founder-approved mock-up by STITCH-DESIGNER, 19 Dec 2026: site-factory/builds/
+// marriotz-home/stage-panel/final.html). Shortened from STAGES above; the dropped detail (fault level and voltage
+// drop, relay secondary injection, earth resistance, jointing) belongs on the service pages. "Handover to your team"
+// is STITCH's wording. The client-confirmation items above still apply.
+export type HomeStage = { name: string; points: string[]; receives: string };
+export const HOME_STAGES: HomeStage[] = [
+  { name: "Load study and feasibility", points: ["Site survey and audit of the existing installation", "Maximum demand and contract demand", "Choice of supply voltage", "Route and right-of-way survey"], receives: "Load schedule and preliminary SLD" },
+  { name: "Design and engineering", points: ["SLD, GA and layout drawings", "Cable and equipment sizing", "Earthing and lightning protection", "Protection coordination and BOQ"], receives: "Approved SLD, drawings and BOQ" },
+  { name: "Statutory approvals", points: ["Load sanction or enhancement", "MSETCL connectivity and bay approval", "Electrical Inspector drawing approval", "MIDC, PWD and road-crossing permissions"], receives: "Load sanction and approved drawings" },
+  { name: "Procurement and inspection", points: ["Vendor drawing approval", "Approved makes only", "Inspection with test certificates", "Delivery to site"], receives: "Inspected equipment with test certificates" },
+  { name: "Installation and erection", points: ["Foundations, earth mat and earth pits", "Tower stringing or HT cable laying", "Transformer, panels, RMU and bus duct", "Cabling and terminations"], receives: "Installation complete to approved drawings" },
+  { name: "Testing and energisation", points: ["IR, ratio, BDV, relay and earth tests", "Electrical Inspector’s inspection", "Utility metering and charging", "Handover to your team"], receives: "Charging permission, test reports and as-built drawings" },
+];
