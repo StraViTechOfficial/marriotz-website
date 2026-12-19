@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/ui/Link";
 import { FEATURED, PROJECTS } from "@/content/m/projects";
-import { Arrow, Cta, Rule } from "./kit";
+import { Arrow, Cta } from "./kit";
 import { ProjectsMotion } from "./ProjectsMotion";
 import sh from "./shared.module.css";
 import s from "./Projects.module.css";
@@ -16,7 +16,6 @@ export function Projects() {
   return (
     <section className={`${sh.black} ${sh.pad} ${sh.onBlack} ${s.section} ${s.tail}`} aria-labelledby="projects-title" data-projects>
       <div className="wrap">
-        <Rule dark aside={`${n} of ${PROJECTS.length}`}>Selected projects</Rule>
         <div className={s.head}>
           <div>
             <h2 id="projects-title" className={sh.h2}>Executed across Maharashtra</h2>

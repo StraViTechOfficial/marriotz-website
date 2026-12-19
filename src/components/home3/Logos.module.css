@@ -2,7 +2,8 @@
 .band { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: stretch; background: var(--white);
   border-bottom: 1px solid var(--line); }
 .label { display: flex; align-items: center; padding: 0 clamp(1.25rem, 2.6vw, 2.5rem) 0 var(--gutter); border-right: 1px solid var(--line);
-  font-size: var(--size-small); color: var(--muted); white-space: nowrap; }
+  font-size: 0.74rem; font-weight: 650; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+/* Small labels across the site share one style: caps, tracked, 0.72-0.76rem (footer columns, card kickers, Rule) */
 .viewport { overflow: hidden; display: flex;
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }

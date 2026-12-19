@@ -16,7 +16,7 @@ export function Logos() {
     ));
   return (
     <section className={s.band} aria-labelledby="clients-label">
-      <p id="clients-label" className={s.label}>Clients include</p>
+      <p id="clients-label" className={s.label}>Trusted by</p>
       <div className={s.viewport}>
         <div className={s.track}>
           <ul className={s.group}>{items(false)}</ul>
