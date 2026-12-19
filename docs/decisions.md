@@ -106,3 +106,50 @@ Founder ruling: replicate adlercontracts.in as it is (pages, sections, layout) f
 - Founder asked for this section to be enhanced like Adler's portfolio, with animation and better cards. Home now has a second moving section (a light arrival and a sideways rail), at his request; the "one animated section per page" rule bends for it.
 - Horizontal scroll snap on the rail is fine; vertical scroll snap stays banned (see the How-we-work entry).
 - Map of Maharashtra is a true top view (Mercator), never squashed or tilted. Made at build time by tools/make-map.mjs with d3-geo and topojson (dev dependencies only).
+
+## 18 Dec 2026: Motion plan for the rest of the site (agreed by the founder with STITCH-DESIGNER)
+Full text: `~/stravitech/site-factory/STATUS.md`, "Marriotz motion plan". Each step still needs the founder's approval before it is built.
+- Replaces plan-v3's "one animated section per page at most" and the "still pages" of phase 5.
+- Home: "How a project runs" stays the main animation. Client references: the founder asked this session for one client per screen (pinned, photo half), which goes beyond the plan's "quote and photo change together"; his ask stands.
+- Services page: the four services one at a time (reference suffolk.com "How we build"). CSS sticky, about two screens; scroll picks the service; the photo wipe plays on its own clock; services also clickable. Phone, reduced motion, no JS: four plain photo cards. The 8-step process section goes, with nothing in its place (he rejected Home's six steps and a load/voltage tool).
+- Each of the four service pages opens with its own 2D hero that plays once in about 5 s, then stays finished; heading and quote button visible at once. Turnkey: cutaway building, power in, floors light, solar on the roof. Substations & Lines: single-line diagram draws itself, 132 kV in, breaker, transformer, 22 kV out. Panels: door opens, main live, feeders on, control screen updates. Approvals: file collects load sanction, plan approval, inspection, charging permission, then supply on; no authority logos or seals, no promised times.
+- Everywhere else: one small movement per section (about 0.5 s, once); About now gets them too. Still banned: site-wide fade-ups, parallax, tilt, count-ups, scroll snap, 3D.
+- Order: his verdict on Home, then Services section, then the Substations hero only, he checks it on his laptop, then the other three heroes, then small movements, Home first.
+- An engineer must check every equipment drawing before launch. Photos `services-5-*.jpg` (16 at 1000 px) are enough to start; some look like stock and one carries an "EEP" mark: the client replaces those.
+
+## 18 Dec 2026: How a project runs, new left panel (founder via STITCH-DESIGNER)
+- Founder called the stage cards "real bad", "raw info thrown on face"; approved STITCH's mock-up (`~/stravitech/site-factory/builds/marriotz-home/stage-panel/index.html`), which replaces the 4a stacking cards.
+- One list of six named stages, all visible; the current one opens (larger name, amber line, one sentence, "You receive" with a document icon per item); finished stages get an amber tick; names are buttons (desktop: scroll to the band). Phone: finished drawing on top, tap to open. Drops the card deck, 01-06 rail, intro, "Stage 0X / 06" and bullets.
+- Keeps Elevation, the GSAP timeline, forward-only build, six bands, native scroll. No JS: all six open. Panel height fixed across stages (grid-template-rows transition allowed). List follows scroll both ways, drawing forward only. Dropped test detail (IR, ratio, BDV, relay) moves to service pages; kept in process.ts until then.
+
+## 19 Dec 2026: How a project runs, final cards built
+- Founder approved STITCH's `final.html` ("yes go ahead"); the list, bento, grid and diagram versions were turned down. Built into Home: stacking cards (number, name, four ticked points, "You receive"), six plain clickable bars, no intro, no "Stage 0X / 06". Columns 40 / 60. Phones: one card at a time with bars and Previous / Next, finished drawing on top. No JS and reduced motion on desktop: all six cards as a list.
+- Text in `HOME_STAGES` (process.ts); `STAGES` keeps the full detail for the service pages.
+
+## 19 Dec 2026: How a project runs, one swipe per stage and auto-advance
+- Founder: needing a long scroll (one 60svh band) per stage was "really bad UX". Now the section is one screen; it holds when its top reaches the bar, and while it holds one scroll gesture of any size moves one stage (up goes back). Trackpad momentum after a step is absorbed (a gesture counts once; 0.9 s between steps). Down at 06 or up at 01 releases the page. Keys (arrows, Page Up/Down, Space) step too; bars jump.
+- Auto-advance: each stage's bar fills in 5 s (about the time to read ~25 words), then the next card comes; stops at 06; any swipe, key or click restarts the count; pauses while the pointer is on the cards, while the section is not held, or when the tab is hidden. Phones: same 5 s with bars and Previous / Next. Reduced motion: no auto-advance. The page never scrolls by itself.
+- This is a deliberate exception to "no scroll hijack" for this one section, at the founder's request. No CSS snap anywhere.
+- 19 Dec: founder marked Home "How a project runs" done (relayed by STITCH-DESIGNER). Next for Services: STITCH proposes a working mock-up of the Services section (four services, one at a time) for his approval first; do not start that section until the founder confirms which way.
+- 19 Dec fix: the hold did not catch in real Chrome (it glides each scroll past an exact stop point). Now the section is 140svh: the frame stays put over a short stretch and the reader is held anywhere in it (entering from above); at the ends the page jumps past the stretch and scrolls on. Tested with Chrome's smooth scrolling on.
+- 19 Dec, night fix (founder: "serious bugs, sometimes shows all cards"): a mouse wheel was trapped (notches 120 ms apart read as one endless gesture, all swallowed); now a notch counts as a new gesture. A fast spin that jumped the whole stretch now holds too. A jump back no longer slides every card across the deck. Touch screens of any width get Previous / Next instead of the hold. Tests: tools/swipe-test.cjs (trackpad) passes unchanged.
+
+## 19 Dec 2026: Content source rule (founder)
+- marriotz.com (`source/`) is the first source for every fact. Where it says nothing, use the seeded content (`docs/seeded/`, lines marked SEED in `src/content/m/`) without asking. New seeded lines go into `docs/seeded/` for the client to confirm.
+- About redo approved: page head with 3-photo slider, who we are + figures, from the founder, "Range of work" voltage selector (the one animated section), why clients choose us as claim + proof rows, team in tabs, next links + contact. Mock-up in Stitch first. Research: `research/09-about-pages.md`.
+- 19 Dec, later: founder found the Stitch About mock-up "very simple". **About becomes a scroll story** (exception to "no storytelling", About only): continuity between chapters, real photos, scroll motion (reveals, rotation, scale, pinned moments) with GSAP; no drawn or 3D scenes, no substation drawing, no redundant information. Three research agents first, then a proposal for his approval.
+- 19 Dec, later still: founder dropped the scroll story ("lets not have story"). About = the Stitch v2 layout as simple professional cards and screens, each with a simple animation (reveals, small scale/rotate settle, tab crossfades). Story proposal kept in `docs/plan-about-story.md` as rejected.
+
+## 19 Dec 2026: About page, final direction of the day (founder)
+- Layout kept (hero + Our company + dark band + timed tabs + four cards + team tabs + next + contact). Content is about the company, not the business offer: no voltage/project lists, services or approvals proofs on About.
+- Hero: text left, photo deck right (small photo grows into the big slot every 4.5 s, next opens in the small slot; pauses on hover/off screen). Both photos move together on scroll (different speeds caused an overlap bug).
+- Tabs: the amber line is a 6 s progress bar that auto-advances; pauses only while hovering the active tab, off screen or tab hidden; no amber focus border on click.
+- Tone: company voice, established professional firm. "Owner-led", "modest beginning", founder in the hero and personal phone numbers rejected as "narcissistic, cheap". Leaders appear only in "A message from our leadership", by name and role.
+- Founding year held until the client confirms (IndiaMART 2019 vs site "15+ years").
+- Services is being handled in another session. Next here: Projects.
+
+## 19 Dec 2026: Projects page and the map (founder)
+- /projects: head, filter browser with Grid (default) / Map views, contact band. Projects only from marriotz.com; head line seeded and logged.
+- The district map is removed from Home and lives only on /projects (say it once). Project pages stay simple and link back to /projects.
+- 19 Dec night: Quality & Safety and Clients rebuilt in the v3 manner (founder: "go ahead, build it"). Q&S shows tests by equipment, three checks before charging, safety, handover documents; no ISO, incident figures or time limits. Clients ties every logo and name to its project; testimonials as a list, not the Home strip.
+- 19 Dec night: footer wordmark gets "Electromech / & Engineering Projects" beside MARRIOTZ in Bricolage Grotesque 500 (founder picked from nine upright options; italics and Compote rejected/declined). Plan-v3 step 6 clean-up done.

@@ -21,7 +21,7 @@ DONE WHEN: each section below is approved at 1345 x 600 and on a phone.
 | 2 | Client logo marquee | done, approved |
 | 3 | Service cards | done, approved |
 | 4a | How we work: stage cards, copy, step engine | done, approved |
-| 4b | How we work: the drawing | 3D built then REJECTED (heavy, blurry, small, green); redone as a 2D side elevation, still approved, build animation built. **Founder wants to improve this exact thing next session** |
+| 4b | How we work: drawing + stage cards | DONE 19 Dec: founder marked it done (final cards, one swipe per stage, 5 s auto-advance) |
 | 4c | Selected projects (Home 6): Adler-style project cards on a rail | built 18 Dec, waiting for his look |
 | 5 | Project map with project list, plus a page for each project | built 18 Dec, waiting for his look |
 | 6 | Client references (testimonials) | built 18 Dec |
@@ -144,13 +144,17 @@ Founder, 18 Dec checkpoint: "I need better testimonials, so we continue here." N
 - Keep: quotes word for word, tied to project pages, no autoplay, no star ratings, no invented portraits.
 - Open: Zurich ↔ Nipro match still to be confirmed by the client.
 
-### 6b, as built 18 Dec
-- Study: 13 award/template testimonial sections (code read for timings) and 16 contractor sites. Took: Hensel Phelps (quote on its project photo with the project and its page), the masked line reveal (Framer "Testimonials Reveal", Osmo), Clutch's sliding tab bar, METRIC Civil's photo crossfade. Rejected: autoplay (Kontrek, Clutch), floating card walls (BaseGrid), quote marquees, stacking cards, stars.
-- Layout: heading on top; six clients left (name, work · place), amber bar slides to the chosen one; right, one card: project site photo | quote in full | the project and "See the project". Client name not repeated in the card on desktop; "Client references" label dropped (repeated the heading). Fits 1345 x 600.
-- Motion only on a pick: old text fades (0.2 s), new quote lines rise through masks (SplitText, 0.6 s, 0.05 s stagger), photo crossfades and settles from 1.06 (0.9 s), project line follows. No autoplay. Reduced motion: plain swap. No JS: all six listed.
-- Photos: site photos picked per quote (Nipro-2 gantry, Ajutech-3 trays, Stani-2 trays, Bramha-3 lit corridor). Sai and YM Motors: photos of similar Marriotz work (Khed yard, Iljin trench) captioned "Photo: similar work by Marriotz", no project link.
-- Phone/tablet (860 px down): one client at a time, client named in the card, ← → with "01 / 06", sideways swipe. Under 600 px the photo sits on top.
-- To confirm with the client: Ajutech's quote speaks of turnkey electrification but its project page is "Statutory Approvals"; Zurich ↔ Nipro.
+### 6b, as built 18 Dec (fourth version: BaseGrid's section, enhanced)
+- Rejected before it: list + card; pinned one client per screen ("worst utility"); the sideways strip was replaced at his ask: "copy basegrid's testimonials, replicate, enhance its utility, business view".
+- BaseGrid's mechanics (measured): the heading is CSS sticky, centred in the screen, while two columns of cards scroll past at page speed, the right column starting higher; no JS on the cards. Ours: `home3/Testimonials.tsx`, CSS only, no client component.
+- Enhanced: the centre holds the heading and "Discuss your project" (to /contact), not a bracket label. Cards are business references, not portraits: notched project site photo with the project title; facts (status, voltage, place; work and place for Sai and YM Motors); the quote in full; client and work; "See the project". Reading order right, left, right...
+- Length 3.8 screens at 1345 x 600 (BaseGrid 3.8), 2.8 at 1440 x 900. Heading rises once on arrival where the browser supports scroll-driven CSS; elsewhere it is simply there.
+- Phone (< 900 px): heading on top, the six as a sideways swipe strip in reading order. No JS: identical.
+
+### FAQ (Home 9), improved 19 Dec
+- Founder: "ours is good enough, just enhance UI/UX a bit". Research (26 FAQ sections, 13 contractor sites) kept for later: Vercel, Mews Unfold, Attio, Secured Engineers.
+- Same split. Left (sticky on desktop): heading and one line with "Ask us" down to the contact band (founder: no full contact card here). Right: all seven questions, numbered 01-07, ordered by what buyers ask first; "How do we start?" added, industries folded into voltage (`HOME_FAQ` in content/m/faqs.ts).
+- One open at a time (`<details name>`); smooth open to auto height (::details-content, interpolate-size), answer fades up 6 px after 0.12 s, plus folds to minus, amber edge on the open row. Each answer ends with a link to its service or page. No JS needed; reduced motion opens without movement.
 
 ### Services, redone 18 Dec (founder: "better UI/UX", then "no redundant things")
 - Every fact once. Head: heading left; lead and "All services →" right. No section label (the heading says it), no index (it repeated the cards).

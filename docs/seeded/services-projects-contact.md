@@ -39,3 +39,18 @@ Everything on `/services`, `/services/<slug>`, `/projects` and `/contact` that m
 | `/projects/<Client>-N.jpg` | Client's own project photos | Project cards and modal |
 
 Watch: some client photos carry the "EEP" (Electrical Engineering Portal) watermark, e.g. Khed photo 2 in the modal gallery. See `research/06` 2f.
+
+## /projects page (19 Dec 2026)
+| Where | Seeded | Why |
+|---|---|---|
+| Projects head line | "Substations, tower lines, transformer centres, panels and statutory approvals for utilities, industry, commercial buildings and housing. 40 projects, 3 of them under way, in 8 districts of Maharashtra." | marriotz.com's Projects page has only the titles "Projects / Completed / Ongoing". Counts are worked out from the 40 projects listed there; the site's own "46+ projects" figure is not repeated here |
+| Head photos | yard-control-room, whitehills-transformer, cable-trench | Client's own photos from marriotz.com |
+
+## /contact v3 (19 Dec 2026)
+| Where | Seeded | Why |
+|---|---|---|
+| Lead after "Discuss your electrification needs." | "Tell us about the site and the load, and an engineer will take it from there." | marriotz.com line kept; the second sentence is ours |
+| After you send (3 steps) | Engineer calls back; site visit and load study where needed; scope and quotation | Practice to confirm; no reply time promised (the old "1–2 working days" is dropped) |
+| Form fields | Name, company, phone, email, kind of work (4 services + not sure), site location, load or voltage, message | Opens the visitor's email app; needs a real form service before launch |
+| Map | Google Maps embed (no API key) of "Metro 9 Business Centre, Rahatni, Pune 411017" | Founder asked for it, after krishamechatronics.com |
+| Dropped | Sliderbanner-2.jpg banner (matches a Shutterstock picture), office hours (seeded, unconfirmed) | |

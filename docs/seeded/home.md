@@ -48,3 +48,10 @@ Facts used as marriotz.com states them (not seeded): 15+ years, 46+ projects, 45
 | `/video/*` | Hero background | Existing Marriotz hero film |
 
 The Commons images are under Creative Commons licences that ask for attribution; add credits or replace them before launch.
+
+## Home FAQ (home3/Faq.tsx, 19 Dec 2026)
+| Item | What we wrote | Client to confirm |
+|---|---|---|
+| Order and "How do we start?" | New question: send the SLD or BOQ, load and site location; the design and estimation team prepares the estimate | That this is how they want enquiries to start |
+| "What voltage levels and sites" | Voltage answer and the industries answer merged | Wording |
+| Nudge | "A question about your own site or load? Call us or send it through the form below." with "Ask us" to the contact band | Wording |
