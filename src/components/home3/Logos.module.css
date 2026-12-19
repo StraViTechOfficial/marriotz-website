@@ -11,8 +11,7 @@
 .viewport:hover .track { animation-play-state: paused; }
 .group { display: flex; align-items: center; list-style: none; }
 .group li { display: grid; place-items: center; min-height: 6.25rem; padding-inline: clamp(1.75rem, 3vw, 2.75rem); }
-.group img { height: auto; max-width: none; filter: grayscale(1); opacity: 0.62; transition: filter 0.3s, opacity 0.3s; }
-.group li:hover img { filter: none; opacity: 1; }
+.group img { height: auto; max-width: none; } /* full colour, as the clients use them (founder, 19 Dec) */
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 @media (max-width: 720px) {
