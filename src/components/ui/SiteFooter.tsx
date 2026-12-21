@@ -14,7 +14,7 @@ export function SiteFooter() {
     <footer className={s.footer}>
       <div className={`wrap ${s.top}`}>
         <div className={s.about}>
-          <p>Turnkey electrical work from ELV to EHV, for industry, utilities and buildings across Maharashtra.</p>
+          <p>Turnkey electrical work from ELV to EHV, for industry, utilities and buildings across India.</p>
           <Cta href="/contact" tone="dark">Work with us</Cta>
         </div>
         <nav className={s.col} aria-label="Footer">
@@ -34,7 +34,7 @@ export function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="wrap">
+      <div className={`wrap ${s.end}`}>
         <p className={s.word} aria-hidden="true">
           <span className={s.big}>Marriotz</span>
           <span className={`${s.side} ${bric.className}`}><span className={s.l1}>Electromech</span><span className={s.l2}>&amp; Engineering Projects</span></span>

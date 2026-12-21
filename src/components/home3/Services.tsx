@@ -22,9 +22,9 @@ export function Services() {
     <section className={`${sh.paper} ${sh.pad}`} aria-labelledby="services-title">
       <div className="wrap">
         <div className={s.head}>
-          <h2 id="services-title" className={sh.h2}>Services for industry, utilities and buildings</h2>
+          <h2 id="services-title" className={sh.h2}>Electrical services for industry, utilities and buildings</h2>
           <div className={s.side2}>
-            <p className={sh.lead}>Four groups of work under one contract: design, approvals, supply, erection, testing and charging.</p>
+            <p className={sh.lead}>Four groups of work under one contract: design, approvals, supply, erection, testing, charging and maintenance.</p>
             <Link href="/services" className={s.ruleLink}>All services <span aria-hidden="true">→</span></Link>
           </div>
         </div>

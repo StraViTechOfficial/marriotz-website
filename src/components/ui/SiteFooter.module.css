@@ -10,17 +10,20 @@
 /* The name set huge, with "Electromech / & Engineering Projects" beside it in Bricolage Grotesque. Sizes are shares of
    the wrap's width (cqi), measured so both lines fill the space beside MARRIOTZ and match its height. Phones: the
    lines go under it. */
-.word { container-type: inline-size; margin-top: clamp(2.5rem, 6vw, 4.5rem); white-space: nowrap; overflow: hidden; }
-.word > span { vertical-align: top; }
-.big { display: inline-block; font-size: 15.1cqi; font-stretch: var(--display-stretch); font-weight: 650; line-height: 0.8; letter-spacing: -0.02em;
-  text-transform: uppercase; color: var(--ink); }
-.side { display: inline-flex; flex-direction: column; justify-content: space-between; height: calc(15.1cqi * 0.8); margin-left: 1.5cqi; }
-.l1, .l2 { display: block; line-height: 0.9; }
+.end { container-type: inline-size; } /* sizes below are shares of this width */
+.word { display: flex; justify-content: space-between; gap: 1.5cqi; margin: clamp(2.5rem, 6vw, 4.5rem) 0 2.2cqi;
+  white-space: nowrap; overflow: clip visible; } /* sideways clip only: the g and j of line 2 hang below, as type should */
+/* text-box trims each line to cap height and baseline, so line 1 starts level with the top of MARRIOTZ and line 2 sits on its baseline */
+.big, .l1, .l2 { display: block; line-height: 1; text-box: trim-both cap alphabetic; }
+.big { margin-left: -0.035em; font-size: 15.1cqi; font-stretch: var(--display-stretch); font-weight: 650; letter-spacing: -0.02em;
+  text-transform: uppercase; color: var(--ink); } /* margin: the M's side bearing, so the stem lines up with the text above */
+.side { display: flex; flex-direction: column; justify-content: space-between; }
 .l1 { font-size: 8.2cqi; color: var(--ink); }
 .l2 { font-size: 4.5cqi; color: var(--brand-ink); }
 @container (max-width: 639px) {
-  .big { display: block; font-size: 30cqi; }
-  .side { display: flex; height: auto; gap: 0.35rem; margin: 0.9rem 0 0; }
+  .word { flex-direction: column; gap: 5cqi; margin-bottom: 3cqi; }
+  .big { font-size: 30cqi; }
+  .side { gap: 4cqi; }
   .l1 { font-size: 16.4cqi; }
   .l2 { font-size: 9.1cqi; }
 }

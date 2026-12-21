@@ -10,9 +10,9 @@ import { Faq } from "@/components/home3/Faq";
 import { Contact } from "@/components/home3/Contact";
 
 export const metadata: Metadata = {
-  title: { absolute: "Marriotz Electromech & Engineering Projects | Turnkey Electrical Contractor, Pune" },
+  title: { absolute: "HT/LT Electrical Contractor in Pune, All India | Marriotz" },
   description:
-    "Turnkey electrical contractor in Pune: EHV substations and lines, HT/LT panels, bus duct, MSEDCL/MSETCL approvals, testing and commissioning. 46+ projects over 15+ years.",
+    "Licensed electrical contractor in Pune for HT/LT work, substations up to 220 kV, panels, MSEDCL liaisoning and maintenance. Serving sites across India.",
 };
 
 /*

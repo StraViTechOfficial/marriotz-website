@@ -11,9 +11,9 @@ const mona = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Marriotz Electromech & Engineering Projects | Turnkey Electrical Contractor, Pune", template: "%s | Marriotz" },
+  title: { default: "HT/LT Electrical Contractor in Pune, All India | Marriotz", template: "%s | Marriotz" },
   description:
-    "Marriotz is a turnkey electrical contractor in Pune. Design, supply, installation, testing and commissioning of substations, lines, panels, solar and building wiring.",
+    "Licensed electrical contractor in Pune for HT/LT work, substations up to 220 kV, panels, MSEDCL liaisoning and maintenance. Serving sites across India.",
   robots: { index: false, follow: false }, // until launch
 };
 export const viewport: Viewport = { themeColor: "#171a1c" };

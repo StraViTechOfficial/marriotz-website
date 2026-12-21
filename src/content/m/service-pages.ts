@@ -1,9 +1,11 @@
 // Words for /services and the four service pages (founder-approved mock-ups, 19 Dec 2026). Facts come from projects.ts and the
 // research in site-factory/research/services-ui/technical/CONTENT.md. Photo sources and points the client must confirm:
-// site-factory/builds/marriotz-home/services-directory/pages/README.md. Highest voltage stated is 132 kV (highest listed job).
+// site-factory/builds/marriotz-home/services-directory/pages/README.md. Voltage: "up to 220 kV" as capability (Irfan, D-013, 21 Dec 2026); highest finished job 132 kV.
 export type ServiceItem = { id: string; photo: string; pos: string; alt: string; title: string; text: string; points: string[]; for: string; project?: { slug: string; text: string } };
 export type ServicePageData = {
-  slug: string; name: string; short: string; sub: string; photo: { src: string; pos: string; alt: string };
+  slug: string; name: string; short: string; sub: string;
+  photo: { src: string; pos: string; alt: string };
+  h1?: string; seoTitle?: string; seoDescription?: string; // SEO wording v03; fall back to name / sub
   heading: string; overview: string; coversHeading: string;
   stops?: { name: string; text: string }[]; // the work as a line with stops
   deals?: { name: string; text: string }[]; // or a table (approvals: the authorities)
@@ -16,6 +18,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: "turnkey-electrical-projects",
     name: "Turnkey Electrification",
+    h1: "Turnkey HT/LT Electrical Installation",
+    seoTitle: "Turnkey HT/LT Electrical Installation & Earthing",
+    seoDescription: "Turnkey HT/LT electrical installation for factories, IT parks and buildings across India: transformers, panels, cabling, chemical earthing and rooftop solar.",
     short: "One contractor for the complete electrical scope of your site.",
     sub: "All the electrical work for factories, commercial buildings and housing, under one contract.",
     photo: {
@@ -24,7 +29,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       alt: "Electrician in a yellow helmet working on a wall unit"
     },
     heading: "One contractor for the complete electrical scope",
-    overview: "We design, supply, install and test the complete system, and arrange the approvals it needs. Our own engineers run every stage, so you deal with one team from the first drawing to switch-on.",
+    overview: "We design, supply, install and test the complete system, and arrange the approvals it needs. Our own engineers run every stage, so you deal with one team from the first drawing to switch-on, and we can maintain it after handover.",
     coversHeading: "What the contract covers",
     stops: [
       {
@@ -33,7 +38,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         name: "Approvals",
-        text: "Load sanction and plan approval"
+        text: "New connection, load sanction and plan approval"
       },
       {
         name: "Supply",
@@ -45,7 +50,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         name: "Testing",
-        text: "Checks before power is switched on"
+        text: "Testing and commissioning before switch-on"
       },
       {
         name: "Handover",
@@ -95,11 +100,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/earth-pit.webp",
         pos: "50% 40%",
         alt: "Earth electrode set in its pit",
-        title: "Earthing and lightning protection",
+        title: "Earthing, earth pits and lightning protection",
         text: "A safe path to the ground for fault current and lightning.",
         points: [
-          "Earth pits and earth strips",
-          "Air terminals and down conductors",
+          "Chemical (maintenance-free) earth pits and earth strips",
+          "Lightning arresters, air terminals and down conductors",
           "To IS 3043 and IS/IEC 62305"
         ],
         for: "Substations, factories, buildings",
@@ -158,14 +163,14 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         q: "Who arranges the power connection?",
-        a: "We do: load sanction, plan approval, electrical inspection and charging permission, with MSEDCL and the other authorities.",
+        a: "We do: new connection, load sanction, plan approval, CEIG inspection and charging permission, with MSEDCL and the other authorities.",
         link: {
           href: "/services/approvals-and-liaisoning",
           text: "Approvals and testing"
         }
       },
       {
-        q: "Will our site need its own transformer?",
+        q: "HT or LT connection: which does our site need, and will it need its own transformer?",
         a: "In Maharashtra, low-voltage supply normally stops at 160 kW or 200 kVA. Above that, a site takes high-voltage supply and normally needs its own transformer. We supply and install it."
       },
       {
@@ -177,8 +182,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: "ehv-substations-and-lines",
     name: "Substations & Lines",
+    h1: "Substations & Lines, 11 to 220 kV",
+    seoTitle: "33/11 kV, 132 kV & 220 kV Substation Contractor",
+    seoDescription: "Substations and lines from 11 kV to 220 kV, across India: 33/11 kV and 132 kV substations, switchyards, tower lines, LILO, RMUs, metering kiosks and approvals.",
     short: "From the grid line to your site.",
-    sub: "Substations, lines and cables that bring power from the grid to your site, at 11 kV to 132 kV.",
+    sub: "Substations, lines and cables that bring power from the grid to your site, at 11 kV to 220 kV.",
     photo: {
       src: "/services/substations.webp",
       pos: "50% 70%",
@@ -198,7 +206,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         name: "Approvals",
-        text: "MSEDCL, MSETCL and the Inspector"
+        text: "MSEDCL, MSETCL and CEIG"
       },
       {
         name: "Construction",
@@ -220,8 +228,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/ehv-yard.webp",
         pos: "40% 50%",
         alt: "High-voltage yard with its control room",
-        title: "EHV substations",
-        text: "A fenced yard that takes power from the 132 kV grid and steps it down for your site.",
+        title: "EHV substations and switchyards, 132 and 220 kV",
+        text: "A fenced yard that takes power from the 132 or 220 kV grid and steps it down for your site.",
         points: [
           "Foundations, steelwork and earth mat",
           "Breakers, isolators and arresters",
@@ -238,8 +246,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/tower-line.webp",
         pos: "50% 45%",
         alt: "Steel transmission tower against a blue sky",
-        title: "EHV lines",
-        text: "Steel tower lines that carry 132 kV power to a substation.",
+        title: "EHV tower lines, 132 and 220 kV",
+        text: "Steel tower lines that carry 132 or 220 kV power to a substation.",
         points: [
           "Route survey and tower foundations",
           "Tower erection",
@@ -274,11 +282,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/ht-transformer.webp",
         pos: "40% 50%",
         alt: "Power transformer in a yard",
-        title: "HT substations, 11 to 33 kV",
+        title: "33/11 kV and 11 kV substations",
         text: "A smaller substation that steps 33 or 22 kV down for a factory, park or building.",
         points: [
           "Transformers, breakers and structures",
-          "Cables and earthing",
+          "33 kV and 11 kV lines, cables and earthing",
           "Each feeder tested and commissioned"
         ],
         for: "Industrial parks, factories, housing",
@@ -292,7 +300,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/cable-trench.webp",
         pos: "50% 60%",
         alt: "Cable laid in an open trench",
-        title: "HT cable, RMU and metering",
+        title: "HT cable, RMU (ring main unit) and metering kiosk",
         text: "The cable, ring main unit and meter cabinet that bring 11 to 33 kV supply onto your site.",
         points: [
           "Cable laying, jointing and termination",
@@ -368,12 +376,23 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         q: "What do you need to start?",
         a: "The site location and a load list. A single-line diagram, layout or recent electricity bill helps if you have one."
+      },
+      {
+        q: "What goes into a 33/11 kV substation?",
+        a: "An incoming 33 kV line or cable, breakers and isolators, one or more power transformers, 11 kV switchgear for the outgoing feeders, earthing and a control room. The two 33/11 kV substations we built at Khed SEZ use 5 MVA and 10 MVA transformers."
+      },
+      {
+        q: "Do you build 220 kV substations and lines?",
+        a: "Yes. We take on substations and tower lines up to 220 kV. Our completed EHV work so far is at 132 kV, including the Nipro line and bay at Shirwal and the Iljin upgrade at Kesurdi."
       }
     ]
   },
   {
     slug: "panels-bus-duct-automation",
     name: "Panels, Bus Duct & Automation",
+    h1: "HT & LT Panels, Bus Duct & Automation",
+    seoTitle: "HT & LT Panels: VCB, PCC, MCC, APFC & Bus Duct",
+    seoDescription: "Electrical panels supplied, installed and tested across India: HT VCB panels, LT, PCC, MCC, APFC, AMF and relay panels, and sandwich bus duct up to 6300 A.",
     short: "Power control for commercial and industrial sites.",
     sub: "Panels that receive, divide and control power, for factories and commercial buildings.",
     photo: {
@@ -381,7 +400,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
       pos: "40% 50%",
       alt: "Long row of low-voltage panels"
     },
-    heading: "Panels chosen for your load, installed and tested",
+    heading: "Electrical panels chosen for your load, installed and tested",
     overview: "We size the panels to your load, supply and install them, and connect them with bus duct and cable. Protection is set and tested on site before anything goes live.",
     coversHeading: "From load study to handover",
     stops: [
@@ -435,7 +454,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/pcc.webp",
         pos: "50% 50%",
         alt: "Low-voltage main panel",
-        title: "Power control centre (PCC)",
+        title: "PCC panels (power control centre)",
         text: "The main low-voltage panel. It takes power from the transformer and divides it across the site.",
         points: [
           "Main breaker and outgoing feeders",
@@ -453,7 +472,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/motor-starters.webp",
         pos: "50% 50%",
         alt: "Motor starters with wiring",
-        title: "Motor control centre (MCC)",
+        title: "MCC panels (motor control centre)",
         text: "One panel that starts, stops and protects many motors.",
         points: [
           "Starters, contactors and overload relays",
@@ -471,11 +490,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/bus-duct.webp",
         pos: "50% 40%",
         alt: "Bus duct above panels in a switch room",
-        title: "Bus duct",
+        title: "Bus duct (sandwich busbar trunking)",
         text: "Enclosed metal bars that carry heavy current where many cables would be needed.",
         points: [
           "Runs up to 6300 A",
-          "Indoor and outdoor",
+          "Sandwich type, indoor and outdoor",
           "Fixed on steel supports, joined and tested"
         ],
         for: "Transformer to main panel, and factory floors",
@@ -507,7 +526,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/control-desk.webp",
         pos: "50% 50%",
         alt: "Operator control desk",
-        title: "PLC, SCADA and control desk",
+        title: "PLC panels, SCADA and control desk",
         text: "A PLC runs equipment automatically, SCADA shows it on a screen, and the desk is where the operator works.",
         points: [
           "Control logic, wiring and screens",
@@ -521,7 +540,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         photo: "/services/capacitor-bank.webp",
         pos: "50% 50%",
         alt: "Outdoor capacitor bank seen from above",
-        title: "Capacitor banks",
+        title: "Capacitor banks and APFC panels",
         text: "Units that correct power factor, so the site draws less current for the same work.",
         points: [
           "Automatic (APFC) panels",
@@ -533,6 +552,20 @@ export const SERVICE_PAGES: ServicePageData[] = [
           slug: "tata-communications",
           text: "Tata Communications: APFC panels"
         }
+      },
+      {
+        id: "amf-changeover-and-synchronising-panels", // PHOTO: placeholder, team to choose a DG / changeover panel photo
+        photo: "/services/switch-room.webp",
+        pos: "50% 50%",
+        alt: "Finished switch room with a long row of panels",
+        title: "AMF, changeover and DG synchronising panels",
+        text: "Panels that start the generator when the grid fails, switch the load across, and run two or more generators together.",
+        points: [
+          "AMF and automatic changeover panels",
+          "Synchronising panels for two or more DG sets",
+          "Tested with the generators on site"
+        ],
+        for: "Factories, data centres, hospitals, large buildings"
       }
     ],
     projectsHeading: "Panel and bus duct projects",
@@ -579,41 +612,48 @@ export const SERVICE_PAGES: ServicePageData[] = [
       {
         q: "What is tested before the panels go live?",
         a: "Insulation, wiring, breaker operation, relay settings and trip circuits. The results come to you with the handover documents."
+      },
+      {
+        q: "Do you manufacture the panels?",
+        a: "No. We supply panels from established makers, built to your design and ratings, and then install, wire and test them on site, so one team is responsible from the drawing to the live panel."
       }
     ]
   },
   {
     slug: "approvals-and-liaisoning",
     name: "Approvals & Testing",
+    h1: "Liaisoning, Approvals, Testing & Maintenance",
+    seoTitle: "MSEDCL Liaisoning, CEIG Approval & Testing",
+    seoDescription: "MSEDCL liaisoning across Maharashtra: new connections, load sanction, name and tariff changes, CEIG approval, electrical inspection, testing and maintenance.",
     short: "From load application to switch-on.",
-    sub: "Load sanction, plan approval, testing, inspection and permission to switch on.",
+    sub: "New MSEDCL connections, load sanction, CEIG approval, testing, inspection and permission to switch on, then maintenance.",
     photo: {
       src: "/services/approvals.webp",
       pos: "45% 40%",
       alt: "Engineer testing a switchgear panel"
     },
     heading: "We take your connection through every approval",
-    overview: "A finished installation needs permission before it can be switched on. We prepare the applications and drawings, test the work, attend the inspection and follow each approval until your supply is live.",
+    overview: "A finished installation needs permission before it can be switched on. We prepare the applications and drawings, test the work, attend the inspection and follow each approval until your supply is live. We also handle name, tariff and load changes on existing connections.",
     coversHeading: "Who we deal with for you",
     deals: [
       {
         name: "MSEDCL",
-        text: "Load sanction and supply, up to 33 kV"
+        text: "New connections, load sanction, and name, tariff and load changes, up to 33 kV"
       },
       {
         name: "MSETCL",
-        text: "Grid connection at 132 kV"
+        text: "Grid connection at 132 and 220 kV"
       },
       {
         name: "MIDC",
         text: "Permissions inside its industrial areas"
       },
       {
-        name: "Electrical Inspector",
+        name: "Electrical Inspector (CEIG)",
         text: "Plan approval, inspection and charging permission"
       }
     ],
-    itemsHeading: "Five steps to switch-on",
+    itemsHeading: "Five steps to switch-on, and care after",
     items: [
       {
         id: "load-sanction",
@@ -639,7 +679,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
         pos: "50% 50%",
         alt: "Electrical single-line diagram",
         title: "Plan approval",
-        text: "The Electrical Inspector checks the drawings before the work is built.",
+        text: "The Electrical Inspector (CEIG) checks the drawings before the work is built.",
         points: [
           "Single-line diagram and layout",
           "Earthing drawings",
@@ -659,8 +699,8 @@ export const SERVICE_PAGES: ServicePageData[] = [
         title: "Testing",
         text: "Checks that prove the equipment is safe and correct before power is switched on.",
         points: [
-          "Cables, transformers and breakers",
-          "Relays and earthing",
+          "Transformer, cable and breaker testing",
+          "Relay testing and earth resistance testing",
           "Signed test reports handed over"
         ],
         for: "Every new or changed installation",
@@ -704,6 +744,20 @@ export const SERVICE_PAGES: ServicePageData[] = [
           slug: "nipro-shirwal",
           text: "Nipro, Shirwal: 132 kV substation"
         }
+      },
+      {
+        id: "maintenance", // PHOTO: placeholder, team to choose a maintenance / thermography photo
+        photo: "/services/ht-transformer.webp",
+        pos: "50% 50%",
+        alt: "Power transformer in a yard",
+        title: "Maintenance after switch-on",
+        text: "Regular care for HT installations once they are live.",
+        points: [
+          "Transformer maintenance and oil filtration",
+          "Thermography testing with reports",
+          "HT VCB panel, RMU and breaker servicing"
+        ],
+        for: "Factories, IT parks and buildings with their own HT supply"
       }
     ],
     projectsHeading: "Projects where we handled approvals",
@@ -735,6 +789,18 @@ export const SERVICE_PAGES: ServicePageData[] = [
     ],
     faqHeading: "Questions about approvals",
     faq: [
+      {
+        q: "What does liaisoning mean?",
+        a: "Liaisoning (also written liasoning) means dealing with the power company and government departments on your behalf: preparing the applications and drawings, attending the inspections and following each approval until it is issued. For electrical work in Maharashtra, that means MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG)."
+      },
+      {
+        q: "What is CEIG approval?",
+        a: "CEIG stands for Chief Electrical Inspector to Government. Before a high-voltage installation is switched on, the Electrical Inspector approves its drawings and inspects the finished work. We prepare the drawings and papers, attend the inspection and clear any remarks."
+      },
+      {
+        q: "Can you change the name or tariff on an MSEDCL connection?",
+        a: "Yes. We handle consumer name changes, tariff changes, and load reduction or extension with MSEDCL: the application, the papers and the follow-up until the change shows on your bill."
+      },
       {
         q: "Which documents should we keep ready?",
         a: "Proof of ownership or lease of the site, company papers, a load list and the site layout. We check what your case needs and tell you what is missing."

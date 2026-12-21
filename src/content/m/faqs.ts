@@ -19,8 +19,8 @@ export const FAQS: FaqItem[] = [
     a: "Yes. Every installation is tested before handover, with pre-commissioning tests on transformers, panels, cables and earthing, followed by commissioning and statutory documentation.",
   },
   {
-    q: "Can you get MSEDCL / MSETCL approvals and charging permission?",
-    a: "Yes. We handle liaisoning with MSEDCL, MSETCL, MIDC and PWD for load sanction, plan approval, electrical inspection and charging permission, as we did for Nipro India's 132 kV substation at Shirwal.",
+    q: "Can you get a new MSEDCL connection, the approvals and charging permission?",
+    a: "Yes. We handle the liaisoning (also written as liasoning) with MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG): new connections, load sanction, plan approval, CEIG inspection and charging permission, and name, tariff and load changes. We did this for Nipro India's 132 kV substation at Shirwal.",
   },
   {
     q: "Can you work from BOQs and drawings provided by consultants?",
@@ -28,7 +28,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "Where do you work?",
-    a: "We are based in Rahatni, Pune, and work across Maharashtra, with projects in Pune, Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
+    a: "We are based in Rahatni, Pune, and take on work anywhere in India. Our completed projects are across Maharashtra: in and around Pune (Hinjewadi, Chinchwad, Bhosari, Chakan, Rajgurunagar, Hadapsar, Rastapeth and Viman Nagar), and in Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
   },
 ];
 
@@ -43,8 +43,8 @@ export const HOME_FAQ: HomeFaq[] = [
     link: { href: "/services/turnkey-electrical-projects", text: "Turnkey electrical projects" },
   },
   {
-    q: "Can you get MSEDCL / MSETCL approvals and charging permission?",
-    a: "Yes. We handle liaisoning with MSEDCL, MSETCL, MIDC and PWD for load sanction, plan approval, electrical inspection and charging permission, as we did for Nipro India's 132 kV substation at Shirwal.",
+    q: "Can you get a new MSEDCL connection, the approvals and charging permission?",
+    a: "Yes. We handle the liaisoning (also written as liasoning) with MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG): new connections, load sanction, plan approval, CEIG inspection and charging permission, and name, tariff and load changes. We did this for Nipro India's 132 kV substation at Shirwal.",
     link: { href: "/services/approvals-and-liaisoning", text: "Approvals and liaisoning" },
   },
   {
@@ -64,11 +64,16 @@ export const HOME_FAQ: HomeFaq[] = [
   },
   {
     q: "Where do you work?",
-    a: "We are based in Rahatni, Pune, and work across Maharashtra, with projects in Pune, Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
+    a: "We are based in Rahatni, Pune, and take on work anywhere in India. Our completed projects are across Maharashtra: in and around Pune (Hinjewadi, Chinchwad, Bhosari, Chakan, Rajgurunagar, Hadapsar, Rastapeth and Viman Nagar), and in Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
     link: { href: "/projects", text: "All projects" },
   },
   {
     q: "How do we start?",
     a: "Call or email us with the single-line diagram or BOQ, the load you need and the site location. Our design and estimation team reviews them and comes back with the estimate.",
+  },
+  {
+    q: "Do you maintain transformers and HT panels after handover?",
+    a: "Yes. We do transformer maintenance and oil filtration, thermography testing with reports, and servicing of HT VCB panels, RMUs and breakers, for sites we built and for existing installations.",
+    link: { href: "/services/approvals-and-liaisoning", text: "Testing and maintenance" },
   },
 ];

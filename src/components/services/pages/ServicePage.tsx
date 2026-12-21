@@ -20,7 +20,7 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
       <section className={s.head}>
         <div className={`wrap ${s.headGrid}`}>
           <div>
-            <h1 className={s.h1}>{p.name}</h1>
+            <h1 className={s.h1}>{p.h1 ?? p.name}</h1>
             <p className={s.sub}>{p.sub}</p>
             <Cta href="#contact">Get a quote</Cta>
           </div>

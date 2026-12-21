@@ -15,7 +15,7 @@ Replace this file's contents as work moves. Never append history.
 ## NEXT
 1. Wait for the founder's look at: Home (Trusted by strip, testimonials, FAQ), footer wordmark, and, once he unlocks, /projects + project pages, /quality-safety, /clients, /contact ("Get in touch").
 2. Fix what he asks, section by section, desktop (1345 x 600) then phone; sweep 320/375/768/1024 for sideways overflow.
-3. Open items for later: WhatsApp number, real form service, "up to 220 kV" in footer/services (highest listed job 132 kV), logo permissions, client to confirm seeded practice claims.
+3. Open items for later: WhatsApp number, real form service, two placeholder photos from SEO v03 (panels AMF item, approvals maintenance item), testimonial card mismatches and Rahatni/Rahatani spelling (see docs/seeded/seo-content.md), logo permissions, client to confirm seeded practice claims.
 
 ## RULINGS (this sitting, 19-21 Dec; logged in docs/decisions.md)
 - Home "How a project runs": mouse-wheel trap, fast-spin skip, all-cards flash and tablet mode fixed.

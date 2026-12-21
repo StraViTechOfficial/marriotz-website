@@ -29,6 +29,7 @@ Settled points. Do not ask them again. Change one only when the founder does.
 | F20 | (17 Dec) Navbar approved: Kontrek's solid dark bar, centred condensed capitals, amber quote button, Services panel with the four groups and a photo, full-screen dark phone menu |
 | F21 | (17 Dec) No paid stock. The hero video is made by us from freely licensed photographs, with camera movement through each photo. Approved: towers at dusk, Jamshedpur switchyard, crane lift, breakers, electrician at a panel |
 | F21a | (21 Dec) Founder: the photo slideshow leaves the hero. Until Marriotz's own film exists, the hero plays the StraViTech website's hero film as a stand-in, so the client sees a real video will be there |
+| F21b | (21 Dec) Founder had SEO wording v03 applied (content writer's patch, agreed with Irfan): Home, footer, /services and the 4 service pages. "Up to 220 kV" now shown as capability (lifts the 132 kV hold; finished jobs stay 132 kV); services "across India", finished work "across Maharashtra". New claims for the client to confirm: `docs/seeded/seo-content.md`. Two placeholder photos to replace (panels AMF item, approvals maintenance item) |
 | F22 | (17 Dec) Hero text and buttons approved by going on to the next section: "Turnkey electrical projects, from 132 kV to the last switch", one line, Get a quote and WhatsApp |
 | F23 | (17 Dec) Every section is optimised and responsive from the day it is built, not later |
 
