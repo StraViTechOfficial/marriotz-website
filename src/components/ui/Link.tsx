@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 import { LOCKED } from "@/content/locked";
 
 /** Pages that stay open while the site is locked for the client preview (tools/pages.sh). */
-const open = (href: string) => (!!href && !href.startsWith("/")) || /^\/(services(\/[^?#]*)?)?([?#].*)?$/.test(href);
+const open = (href: string) => (!!href && !href.startsWith("/")) || /^\/(about|services(\/[^?#]*)?)?([?#].*)?$/.test(href);
 
 /** For server parts that hand addresses to the browser: a hidden page's address becomes empty, so it is never sent. */
 export const visible = (href: string) => (LOCKED && !open(href) ? "" : href);

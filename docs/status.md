@@ -3,7 +3,7 @@
 Replace this file's contents as work moves. Never append history.
 
 **Updated:** 21 December 2026, morning (checkpoint)
-**Phase:** every page in plan-v3 is rebuilt in the v3 style; all wait for the founder's look. The site is LOCKED: only Home, /services and the four /services/<slug> pages are served.
+**Phase:** every page in plan-v3 is rebuilt in the v3 style; all wait for the founder's look. The site is LOCKED except About: Home, /about, /services and the four /services/<slug> pages are served (About unlocked 22 Dec on the founder's word; pages.sh, hidden.mjs and Link.tsx keep it open).
 **SAFE TO CLEAR:** yes. Nothing running except the dev server (8090). main = origin/main at `fa20c56` plus this checkpoint's local docs commit (not pushed; push only on his word).
 
 ## NOW
