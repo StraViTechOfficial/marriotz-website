@@ -1,0 +1,67 @@
+import { CONTACT } from "@/content/m/company";
+import { Cta } from "@/components/home3/kit";
+import { EnquiryForm } from "./EnquiryForm";
+import sh from "@/components/home3/shared.module.css";
+import s from "./ContactPage.module.css";
+
+// /contact: where "Get a quote" lands. Top: the ways to reach us beside the enquiry form; what happens after you
+// send; the office with a Google map (embed without an API key, like krishamechatronics.com) and its own "Open in Maps"
+// card. No closing contact band here: this page is the contact. Still; complete without JS (the map is an iframe).
+// Words from marriotz.com (source/text/contact.txt) except the three steps (SEED, docs/seeded/services-projects-contact.md).
+const MAP_Q = "Metro 9 Business Centre, Rahatni, Pune 411017";
+const MAP_EMBED = `https://www.google.com/maps?q=${encodeURIComponent(MAP_Q)}&z=15&output=embed`;
+const MAP_OPEN = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_Q)}`;
+const STEPS = [
+  { title: "An engineer calls you back", text: "About the site, the load you need and the supply you have now." },
+  { title: "Site visit and load study", text: "Where the job needs it, before anything is priced." },
+  { title: "Scope and quotation", text: "What we will supply and build, and the approvals it needs." },
+];
+
+export function ContactPage() {
+  return (
+    <>
+      <section className={s.top} aria-labelledby="contact-page-title">
+        <div className={`wrap ${s.topGrid}`}>
+          <div className={s.intro}>
+            <h1 id="contact-page-title" className={s.title}>Get in touch</h1>
+            <p className={s.lead}>
+              Discuss your electrification needs. Tell us about the site and the load, and an engineer will take it from there.
+            </p>
+            <dl className={s.ways}>
+              <div><dt>Call</dt><dd>{CONTACT.phones.map((p) => <a key={p.href} href={p.href}>{p.text}</a>)}</dd></div>
+              <div><dt>Email</dt><dd>{CONTACT.emails.map((e) => <a key={e.href} href={e.href}>{e.text}</a>)}</dd></div>
+              <div><dt>WhatsApp</dt><dd><a href={CONTACT.whatsapp} target="_blank" rel="noopener">Message us</a></dd></div>
+            </dl>
+          </div>
+          <div className={s.card}><EnquiryForm /></div>
+        </div>
+      </section>
+
+      <section className={s.next} aria-labelledby="next-title">
+        <div className="wrap">
+          <h2 id="next-title" className={s.h3}>After you send</h2>
+          <ol className={s.steps}>
+            {STEPS.map((st, i) => (
+              <li key={st.title}><span>{String(i + 1).padStart(2, "0")}</span><b>{st.title}</b><p>{st.text}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className={`${sh.black} ${sh.onBlack} ${s.office}`} aria-labelledby="office-title">
+        <div className={`wrap ${s.officeGrid}`}>
+          <div>
+            <h2 id="office-title" className={sh.h2}>Our office</h2>
+            <address className={s.address}>
+              {CONTACT.address.map((l) => <span key={l}>{l}</span>)}
+            </address>
+            <div className={s.dir}><Cta href={MAP_OPEN}>Get directions</Cta></div>
+          </div>
+          <figure className={s.map}>
+            <iframe src={MAP_EMBED} title="Map: Marriotz office, Metro 9 Business Centre, Rahatni, Pune" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+          </figure>
+        </div>
+      </section>
+    </>
+  );
+}

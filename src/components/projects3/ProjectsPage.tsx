@@ -1,0 +1,51 @@
+import Image from "next/image";
+import { Explorer, PROJECT_FIGURES } from "@/components/home3/Reach";
+import { Contact } from "@/components/home3/Contact";
+import sh from "@/components/home3/shared.module.css";
+import s from "./ProjectsPage.module.css";
+
+// /projects: every project named on marriotz.com, to browse by sector, kind of work, district and status.
+// Head (title, one line, three of the client's site photos), then the browser: a photo grid first, the district
+// map one click away (the same explorer as Home), then the contact band. The one movement: after each filter
+// change the matching cards settle in. Without JS: all 40 cards.
+const PHOTOS = [
+  { src: "/photos/yard-control-room.jpg", alt: "Fenced switchyard with current transformers beside a small control room", w: 1000 },
+  { src: "/photos/whitehills-transformer.jpg", alt: "Crew working on top of a transformer just set on its plinth", w: 500 },
+  { src: "/photos/cable-trench.jpg", alt: "Two HT cables laid along a trench in red soil", w: 500 },
+];
+
+export function ProjectsPage() {
+  const { total, ongoing, districts } = PROJECT_FIGURES;
+  return (
+    <>
+      <header className={s.head}>
+        <div className={`wrap ${s.headGrid}`}>
+          <div className={s.text}>
+            <h1 className={s.title}>Projects</h1>
+            {/* SEED: marriotz.com's Projects page has no intro text (docs/seeded/services-projects-contact.md) */}
+            <p className={s.lead}>
+              Substations, tower lines, transformer centres, panels and statutory approvals for utilities, industry,
+              commercial buildings and housing. {total} projects, {ongoing} of them under way, in {districts} districts of
+              Maharashtra.
+            </p>
+          </div>
+          <div className={s.photos}>
+            {PHOTOS.map((p, i) => (
+              <figure key={p.src} className={s[`p${i}`]}>
+                <Image src={p.src} alt={p.alt} fill priority={i === 0} sizes={i === 0 ? "(max-width: 900px) 60vw, 26vw" : "(max-width: 900px) 40vw, 16vw"} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </header>
+
+      <section className={`${sh.white} ${s.browse}`} aria-label="All projects" id="project-map">
+        <div className="wrap">
+          <Explorer views={["grid", "map"]} />
+        </div>
+      </section>
+
+      <Contact />
+    </>
+  );
+}
