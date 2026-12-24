@@ -1,4 +1,4 @@
-> **Superseded on 24 Dec 2026 (evening).** The gallery is now 14 opening photos and 41 cards: stock plus 26 of the photos below. The current list is `src/content/m/gallery.ts`; the reasons are in `docs/decisions.md`. What follows describes the 73-photo page before that.
+> **Superseded on 24 Dec 2026 (evening).** The gallery is now 14 opening photos and 87 cards: every photo below, plus stock (13 in the opening, 15 cards). The current list is `src/content/m/gallery.ts`; the reasons are in `docs/decisions.md`. What follows still holds for the client's 73 photos.
 
 # Gallery: what is shown and what was left out (24 Dec 2026)
 

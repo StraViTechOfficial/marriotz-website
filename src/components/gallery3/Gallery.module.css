@@ -41,6 +41,7 @@
 .grid { overflow-anchor: none; }
 .grid li { grid-column: span 2; }
 .grid li[data-big] { grid-column: span 3; }
+@media (scripting: enabled) { .grid li[data-late] { display: none; } }
 .card { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; }
 .frame { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--card-dark); }
 [data-big] .frame { aspect-ratio: 3 / 2; }
