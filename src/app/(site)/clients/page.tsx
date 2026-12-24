@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
-import { ClientsPage } from "@/components/clients3/ClientsPage";
+import { ClientsPage } from "@/components/clients5/ClientsPage";
+import { JsonLd, pageGraph } from "@/lib/seo/jsonld";
+import { metaFor } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
-  title: "Industrial Electrical Contractor: Our Clients",
-  description: "Factories, IT offices, builders and MSEDCL: the clients Marriotz has worked for across Maharashtra, including Nipro, Capgemini and Tata Communications.",
-};
+export const metadata = metaFor("/clients");
 
 export default function Page() {
-  return <ClientsPage />;
+  return (
+    <>
+      <JsonLd graph={pageGraph("/clients")} />
+      <ClientsPage />
+    </>
+  );
 }

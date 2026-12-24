@@ -50,8 +50,19 @@
 @media (max-width: 860px) {
   .grid { grid-template-columns: 1fr; }
   .side { display: contents; }
-  .nudge { order: 3; }
+  .nudge { display: none; } /* the contact band it points to is the very next thing on a phone */
   .list { order: 2; }
-  .a { padding-left: 1.3rem; }
+  .grid { gap: 1.25rem; }
+  .list { gap: 0; margin-inline: calc(-1 * var(--pad-x)); border-block: 1px solid var(--paper-line); }
+  .list details { border-width: 0 0 1px; }
+  .list details:last-child { border-bottom: 0; }
+  .list details::before { left: 0; top: 0; bottom: 0; }
+  .list details[open] { box-shadow: none; }
+  .list summary { grid-template-columns: minmax(0, 1fr) auto; gap: 1rem; min-height: 3.5rem; padding: 0.95rem calc(var(--pad-x) + 0.25rem) 0.95rem var(--pad-x); font-size: 1.05rem; line-height: 1.35; -webkit-tap-highlight-color: transparent; }
+  .list summary:active { background: var(--tint); }
+  .n { display: none; }
+  .a { padding: 0 var(--pad-x) 0.75rem; }
+  .a p { font-size: 1rem; line-height: 1.6; }
+  .more { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; margin-top: 0.25rem; font-size: 0.85rem; }
 }
 @media (prefers-reduced-motion: reduce) { .list details, .list details::before, .icon::after, .n, .q, .more i { transition: none; } }

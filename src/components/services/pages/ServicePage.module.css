@@ -105,21 +105,102 @@
 .tilePhoto img { object-fit: cover; }
 
 @media (max-width: 1100px) { .introGrid { grid-template-columns: minmax(0, 1fr); } .ask { max-width: 34rem; } }
+.tabs { display: none; }
+
+/* ---------- Phones and small tablets. Laptop rules end here. ---------- */
 @media (max-width: 860px) {
-  .headGrid, .cards, .tiles { grid-template-columns: minmax(0, 1fr); }
-  .headPhoto { height: auto; aspect-ratio: 16 / 11; }
-  .item { position: relative; top: 0; grid-template-columns: minmax(0, 1fr); height: auto; min-height: 0; max-height: none; }
-  .photo, .item:nth-child(even) .photo { order: 0; aspect-ratio: 5 / 4; }
-  .text, .item:nth-child(even) .text { padding: 1.75rem var(--pad-x) 3rem; }
+  .head { padding-block: calc(var(--nav-h) + 1.75rem) 2.25rem; }
+  .headGrid { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .headPhoto { height: auto; aspect-ratio: 5 / 4; }
+  .sub { margin-block: 1rem 1.5rem; }
+  .intro, .projects, .faq { padding-block: 3.25rem; }
+  .covers.covers { margin-top: 2.5rem; }
+  .stops span, .deals div { font-size: 1rem; }
+  .ask p, .ask dl div { font-size: 1rem; }
+  /* call and message: left, clear of the WhatsApp button, each a full 48 px row */
+  .ask dl div { justify-content: flex-start; gap: 0; padding: 0; }
+  .ask dt { display: flex; align-items: center; width: 6rem; }
+  .ask dd { flex: 1; }
+  .ask dd a { display: flex; align-items: center; min-height: 3rem; font-weight: 600; white-space: nowrap; }
+
+  /* What we install: names held under the bar, cards swiped sideways */
+  .items { padding-bottom: 3.25rem; }
+  .itemsTitle.itemsTitle { padding-block: 3.25rem 1rem; font-size: 2.3rem; text-wrap: balance; }
+  .tabs { position: sticky; top: var(--nav-h); z-index: 5; display: flex; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; background: var(--black); padding-inline: calc(var(--pad-x) - 0.8rem); }
+  .tabs::-webkit-scrollbar, .items [data-rail]::-webkit-scrollbar { display: none; }
+  .tabs a { flex: none; display: flex; align-items: center; height: 3.25rem; padding-inline: 0.8rem; font-size: 1.05rem; font-stretch: var(--display-stretch); font-weight: 600; white-space: nowrap; text-decoration: none; color: var(--on-black); transition: color 0.25s; }
+  .tabs a[aria-current] { color: var(--white); }
+  .tabs a:focus-visible { outline-offset: -3px; }
+  .tabs i { position: absolute; left: 0; bottom: 0; width: 100px; height: 3px; background: var(--brand); transform-origin: 0 0; opacity: 0; }
+  .tabs[data-live] i { opacity: 1; }
+  .items [data-rail] { position: relative; display: flex; gap: 0.75rem; margin-top: 0.75rem; padding-inline: var(--pad-x); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
+  .item { position: relative; top: 0; flex: none; width: calc(100% - 1.5rem); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; height: auto; min-height: 0; max-height: none; background: var(--card-dark); scroll-snap-align: start; scroll-snap-stop: always;
+    scroll-margin-top: calc(var(--nav-h) + 4rem - var(--header)); clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }
+  .photo, .item:nth-child(even) .photo { order: 0; aspect-ratio: 4 / 3; overflow: hidden; background: #111315; }
+  .text, .item:nth-child(even) .text { justify-content: flex-start; padding: 1.25rem 1.15rem 1.1rem; }
+  .count { margin-bottom: 0.5rem; }
+  .itemTitle.itemTitle { font-size: 1.8rem; }
+  .line { margin: 0.7rem 0 1.1rem; }
+  .meta { margin-top: auto; padding: 1rem 1.25rem 0 0; font-size: 1rem; }
+  .meta dt + dd ~ dt { padding-top: 0.65rem; }
+  .meta a { display: block; padding-block: 0.65rem; border: 0; text-decoration: underline var(--brand) 1px; text-underline-offset: 0.35em; }
+
+  /* Projects: the first large, the others as rows, then the way to all of them */
+  .projects > div { display: grid; }
+  .projectsHead { display: contents; }
+  .projectsHead > a { order: 3; justify-self: start; margin-top: 1.5rem; }
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; margin-top: 1.5rem; }
+  .cardPhoto { aspect-ratio: 5 / 4; }
+  .badges { inset: 0.75rem 0.75rem auto; }
+  .badges b, .cardText em { font-size: 0.8rem; white-space: nowrap; }
+  .cardText span { font-size: 1rem; line-height: 1.45; }
+  .card + .card { display: grid; grid-template-columns: 7rem minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .card + .card .cardPhoto { grid-row: 1 / 3; aspect-ratio: auto; clip-path: none; }
+  .card + .card .badges { position: static; flex-wrap: wrap; justify-content: flex-start; gap: 0.4rem; padding: 0.9rem 0.9rem 0; }
+  .card + .card .cardText { padding: 0.75rem 0.9rem 0.9rem; }
+  .card + .card .cardText > span { margin: 0.35rem 0 0.8rem; }
+
+  .others { margin-top: 2.75rem; }
+  .tiles { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+
+  /* Under the finger */
+  .head a, .ask a, .tabs a, .projects a, .tile { -webkit-tap-highlight-color: transparent; }
+  .head a, .ask > a, .projectsHead > a, .card, .tile { transition: transform 0.2s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.25s; }
+  .head a:active, .ask > a:active, .projectsHead > a:active, .card:active, .tile:active { transform: scale(0.975); }
+  .ask dd a:active, .meta a:active, .tabs a:active { color: var(--brand); }
+
+  /* Photos settle as they arrive; they are never hidden, however fast the swipe */
+  .cards[data-armed] .cardPhoto img { clip-path: none; transform: scale(1.12); }
+  .cards[data-seen] .cardPhoto img { transform: none; transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i) * 0.08s); }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .headGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .ask { max-width: none; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); grid-template-rows: auto auto 1fr; column-gap: 2.5rem; }
+  .ask > a { justify-self: start; align-self: start; min-width: 15rem; }
+  .ask dl { grid-area: 1 / 2 / 4 / 3; align-self: center; margin: 0; }
+  .item { width: calc(100% - 3rem); grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); grid-template-rows: auto; }
+  .photo, .item:nth-child(even) .photo { aspect-ratio: auto; }
+  .cardPhoto { aspect-ratio: 16 / 9; }
+}
+@media (min-width: 721px) and (max-width: 860px) {
+  .cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .card:first-child { grid-row: 1 / 3; }
+  .card:first-child .cardPhoto { flex: 1; aspect-ratio: auto; min-height: 12rem; }
+  .card:first-child .cardText { flex: none; }
 }
 @media (max-width: 720px) {
   .ask { max-width: none; }
-  .projectsHead { flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .deals div { grid-template-columns: 1fr; gap: 0.15rem; }
-  .stops { grid-template-columns: 1fr; gap: 1.15rem; }
-  .stops::before, .stops::after { left: 5px; right: auto; top: 4px; bottom: 1.5rem; width: 2px; height: auto; }
-  .stops li { padding: 0 0 0 1.9rem; }
-  .stops li::before { top: 4px; }
-  .stops span { margin-top: 0.2rem; }
-  .stops[data-armed]:not([data-seen])::after { transform: scaleY(0); }
+  /* The work as an upright line. Each stop draws its own piece, so it ends exactly at the last one */
+  .stops { grid-template-columns: 1fr; }
+  .stops::before, .stops::after { display: none; }
+  .stops li { padding: 0 0 1.35rem 1.9rem; background: linear-gradient(var(--paper-line), var(--paper-line)) 5px 10px / 2px 100% no-repeat; }
+  .stops li:last-child { padding-bottom: 0; background: none; }
+  .stops li::before { top: 4px; transition: background-color 0.25s, transform 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+  .stops li:not(:last-child)::after { content: ""; position: absolute; left: 5px; top: 10px; width: 2px; height: 100%; background: var(--brand); transform: scaleY(clamp(0, var(--p, 99) - var(--i), 1)); transform-origin: 0 0; }
+  .stops[data-live] li:not([data-lit])::before { background: var(--paper-line); transform: scale(0.8); }
+  .stops span { margin-top: 0.2rem; text-wrap: balance; }
+}
+@media (max-width: 860px) and (prefers-reduced-motion: reduce) {
+  .head a, .ask > a, .projectsHead > a, .card, .tile, .tabs a { transition: none; }
 }

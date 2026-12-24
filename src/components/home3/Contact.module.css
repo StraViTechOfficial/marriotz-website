@@ -23,3 +23,21 @@
 .note { grid-column: 1 / -1; font-size: 0.85rem; color: var(--on-black); }
 .note:empty { display: none; }
 @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .form { grid-template-columns: 1fr; } }
+/* Phones: a left-set heading and the ways to reach us as full-width rows, each a clear target */
+@media (max-width: 860px) {
+  .band { padding-block: 3.5rem; }
+  .head { justify-items: start; text-align: left; }
+  .title { margin-top: 0; font-size: clamp(2.3rem, 10.5vw, 3.6rem) !important; text-wrap: balance; }
+  .grid { gap: 2.25rem; margin-top: 1.5rem; padding-top: 0; border-top: 0; }
+  .ways { gap: 0; }
+  .ways div { grid-template-columns: 5.75rem minmax(0, 1fr); gap: 0.75rem; align-items: start; padding-block: 0.35rem; border-bottom: 1px solid rgb(255 255 255 / 0.12); }
+  .ways dt { padding-top: 0; font-size: 0.8rem; letter-spacing: 0.08em; line-height: 2.75rem; }
+  .ways dd { gap: 0; line-height: 1.45; }
+  .ways dd:not(:has(a)) { padding-block: 0.6rem; font-size: 1rem; }
+  .ways a { display: flex; align-items: center; min-height: 2.75rem; }
+  .ways a:active { color: var(--brand); }
+  .form label span { font-size: 0.8rem; letter-spacing: 0.08em; }
+  .form input { min-height: 2.75rem; }
+  .form button { min-height: 3.25rem; transition: transform 0.18s; }
+  .form button:active { transform: scale(0.97); }
+}

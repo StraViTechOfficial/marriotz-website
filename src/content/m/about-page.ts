@@ -33,7 +33,7 @@ export const COMPANY = {
   // Founding year left out until the client confirms it (IndiaMART says 2019; the site says 15+ years; founder ruled 7+ years on 23 Dec 2026)
   glance: [
     ["Company", "Marriotz Electromech & Engineering Projects (MEEP)"],
-    ["Headquarters", "Metro 9 Business Centre, Rahatni, Pune"],
+    ["Headquarters", "Metro 9 Business Centre, Rahatani, Pune"],
     ["Scope", "EHV to ELV: HT and LT systems, panels, substations and lines up to 220 kV, rooftop solar"],
     ["Clients", "Industry, utilities, IT and data centres, housing, hotels and commercial buildings"],
     ["Approvals", "Liaisoning with MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG)"],

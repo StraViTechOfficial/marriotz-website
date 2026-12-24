@@ -177,6 +177,9 @@
 .tileGo { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border: 1px solid var(--ink); transition: background-color 0.25s, transform 0.25s; }
 .tile:hover .tileGo { background: var(--brand); border-color: var(--brand); transform: translateX(3px); }
 
+/* Phone-only controls, shown in the phone block at the end */
+.deckNav, .moreBtn, .cardBtn, .levelInk { display: none; }
+
 /* Tablet */
 @media (max-width: 1100px) {
   .cards { grid-template-columns: 1fr 1fr; }
@@ -213,4 +216,155 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .panel, .level, .level::before, .teamTab::after, .cardPhoto img, .tilePhoto img { transition: none !important; }
+}
+
+/* ================= Phones and small tablets, below 900 px (24 Dec). Behaviour in aboutPhone.ts =================
+   Each section has its own form: a pile of photos to swipe, show more, a full-width photo under the message,
+   swiped panels, photo bands that open, tabs with two columns of people. Without JS everything is open. */
+@media (max-width: 899px) {
+  .h2 { font-size: clamp(1.9rem, 8.4vw, 2.5rem); }
+  .body { font-size: 1rem; line-height: 1.6; }
+  .sub { font-size: 1rem; }
+  .sectionHead { margin-bottom: 1.5rem; }
+  .who, .range, .why, .team { padding-block: 3.25rem; }
+
+  /* 1. Head */
+  .head { padding-top: calc(var(--nav-h) + 1.5rem); padding-bottom: 2.75rem; }
+  .headGrid { gap: 1.5rem; }
+  .h1 { font-size: clamp(1.9rem, 10.2vw, 3rem); }
+  .line { padding-bottom: 0.1em; margin-bottom: -0.1em; } /* the g is not cut */
+  .lead { font-size: 1rem; }
+  .headFigures { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 0.5rem; max-width: 30rem; padding-top: 1.1rem; }
+  .headFigures dd { font-size: clamp(1.75rem, 8.6vw, 2.4rem); }
+  .headFigures dt { width: min-content; font-size: 0.8rem; line-height: 1.3; }
+  :global(html[data-about-js]) .line > span { transform: none; }
+  :global(html[data-about-js]) .head [data-open-in] { clip-path: none; }
+  :global(html[data-about-js]) .head [data-head-rise] { opacity: 1; }
+
+  /* the photos: a plain sideways rail in the HTML, a pile once motion or the script is there */
+  .headPhotos { --cardW: min(100vw - 2 * var(--pad-x) - 1.75rem, 30rem); --cardH: min(var(--cardW) * 0.94, 78svh);
+    display: flex; gap: 0.75rem; height: auto; aspect-ratio: auto; margin: 0; overflow-x: auto; scrollbar-width: none; min-width: 0; }
+  .headPhotos .deckCard[data-slot] { position: relative; flex: none; width: var(--cardW); height: var(--cardH); transform: none; opacity: 1; transition: none; transform-origin: 100% 50%; }
+  .headPhotos .deckCard::before { display: none; }
+  .headPhotos .deckCard .deckIn { transition: none; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }
+  .headPhotos .deckCard .deckIn img { transform: none; transition: none; object-position: 50% 0; }
+  .headPhotos .deckIn::after { content: ""; position: absolute; inset: 0; background: var(--ink); opacity: var(--shade, 0); }
+  .deckCap { display: none; }
+  :global(html[data-about-js]) .headPhotos, [data-ready] .headPhotos { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; row-gap: 0.9rem; overflow: visible; }
+  :global(html[data-about-js]) .headPhotos .deckCard, [data-ready] .headPhotos .deckCard { grid-area: 1 / 1 / 2 / 3; }
+  :global(html[data-about-js]) .headPhotos .deckCard:first-child, [data-ready] .headPhotos .deckCard:first-child { z-index: 1; }
+  [data-ready] .deckCard { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+  :global(html[data-about-js]) .deckCap, [data-ready] .deckCap { position: static; width: auto; display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.15rem; min-height: 3.9rem; padding: 0;
+    font-size: 0.9rem; line-height: 1.4; }
+  :global(html[data-about-js]) .deckNav, [data-ready] .deckNav { display: flex; gap: 0.5rem; grid-area: 2 / 1; } /* on the left: the WhatsApp button floats on the right */
+  .deckNav button { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid var(--ink); background: transparent; color: var(--ink); transition: background-color 0.15s, transform 0.15s; }
+  .deckNav button:active { background: var(--brand); transform: scale(0.94); }
+
+  /* 2. Our company */
+  .whoPhoto { aspect-ratio: 3 / 2; }
+  .whoText { align-content: start; gap: 1rem; scroll-margin-top: calc(var(--nav-h) + 1rem); }
+  :global(html[data-about-js]) .whoText:not([data-open-more]) :is(.body + .body, .glance),
+  [data-ready] .whoText:not([data-open-more]) :is(.body + .body, .glance) { display: none; }
+  .glance { margin-top: 0.25rem; }
+  .glance div { grid-template-columns: 7rem minmax(0, 1fr); gap: 0.75rem; }
+  :global(html[data-about-js]) .moreBtn, [data-ready] .moreBtn { display: flex; }
+  .moreBtn { justify-content: space-between; align-items: center; min-height: 3.25rem; padding: 0 1rem; border: 1px solid var(--ink); background: transparent; color: var(--text); font: inherit; font-weight: 600; transition: background-color 0.15s; }
+  .moreBtn:active { background: var(--paper); }
+  .moreBtn svg, .cardBtn svg { transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  .moreBtn[aria-expanded="true"] svg, .card[data-fold-on] .cardBtn svg { transform: rotate(45deg); }
+
+  /* 4. Mission, vision and commitment: the rail is as wide as the screen, one panel each */
+  .range .panels { display: flex; gap: 0; margin: 1.25rem calc(-1 * var(--pad-x)) 0; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .range .panel, [data-ready] .range .panel { flex: 0 0 100%; align-content: start; gap: 1.25rem; padding-inline: var(--pad-x); scroll-snap-align: start; scroll-snap-stop: always; opacity: 1; visibility: visible; transition: none; }
+  .range .panelPhoto .frame { aspect-ratio: 3 / 2; }
+  .statement { justify-content: start; gap: 1rem; }
+  .statementText { font-size: clamp(1.45rem, 6.6vw, 1.9rem); }
+  .statementMore { font-size: 1rem; padding-top: 1rem; }
+  .levels3 { position: relative; isolation: isolate; }
+  .levelInk { position: absolute; z-index: -1; inset: 0 auto 0 0; display: block; width: calc(100% / 3); background: var(--ink); border-top: 3px solid var(--brand); }
+  .levels3 .level { align-content: center; min-height: 3.5rem; padding: 0.95rem 0.35rem 0.85rem; text-align: center; }
+  .levels3 .level b { font-size: clamp(1.15rem, 5.6vw, 1.5rem); }
+  .levels3 .level span { font-size: 0.78rem; line-height: 1.3; }
+  .level:hover, .level[data-on] { background: transparent; }
+  .level::before, .level::after { display: none; }
+
+  /* 5. Values: bands of photo, one open */
+  .cards { grid-template-columns: 1fr; gap: 0.5rem; }
+  .card { display: block; position: relative; height: 17rem; border: 0; background: var(--ink); color: var(--white); clip-path: none; transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .card:last-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }
+  .cardPhoto { position: absolute; inset: 0; aspect-ratio: auto; }
+  .cardPhoto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(12 13 14 / 0.92), rgb(12 13 14 / 0.62) 45%, rgb(12 13 14 / 0.12)); }
+  .card:hover .cardPhoto img { transform: none; }
+  .cardText { position: absolute; inset: auto 0 0; padding: 0 1.1rem 1.35rem; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .cardNo { display: none; }
+  .cardText h3 { font-size: 1.6rem; }
+  .cardText p { max-width: 30rem; padding-right: 1rem; font-size: 1rem; line-height: 1.5; color: var(--white); transition: opacity 0.3s ease; }
+  .cardBtn { position: absolute; inset: 0; width: 100%; place-items: end; padding: 1.45rem 1.1rem; border: 0; background: transparent; color: var(--white); }
+  .cardBtn:active { background: rgb(255 255 255 / 0.1); }
+  .cardBtn:focus-visible { outline-offset: -4px; }
+  :global(html[data-about-js]) .cardBtn, [data-ready] .cardBtn { display: grid; }
+  :global(html[data-about-js]) .card:not([data-fold-on]), [data-ready] .card:not([data-fold-on]) { height: 4.75rem; }
+  :global(html[data-about-js]) .card:not([data-fold-on]) .cardText, [data-ready] .card:not([data-fold-on]) .cardText { transform: translateY(calc(var(--line, 3rem) + 0.5rem)); }
+  :global(html[data-about-js]) .card:not([data-fold-on]) p, [data-ready] .card:not([data-fold-on]) p { opacity: 0; transition-duration: 0.12s; }
+
+  /* 6. Team */
+  .teamTabs { overflow: auto hidden; gap: 0 1.5rem; margin: 0 calc(-1 * var(--pad-x)) 1.25rem; padding-inline: var(--pad-x); scroll-padding-inline: var(--pad-x); }
+  .teamTab { min-height: 3rem; align-items: center; }
+  .teamTab::after { bottom: 0; } /* with the line above: the row cannot scroll up and down, so it never holds a swipe */
+  [data-ready] .teamPanel { opacity: 1; visibility: visible; transition: none; }
+  [data-ready] .teamPanel:not([data-on]) { display: none; }
+  .teamPanel { gap: 1rem; }
+  .teamPanel .panelPhoto .frame { aspect-ratio: 16 / 10; }
+  .teamPanel .panelPhoto img { object-position: 50% 10%; } /* heads stay in the frame */
+  .panelLine { font-size: 1rem; }
+  .teamPanel .panelText { gap: 1rem; }
+  .people, .peopleTwo { grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+  .people li { align-content: start; padding: 0.8rem 0; }
+  .people b { font-size: 1rem; line-height: 1.3; }
+  .people span { line-height: 1.35; }
+
+  /* 7. Next */
+  .next { padding-block: 2.5rem; }
+  .nextGrid { gap: 0.75rem; }
+  .tile:active { background: var(--paper); border-color: var(--ink); }
+}
+@media (max-width: 599px) {
+  /* title, line, photos, then the figures and the button: the photos start on the first screen */
+  .headText { display: contents; }
+  .headFigures, .headCta { order: 1; }
+  .headCta { justify-self: stretch; }
+  .headCta a { display: flex; }
+  .headCta a > :first-child { flex: 1; }
+
+  /* 3. Leadership: the photo is as wide as the screen and runs into the dark ground under the words */
+  .founder { padding-block: 0 3.25rem; }
+  .founderGrid { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .founderPhoto { margin-inline: calc(-1 * var(--pad-x)); }
+  .founderPhoto .frame { aspect-ratio: 1 / 0.92; clip-path: none; background: var(--ink); }
+  .founderPhoto .frame::after { content: ""; position: absolute; inset: 55% 0 -1px; background: linear-gradient(to top, var(--ink) 8%, transparent); }
+  .quoteBlock { position: relative; gap: 1.25rem; margin-top: -1.75rem; }
+  .founderLabel { font-size: 1rem; }
+  .quote { font-size: clamp(1.45rem, 6.9vw, 1.9rem); }
+  .quote::before { display: none; }
+  .signers { grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .who2 span { font-size: 0.9rem; line-height: 1.4; }
+}
+@media (max-width: 374px) { .tile { grid-template-columns: 5rem minmax(0, 1fr); } .tileGo { display: none; } }
+@media (min-width: 600px) and (max-width: 899px) {
+  /* small tablets and phones on their side: two columns */
+  .headGrid, .founderGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; }
+  .whoGrid, .range .panel, .teamPanel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 2rem; }
+  .h1 { font-size: 4.8vw; }
+  .headPhotos { --cardW: calc((100vw - 2 * var(--pad-x) - 2rem) / 2 - 1.75rem); }
+  .founder { padding-block: 3.25rem; }
+  .founderPhoto { order: 0; }
+  .whoGrid { align-items: start; }
+  .whoPhoto { aspect-ratio: 4 / 5; }
+  .range .panelPhoto .frame, .teamPanel .panelPhoto .frame { aspect-ratio: 1; }
+  .nextGrid { grid-template-columns: 1fr 1fr; }
+  .tile { grid-template-columns: 5rem minmax(0, 1fr); padding-right: 0.75rem; }
+  .tileGo { display: none; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) {
+  .card, .cardText, .cardText p, .moreBtn svg, .cardBtn svg { transition: none; }
 }

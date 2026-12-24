@@ -2,8 +2,10 @@ node_modules/
 .next/
 out/
 .env*
+!.env.example
 *.tsbuildinfo
 next-env.d.ts
 # internal: never leaves this machine
 research/
 source/
+tools/.desk-lock/

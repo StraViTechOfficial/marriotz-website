@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
 import { QualityPage } from "@/components/quality3/QualityPage";
+import { JsonLd, pageGraph } from "@/lib/seo/jsonld";
+import { metaFor } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
-  title: "Electrical Testing, Quality & Safety",
-  description: "How Marriotz tests transformers, HT cables, panels and earthing before power goes on: megger, BDV, relay and earth resistance tests, plus safety on site.",
-};
+export const metadata = metaFor("/quality-safety");
 
 export default function Page() {
-  return <QualityPage />;
+  return (
+    <>
+      <JsonLd graph={pageGraph("/quality-safety")} />
+      <QualityPage />
+    </>
+  );
 }

@@ -1,0 +1,30 @@
+// Every client by sector. Names and grouping come from DIRECTORY, facts from projects.ts.
+// PHOTO: picked by eye from each project's own set (no cut-outs, watermarks, office stock or hotel rooms).
+import { DIRECTORY } from "@/content/m/clients-list";
+import { projectBySlug } from "@/content/m/projects";
+
+const PHOTO: Record<string, string> = {
+  "nipro-shirwal": "Nipro-2", "khed-sez": "Khed-1", "lenzing-patalganga": "Lenzing-3", "msedcl-lavasa": "MSEDCL-Rastapeth-1", "ahura-punawale": "Ahura-3", "marvel-viman-nagar": "Marvel-1",
+  "ajutech-rajgurunagar": "Ajutech-3", "iljin-kesurdi": "Iljin-3", "tech-mahindra": "Mahindra-3", "flip-spaces": "Flip-1", "bramha-multicon": "Bramha-1", walchandnagar: "Walchandnagar-1",
+  "ts-wind-satara": "ts-3", "eon-hadapsar": "Eon-2", "ih-engineered": "IH-3", "dy-power-chakan": "Madhu-3", "stani-enterprises": "Stani-1", "capgemini-hinjewadi": "Cap-3", "tata-communications": "tata-1",
+  "sharayu-toyota": "Sharayu-2", "hyatt-pune": "Hyatt-3", "orbittal-electromech": "Orbittal-Electromech-2", "shri-mahavir-akola": "Shri-1", "evio-cummins-nipro": "EVIO-3", "india-bulls": "India-Bulls-3",
+  "merlin-bhingarwala": "MERLIN-LT-2", "shanti-construction": "SHANTI-3", "sm-power-chinchwad": "sm-india-1", "bvg-india": "BVG-3", "aryan-enterprises": "Aryan-2", "efc-limited": "EFC-2", "white-hills": "HITE-1", "dct-global": "dc-2",
+};
+export type Row = { name: string; work: string; rating: string; place: string; href: string; photo: string };
+export const SECTOR_ROWS: { sector: string; rows: Row[] }[] = DIRECTORY.map((g) => ({
+  sector: g.sector,
+  rows: g.entries.map((e) => {
+    const p = projectBySlug(e.projects.find((x) => PHOTO[x.slug])!.slug)!, many = e.projects.length > 1;
+    return {
+      name: e.name.replace(/ (Engineering Project )?Pvt\. Ltd\.| Ltd\.| Limited| LLP/g, ""), photo: `/projects/${PHOTO[p.slug]}.jpg`,
+      href: many ? `/projects?sector=${g.sector}` : `/projects/${p.slug}`,
+      work: many ? `${e.projects.length} projects: lines, substations and cabling` : p.work ?? p.title,
+      rating: many ? "33, 22 & 11 kV" : [p.voltage, p.capacity].filter(Boolean).join(", "),
+      place: many ? "Pune, Palghar, Thane, Ratnagiri" : p.place,
+    };
+  }),
+}));
+export const CONTRACTORS = [
+  ["Accurate Transformers", "accurate-ambernath"], ["EVIO", "evio-cummins-nipro"], ["Jyoti Structures", "jyoti-nagar-road"], ["Linear Enterprises", "linear-mulshi"], ["Madhu Electricals & Engineering", "dy-power-chakan"],
+  ["Orbittal Electromech", "tata-communications"], ["Prakash Electrical Engg. Corporation", "prakash-ratnagiri"], ["SMS Infrastructures", "sms-vasai"], ["SVA Electricals", "india-bulls"], ["Zurch Infrastructures", "nipro-shirwal"],
+].map(([name, slug]) => { const p = projectBySlug(slug)!; return { name, href: `/projects/${slug}`, job: p.title }; });

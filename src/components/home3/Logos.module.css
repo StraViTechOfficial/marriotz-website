@@ -16,11 +16,12 @@
 
 @media (max-width: 720px) {
   .band { grid-template-columns: minmax(0, 1fr); }
-  .label { padding: 1rem var(--gutter) 0; border-right: 0; }
+  .label { padding: 1.1rem var(--pad-x) 0; border-right: 0; font-size: 0.8rem; }
   .group li { min-height: 5rem; padding-inline: 1.5rem; }
   .group img { transform: scale(0.82); }
   .track { animation-duration: 70s; }
 }
+@media (max-width: 899px) { .label { font-size: 0.8rem; } }
 
 /* Still for reduced motion: one wrapped row, no copy, no fade. */
 @media (prefers-reduced-motion: reduce) {

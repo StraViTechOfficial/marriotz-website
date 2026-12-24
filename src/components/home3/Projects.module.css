@@ -104,3 +104,47 @@
 /* Buttons and counters do nothing without the script: shown once ProjectsMotion is running. */
 .section:not([data-ready]) .flipBtn, .section:not([data-ready]) .steps, .section:not([data-ready]) .progress { visibility: hidden; }
 .tail { padding-bottom: clamp(3.5rem, 7vw, 5.5rem); } /* the testimonials follow on the same black */
+
+/* Phones: heading, the rail, then the index and the way to all projects under it. Every detail line is shown whole. */
+@media (max-width: 899px) {
+  .section { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .section > :global(.wrap), .head { display: contents; }
+  .head > div:first-child { padding-inline: var(--pad-x); margin-bottom: 1.5rem; }
+  .lead { font-size: 1rem; }
+  .rail { order: 2; grid-auto-columns: min(84vw, 24rem); }
+  .steps { display: none; }
+  .controls { order: 3; width: 100%; flex-direction: column; align-items: stretch; gap: 1.25rem; margin-top: 1rem; padding-inline: var(--pad-x); }
+  .controls > a { align-self: flex-start; }
+  .progress { display: flex; align-items: center; gap: 1rem; width: auto; }
+  .count { font-size: 0.95rem; }
+  .track { flex: 1; }
+
+  .photo { aspect-ratio: 5 / 4; }
+  .status, .volt { font-size: 0.8rem; }
+  .flip { bottom: 0.6rem; gap: 0.4rem; }
+  .flipBtn { width: 2.75rem; height: 2.75rem; transition: transform 0.18s, background 0.2s; }
+  .flipBtn svg { width: 1rem; height: 0.75rem; }
+  .flipBtn:hover:not(:active) { background: rgb(12 13 14 / 0.6); color: var(--white); border-color: rgb(255 255 255 / 0.25); }
+  .flipBtn:active { transform: scale(0.92); }
+  .photoCount { font-size: 0.85rem; }
+  .card { transition: transform 0.2s; }
+  .card:has(.link:active) { transform: scale(0.985); border-color: rgb(252 168 12 / 0.55); }
+
+  .body { padding: 1rem 1rem 0.35rem; }
+  .sector { flex-wrap: wrap; gap: 0.1rem 0.6rem; font-size: 0.9rem; white-space: normal; overflow: visible; }
+  .sector span { font-size: 0.8rem; line-height: 1.7; }
+  .title { font-size: 1.5rem; }
+  .link { display: block; min-height: 2.75rem; }
+  .summary { font-size: 1rem; -webkit-line-clamp: none; display: block; }
+  .spec { grid-template-columns: 1fr; gap: 0.5rem; }
+  .spec > div { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.75rem; }
+  .spec dt { font-size: 0.9rem; }
+  .spec dd { margin: 0; font-size: 0.95rem; line-height: 1.4; white-space: normal; overflow: visible; }
+  .more { min-height: 2.75rem; padding-top: 0.5rem; font-size: 0.85rem; }
+
+  /* Arrival: the row slides in from the right, the way it is swiped. The photos are never covered. */
+  .cover { display: none; }
+  :global([data-projects][data-armed]) .item { opacity: 1; transform: translateX(calc(4rem + var(--i) * 1.5rem)); }
+  :global([data-projects][data-armed]) .shot { transform: none; }
+  :global([data-projects][data-in]) .item { transform: none; transition: transform 0.6s cubic-bezier(0.2, 0.75, 0.15, 1); }
+}

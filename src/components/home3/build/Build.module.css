@@ -62,24 +62,69 @@
 
 /* The drawing: 60% of the width, held by the screen's height while live. */
 .sheet { position: relative; margin: 0; width: 100%; }
-.swipe { display: none; margin-top: 0.5rem; font-size: 0.8rem; color: var(--on-dark-soft); }
 @media (min-width: 900px) { .build:not([data-live], [data-steps]) .layout { align-items: start; } .build:not([data-live], [data-steps]) .sheet { position: sticky; top: calc(var(--nav-h) + 2rem); } }
 
-@media (max-width: 899px) {
-  .layout { grid-template-columns: 1fr; }
-  .sheet { order: -1; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); } /* --pad-x is .wrap's own padding */
-  .sheet::-webkit-scrollbar { display: none; }
-  .sheet svg { width: 46rem; max-width: none; }
-  .swipe { display: block; }
-  .build[data-stack] .rail button { height: 2.75rem; }
-  .build[data-stack] .deck { margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); margin-top: 0; }
-  .build[data-stack] .card { min-height: 24.5rem; }
-}
-/* Steps (phones and touch screens): Previous / Next under the card */
-.build[data-steps] .step { display: flex; justify-content: space-between; gap: 1rem; }
-.build[data-steps] .rail button { height: 2.75rem; }
 .step button { display: flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--white); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 .step button[disabled] { visibility: hidden; }
+/* Phones and narrow windows (phone.ts): title, the drawing in a window the width of the screen, one row with
+   previous / six bars / next, then the stage cards on a sideways rail. All of it fits one phone screen. */
+@media (max-width: 899px) {
+  .pin { padding-block: 3.25rem 3rem; }
+  .layout { grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; gap: 0; }
+  .layout > :first-child, .step { display: contents; }
+  .title { grid-column: 1 / -1; font-size: 2.1rem !important; }
+  .sheet { grid-column: 1 / -1; grid-row: 2; width: auto; height: clamp(12.5rem, 46vw, 23rem); margin: 0.75rem calc(-1 * var(--pad-x)) 0; overflow: hidden; touch-action: pan-y pinch-zoom; }
+  .sheet svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; transform-origin: 0 0; }
+  .build[data-phone] .sheet svg { will-change: transform; }
+
+  .rail, .build[data-stack] .rail { grid-column: 2; grid-row: 3; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin: 0; padding-inline: 0.35rem; align-self: center; }
+  .rail button { height: 2.75rem; }
+  .rail button::before, .rail button::after { left: 0.15rem; right: 0.15rem; }
+  .build .rail button::after, .build[data-count] .rail button[data-on]:not(:last-child)::after { transform: scaleX(var(--f, 0)); transition: none; }
+  .step button { grid-row: 3; justify-content: center; width: 2.75rem; height: 2.75rem; margin-block: 0.5rem; position: relative; border: 1px solid rgb(255 255 255 / 0.24); font-size: 0.75rem; line-height: 1; color: transparent; /* the words stay for screen readers; the arrow is drawn */
+    transition: transform 0.18s, background 0.18s, opacity 0.18s; }
+  .step button::before { content: ""; position: absolute; inset: 0; margin: auto; width: 1.05rem; height: 0.75rem; background: var(--white);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12' fill='none' stroke='%23000' stroke-width='1.8'%3E%3Cpath d='M0 6h16M11 1l5 5-5 5'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .step button[data-prev] { grid-column: 1; }
+  .step button[data-prev]::before { transform: scaleX(-1); }
+  .step button[data-next] { grid-column: 3; background: var(--brand); border-color: var(--brand); }
+  .step button[data-next]::before { background: var(--ink); }
+  .step button[disabled] { visibility: visible; opacity: 0.3; }
+  .step button:active:not([disabled]) { transform: scale(0.92); }
+
+  .deck { grid-column: 1 / -1; grid-row: 4; grid-auto-flow: column; grid-auto-columns: min(calc(100% - 0.4rem), 30rem); gap: 0.6rem;
+    margin: 0.25rem calc(-1 * var(--pad-x)) 0; padding-inline: var(--pad-x); scroll-padding-inline: var(--pad-x);
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .deck::-webkit-scrollbar { display: none; }
+  .card { scroll-snap-align: start; scroll-snap-stop: always; padding: 1rem 1rem 0.9rem; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08); }
+  .hd { gap: 0.7rem; }
+  .hd span { font-size: 1.75rem; }
+  .card h3 { font-size: 1.55rem; }
+  .points { flex: 1; justify-content: flex-start; gap: 0.45rem; padding-block: 0.7rem 0.8rem; }
+  .points li { font-size: 1rem; line-height: 1.35; gap: 0.65rem; text-wrap: pretty; }
+  .card h3 { text-wrap: pretty; }
+  .receives { padding-top: 0.65rem; }
+  .receives strong { font-size: 1.05rem; }
+}
+@media (max-width: 340px) { .layout { grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem; } .rail, .build[data-stack] .rail { padding-inline: 0; } }
+/* The last card must be able to reach the left edge */
+@media (max-width: 899px) { .deck::after { content: ""; width: calc(100vw - 2 * var(--pad-x) - min(100vw - 2 * var(--pad-x) - 0.4rem, 30rem) - 0.6rem); } }
+/* A phone on its side: drawing left, card right */
+@media (max-width: 899px) and (orientation: landscape) and (max-height: 500px) {
+  .pin { padding-block: 1.5rem; }
+  .layout { grid-template-columns: 2.75rem minmax(0, 1fr) 2.75rem minmax(0, 1.1fr); column-gap: 0; grid-template-rows: auto auto 1fr; }
+  .rail, .build[data-stack] .rail, .step button { align-self: start; }
+  .title { grid-column: 1 / 4; }
+  .sheet { grid-column: 1 / 4; height: min(24vw, 50svh); margin-right: 0; }
+  .deck { grid-column: 4; grid-row: 1 / 4; grid-auto-columns: calc(100% - 2.6rem); margin: 0 calc(-1 * var(--pad-x)) 0 0; padding-inline: 1.5rem 1.1rem; scroll-padding-inline: 1.5rem; }
+  .deck::after { width: 2rem; }
+}
+/* Arrows and bars need the script */
+@media (max-width: 899px) and (scripting: none) { .build .rail, .step button { display: none; } }
+
+/* Steps (wide touch screens): Previous / Next under the card */
+.build[data-steps] .step { display: flex; justify-content: space-between; gap: 1rem; }
+.build[data-steps] .rail button { height: 2.75rem; }
 @media (prefers-reduced-motion: reduce) {
   .card, .card::after, .points li, .receives, .rail button::before, .rail button::after { transition: none !important; }
 }

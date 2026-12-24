@@ -1,5 +1,6 @@
 import { CONTACT } from "@/content/m/company";
 import { Cta } from "@/components/home3/kit";
+import { Icon, WhatsAppGlyph } from "@/components/ui/Icon";
 import { EnquiryForm } from "./EnquiryForm";
 import sh from "@/components/home3/shared.module.css";
 import s from "./ContactPage.module.css";
@@ -29,9 +30,9 @@ export function ContactPage() {
               Tell us about the site, the load and the work you need: HT/LT supply, a substation, panels, MSEDCL approvals or testing. An engineer will take it from there. We take on work across India.
             </p>
             <dl className={s.ways}>
-              <div><dt>Call</dt><dd>{CONTACT.phones.map((p) => <a key={p.href} href={p.href}>{p.text}</a>)}</dd></div>
-              <div><dt>Email</dt><dd>{CONTACT.emails.map((e) => <a key={e.href} href={e.href}>{e.text}</a>)}</dd></div>
-              <div><dt>WhatsApp</dt><dd><a href={CONTACT.whatsapp} target="_blank" rel="noopener">Message us</a></dd></div>
+              <div><dt>Call</dt><dd>{CONTACT.phones.map((p) => <a key={p.href} href={p.href}><Icon name="phone" className={s.wayIcon} />{p.text}</a>)}</dd></div>
+              <div><dt>Email</dt><dd>{CONTACT.emails.map((e) => <a key={e.href} href={e.href}><Icon name="mail" className={s.wayIcon} />{e.text}</a>)}</dd></div>
+              <div><dt>WhatsApp</dt><dd><a href={CONTACT.whatsapp} target="_blank" rel="noopener"><span className={s.wayWa}><WhatsAppGlyph size={22} /></span>Message us</a></dd></div>
             </dl>
           </div>
           <div className={s.card}><EnquiryForm /></div>
@@ -60,7 +61,9 @@ export function ContactPage() {
             <div className={s.dir}><Cta href={MAP_OPEN}>Get directions</Cta></div>
           </div>
           <figure className={s.map}>
-            <iframe src={MAP_EMBED} title="Map: Marriotz office, Metro 9 Business Centre, Rahatni, Pune" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            <iframe src={MAP_EMBED} title="Map: Marriotz office, Metro 9 Business Centre, Rahatani, Pune" loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            {/* phones: the map never takes a swipe; a tap opens the Maps app (same place as Get directions) */}
+            <a className={s.mapTap} href={MAP_OPEN} tabIndex={-1} aria-hidden="true" />
           </figure>
         </div>
       </section>

@@ -1,12 +1,14 @@
-import type { Metadata } from "next";
 import { ContactPage } from "@/components/contact3/ContactPage";
+import { JsonLd, pageGraph } from "@/lib/seo/jsonld";
+import { metaFor } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
-  title: "Contact Us: Get an Electrical Work Quotation",
-  description:
-    "Call +91 89287 71438 or send your site details for a quotation: substations, HT/LT work, panels, MSEDCL approvals or testing. Office in Rahatni, Pune.",
-};
+export const metadata = metaFor("/contact");
 
 export default function Page() {
-  return <ContactPage />;
+  return (
+    <>
+      <JsonLd graph={pageGraph("/contact")} />
+      <ContactPage />
+    </>
+  );
 }

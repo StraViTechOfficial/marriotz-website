@@ -4,6 +4,7 @@ import { TESTIMONIALS } from "@/content/m/testimonials";
 import { projectBySlug } from "@/content/m/projects";
 import { photos } from "@/content/photos";
 import { Cta } from "./kit";
+import { RailIndex } from "./RailIndex";
 import sh from "./shared.module.css";
 import s from "./Testimonials.module.css";
 
@@ -13,7 +14,7 @@ import s from "./Testimonials.module.css";
   Nothing is held: the page scrolls as normal. Each card is a business reference, not a portrait card: the
   project's site photo (notched) with its title, the facts (status, voltage, place), the client's words in full,
   who said them and the project page. Centre: the heading and a way to start a project.
-  Phones: heading on top, the six cards as a sideways strip (BaseGrid does the same). No JS needed anywhere.
+  Phones: the words first, on a sideways strip with an index that follows; the site photo closes each card.
   Sai Electricals and YM Motors have no matching project: a photo of the same kind of work, captioned as such.
 */
 const SIMILAR: Record<string, { photo: string; caption: string }> = {
@@ -68,6 +69,7 @@ export function Testimonials() {
             </div>
           ))}
         </div>
+        <RailIndex className={s.index} n={CARDS.length} />
       </div>
     </section>
   );

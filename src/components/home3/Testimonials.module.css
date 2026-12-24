@@ -44,6 +44,8 @@
 .go:hover i { transform: translateX(3px); }
 .go:focus-visible { outline: 2px solid var(--brand); outline-offset: 4px; }
 
+.index { display: none; }
+
 /* Phones and narrow tablets: heading on top, the six cards as one sideways strip, in reading order */
 @media (max-width: 899px) {
   .track { display: block; }
@@ -56,3 +58,31 @@
   .card { order: var(--o); scroll-snap-align: start; }
 }
 @media (prefers-reduced-motion: reduce) { .go i { transition: none; } }
+
+/* Phones: what the client says comes first and large; then who said it, then the site */
+@media (max-width: 899px) {
+  .section { padding-block: 3rem 3.5rem; }
+  .track { display: flex; flex-direction: column; }
+  .centre, .centreIn { display: contents; }
+  .centreIn > * { animation: none; }
+  .centreIn h2 { font-size: clamp(2.1rem, 9.4vw, 3rem) !important; margin-bottom: 1.5rem; text-wrap: balance; }
+  .centreIn > a { order: 4; align-self: flex-start; margin-top: 1.5rem; }
+  .cols { order: 2; overscroll-behavior-x: contain; }
+  .card { gap: 0; padding: 1.25rem 1.15rem 0; }
+  .quote { order: 1; flex: 1; font-size: 1.1rem; line-height: 1.55; color: var(--white); }
+  .foot { order: 2; flex-direction: column; align-items: stretch; gap: 0.15rem; margin-top: 1.25rem; padding-top: 0.9rem; }
+  .who { flex: none; }
+  .who small { font-size: 0.9rem; }
+  .go { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: 0.85rem; }
+  .go:active { color: var(--brand); }
+  .facts { order: 3; gap: 0.15rem 0.9rem; margin-block: 0.35rem 0.9rem; }
+  .facts li { padding: 0; border: 0; font-size: 0.85rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
+  .card:not(:has(.go)) .facts li:first-child { display: none; } /* the line above already names the work */
+  .photo { order: 4; aspect-ratio: 16 / 9; margin-inline: -1.15rem; clip-path: none; }
+  .caption { padding: 0.8rem 1.15rem; font-size: 0.95rem; }
+  .index { order: 3; display: flex; align-items: center; gap: 1rem; margin-top: 1rem; font-size: 0.95rem; color: var(--on-black); font-variant-numeric: tabular-nums; }
+  .index b { font-weight: 600; color: var(--white); }
+  .index span:last-child { flex: 1; height: 2px; background: var(--line-on-dark); }
+  .index i { display: block; height: 100%; background: var(--brand); transform-origin: 0 50%; }
+}
+@media (max-width: 899px) and (scripting: none) { .index { display: none; } }

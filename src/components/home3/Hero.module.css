@@ -18,4 +18,48 @@
 .pickN { position: absolute; top: 0.35rem; left: 0.35rem; padding: 0.1rem 0.35rem; background: var(--brand); color: var(--ink); font-size: 0.65rem; font-weight: 700; }
 .pickName { display: block; margin-top: 0.4rem; font-size: 0.7rem; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.75); }
 .pick:hover .pickName { color: var(--brand); }
-@media (max-width: 720px) { .picks { display: none; } }
+
+/* Phones: the copy sits lower on the film and the three projects become a sideways row under it, the next one showing */
+@media (max-width: 899px) {
+  .hero { min-height: max(100svh, 30rem); padding: calc(var(--nav-h) + 5rem) 0 1.25rem; }
+  .hero::before { background: linear-gradient(180deg, rgb(12 13 14 / 0.5), rgb(12 13 14 / 0) 22%, rgb(12 13 14 / 0.35) 45%, rgb(12 13 14 / 0.92) 88%); }
+  .hero { grid-template-columns: minmax(0, 1fr); }
+  .inner { display: block; }
+  .title { margin-top: 0; font-size: clamp(2.35rem, 12.6vw, 4rem) !important; line-height: 0.97 !important; text-wrap: balance; }
+  .lead { margin-top: 1rem; font-size: 1rem; line-height: 1.5; color: rgb(255 255 255 / 0.88); }
+  .actions { margin-top: 1.35rem; }
+  .picks { margin: 1.75rem calc(-1 * var(--pad-x)) 0; padding: 0 var(--pad-x); gap: 0.6rem; background: none; border: 0; backdrop-filter: none;
+    overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
+  .picks::-webkit-scrollbar { display: none; }
+  .picks li { flex: 0 0 min(66vw, 17rem); scroll-snap-align: start; }
+  .pick { display: flex; align-items: center; gap: 0.85rem; width: auto; height: 4.25rem; padding-right: 0.75rem; background: rgb(20 22 24 / 0.86); border: 1px solid rgb(255 255 255 / 0.16);
+    transition: transform 0.18s, border-color 0.18s; }
+  .pick:active { transform: scale(0.97); border-color: var(--brand); }
+  .pick img { flex: none; width: 5.25rem; height: 100%; filter: none; }
+  .pickN { display: none; }
+  .pickName { margin: 0; font-size: 0.95rem; font-weight: 600; line-height: 1.25; letter-spacing: 0; color: var(--white); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .picks li { animation: pick 0.6s cubic-bezier(0.2, 0.7, 0.1, 1) backwards; }
+  .picks li:nth-child(2) { animation-delay: 0.07s; }
+  .picks li:nth-child(3) { animation-delay: 0.14s; }
+}
+@keyframes pick { from { transform: translateX(3.5rem); } }
+@media (max-width: 899px) and (max-height: 480px) { .hero { padding-top: calc(var(--nav-h) + 1rem); } .picks { display: none; } }
+
+/* Phones held upright: the whole film, uncut, centred between the header and the headline; its edges run into the black */
+@media (max-width: 899px) and (orientation: portrait) {
+  .hero { display: flex; flex-direction: column; padding-top: var(--nav-h); }
+  .hero::before { content: none; }
+  .film { position: relative; inset: auto; flex: none; width: 100%; aspect-ratio: 16 / 9; margin-block: auto; }
+  .film::after { content: ""; position: absolute; inset: -1px 0; background: linear-gradient(180deg, var(--black), rgb(12 13 14 / 0.6) 7%, rgb(12 13 14 / 0.2) 14%, transparent 22%, transparent 76%, rgb(12 13 14 / 0.25) 85%, rgb(12 13 14 / 0.65) 93%, var(--black)); }
+  .inner { width: 100%; padding-top: 1.25rem; }
+}
+/* Short phones: the button stays on the first screen */
+@media (max-width: 899px) and (max-height: 740px) and (orientation: portrait) {
+  .inner { padding-top: 0.35rem; }
+  .title { font-size: clamp(2rem, 11.2vw, 3.4rem) !important; }
+  .lead { margin-top: 0.7rem; font-size: 0.95rem; line-height: 1.42; }
+  .actions { margin-top: 0.9rem; }
+  .picks { margin-top: 1.25rem; }
+}

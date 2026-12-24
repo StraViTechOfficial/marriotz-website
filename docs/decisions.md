@@ -174,3 +174,24 @@ Causes found, each reproduced by a failing case in `tools/swipe-test.cjs` before
 - Page-wide: the blocking wheel listener was on the whole page all the time. Now it exists only near the section.
 - Projects rail (next section) could scroll 32 px vertically and swallowed the wheel: page moved in 1 of 8 swipes over it. `overflow-y: hidden`.
 Changes he will notice: stretch is one screen (section 200svh); dwell 4 s (was 5); card slide 0.55 s (was 0.8); a mouse notch during a card's arrival is dropped, a trackpad swipe is kept.
+
+## 24 Dec 2026: Gallery page (founder)
+- New page `/gallery` after graphic-designing.pronttera.com: photos fly past on scroll, a statement, then every photo as a card. In the menu after Projects.
+- He approved: photos chosen (stock, repeats, watermarks out; list in `docs/seeded/gallery.md`), whole page dark, lightning and an overhead line behind it. This page is an exception to "no storytelling, no parallax"; still no WebGL and no wheel trapping.
+- A photo marriotz.com shows under two clients carries no client name.
+- Every site change to it: run `tools/gallery-test.cjs` (23 cases).
+
+## 24 Dec 2026: Launch answers (founder)
+- Enquiries go to projects@marriotz.com. Sent by SMTP with the `nodemailer` library from the site's server; the mailbox app password goes into the hosting settings (`.env.example`), never into the code.
+- +91 89287 71438 is on WhatsApp: confirmed.
+- The Gmail address is **marriotzelectromech@gmail.com** (marriotz.com had it misspelt). The area is spelt **Rahatani** everywhere.
+- Social links: marriotz.com only links to the bare home pages of x.com, instagram.com and facebook.com, so the new site shows none.
+- "7+ years", "government licensed", and client names and logos: approved.
+- The Home film stays as it is for now.
+- Google Business Profile: the client is to complete it (phone, website, category, hours).
+
+## 24 Dec 2026: Clients page rebuilt (founder: "finalize and push and host")
+- First try, a wall of client names in large type with filters and one details card, rejected. Do not bring it back.
+- Built after research on 19 client pages (Ramp, Linear, BaseGrid and others): photo head with all logos; six major clients pass a heading that stays, each with voltage and capacity in large figures; all 33 named clients by sector, where rows light on scroll and the photo beside them changes; ten main contractors; two large and four smaller testimonials; contact.
+- No second dark block button near the footer's "Work with us" (he saw them as the same thing).
+- Client to send: names behind "45+ clients" (33 are named), original logo files, larger project photos.

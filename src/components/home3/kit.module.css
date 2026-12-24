@@ -19,3 +19,12 @@
 .light { background: var(--white); color: var(--ink); }
 .light .ctaBox { background: var(--ink); color: var(--white); }
 @media (prefers-reduced-motion: reduce) { .ctaBox svg { transition: none; } }
+/* Touch: the button answers the finger */
+@media (max-width: 899px) {
+  .cta { min-height: 3.25rem; transition: transform 0.18s; -webkit-tap-highlight-color: transparent; }
+  .cta:active { transform: scale(0.97); }
+  .cta:active .ctaBox svg:first-child { transform: translateX(180%); }
+  .cta:active .ctaBox svg + svg { transform: none; }
+  .ctaText { white-space: nowrap; }
+}
+@media (hover: none) { .cta:hover:not(:active) .ctaBox svg:first-child { transform: none; } .cta:hover:not(:active) .ctaBox svg + svg { transform: translateX(-180%); } } /* no arrow left stuck after a tap */

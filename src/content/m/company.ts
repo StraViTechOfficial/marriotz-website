@@ -23,15 +23,16 @@ export const CONTACT = {
   ],
   emails: [
     { text: "projects@marriotz.com", href: "mailto:projects@marriotz.com" },
-    { text: "marriotzelechtromech@gmail.com", href: "mailto:marriotzelechtromech@gmail.com" },
+    { text: "marriotzelectromech@gmail.com", href: "mailto:marriotzelectromech@gmail.com" },
   ],
-  whatsapp: "https://wa.me/918928771438", // assumed: client to confirm
+  // Opens a chat with the first line already typed. Number on WhatsApp: confirmed by the founder, 24 Dec
+  whatsapp: `https://wa.me/918928771438?text=${encodeURIComponent("Hello Marriotz, I would like to discuss an electrical project.")}`,
   address: [
     "Office No. 14, Metro 9 Business Centre",
     "Plot No. LC 1, Sector No. 38, Opp. Park Street",
-    "Rahatni, Pune 411017, Maharashtra",
+    "Rahatani, Pune 411017, Maharashtra",
   ],
-  mapQuery: "Metro 9 Business Centre, Rahatni, Pune 411017",
+  mapQuery: "Metro 9 Business Centre, Rahatani, Pune 411017",
   hours: "Mon to Sat, 9:30 am to 6:30 pm", // SEED
 };
 
@@ -48,6 +49,7 @@ export const NAV = [
   { label: "About", href: "/about" },
   { label: "Services", href: "/services" },
   { label: "Projects", href: "/projects" },
+  { label: "Gallery", href: "/gallery" },
   { label: "Quality & Safety", href: "/quality-safety" },
   { label: "Clients", href: "/clients" },
 ] as const;

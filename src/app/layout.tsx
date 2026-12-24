@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { PAGES, SITE_NAME } from "@/content/m/seo";
+import { robotsMeta, SITE_URL } from "@/lib/seo/site";
 import "@/styles/tokens.css";
 import "@/styles/base.css";
 
@@ -11,10 +13,13 @@ const mona = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Marriotz | HT/LT Electrical Contractor in Pune, All India", template: "%s | Marriotz" },
-  description:
-    "Government licensed turnkey electrical contractor and supplier in Pune: HT/LT work, substations up to 220 kV, panels and MSEDCL liaisoning. Sites across India.",
-  robots: { index: false, follow: false }, // until launch
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  title: { default: PAGES["/"].title, template: `%s | ${SITE_NAME}` },
+  description: PAGES["/"].description,
+  robots: robotsMeta(), // out of search engines until launch: SITE_LIVE in docs/seo.md
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION }, // only if Search Console is not verified through DNS
+  formatDetection: { telephone: false },
 };
 export const viewport: Viewport = { themeColor: "#171a1c" };
 

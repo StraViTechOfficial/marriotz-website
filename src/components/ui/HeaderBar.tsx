@@ -13,7 +13,7 @@ type Tone = "clear" | "dark" | "paper" | "white";
 
 /** The ground at the top of each page, so the bar is right in the first HTML, before any script. */
 const firstTone = (path: string): Tone =>
-  path === "/" ? "clear" : path === "/services" ? "dark" : /^\/(contact$|projects\/.)/.test(path) ? "white" : "paper";
+  path === "/" ? "clear" : path === "/services" || path === "/gallery" || path === "/clients" ? "dark" : /^\/(contact$|projects\/.)/.test(path) ? "white" : "paper";
 
 /*
   The bar (founder, 17 and 19 Dec): condensed capitals, amber quote button, Services panel with photos, full-screen dark

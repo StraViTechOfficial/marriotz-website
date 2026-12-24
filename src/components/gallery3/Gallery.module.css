@@ -1,0 +1,188 @@
+/* /gallery. One black page: canvas at the back, photos in front. */
+.page { position: relative; isolation: isolate; background: var(--black); color: var(--white); }
+.sky { position: sticky; top: 0; z-index: -1; display: block; width: 100%; height: 100svh; margin-bottom: -100svh; pointer-events: none; }
+
+/* ---- 1. The opening ---- */
+.flight { height: 380svh; }
+.stage { position: sticky; top: 0; height: 100svh; min-height: 24rem; overflow: hidden; contain: paint; }
+.fly { position: absolute; left: 50%; top: calc(50% + var(--nav-h) / 2); width: min(calc(var(--w) * 1vw), calc(var(--w) * 1.95svh), calc(var(--w) * 1.05rem)); overflow: hidden; cursor: zoom-in; will-change: transform, opacity; background: var(--card-dark);
+  z-index: var(--n); aspect-ratio: var(--r); visibility: var(--v); transform: var(--t); opacity: var(--o); } /* where it hangs before any script; Flight.tsx then writes these on the element */
+.fly img { object-fit: cover; }
+.fly i { position: absolute; inset: 0; opacity: var(--s); background: var(--black); pointer-events: none; }
+.name { position: absolute; z-index: 40; left: 50%; bottom: 1.6rem; display: grid; max-width: 26rem; padding: 0.55rem 0.9rem 0.6rem; transform: translateX(-50%); background: var(--white); color: var(--ink); font-size: 0.9rem; line-height: 1.35; text-align: center; opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+.name[data-on] { opacity: 1; }
+.front { position: absolute; z-index: 30; inset: auto 0 0; padding-bottom: 1.4rem; pointer-events: none; }
+.floor { position: absolute; z-index: 25; inset: auto 0 0; height: 8rem; background: linear-gradient(transparent, var(--black) 70%); pointer-events: none; } /* photos sink into the dark before they reach the links; it lifts at the end, so it never cuts across the line behind */
+.stage .front h1 { max-width: 7.5em; font-size: clamp(2.9rem, min(6.4vw, 14svh), 6.2rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 0.95; letter-spacing: -0.01em; text-wrap: balance; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.75rem; margin-top: 0.8rem; }
+.row a, .row button { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--white); font-size: 0.95rem; font-weight: 600; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 0.4em; cursor: pointer; pointer-events: auto; }
+.row .pause { font-weight: 450; color: var(--on-dark-soft); text-decoration-color: var(--line-on-dark); }
+.row a:hover, .row button:hover { text-decoration-color: currentColor; }
+
+/* ---- 2. The statement ---- */
+.say { padding-block: clamp(4rem, 9vw, 7rem) clamp(4.5rem, 10vw, 8rem); }
+.say p { max-width: 21em; font-size: var(--h-statement); font-stretch: var(--display-stretch); font-weight: 550; line-height: 1.08; text-wrap: pretty; }
+.say div { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+
+/* ---- 3. Every photo ---- */
+.all { padding-bottom: clamp(4.5rem, 9vw, 7rem); }
+.tools { position: sticky; top: var(--nav-h); z-index: 10; background: var(--black); box-shadow: inset 0 -1px var(--line-on-dark); }
+.toolsIn { display: flex; align-items: center; justify-content: space-between; gap: 0.25rem 2rem; }
+.tools .toolsIn h2 { flex: none; font-size: 1.6rem; font-stretch: var(--display-stretch); font-weight: 600; letter-spacing: 0; }
+.kinds { display: flex; gap: clamp(1rem, 2vw, 1.75rem); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+.kinds button { flex: none; min-height: 3.5rem; padding: 0; border: 0; background: none; color: var(--on-black); font-size: 0.95rem; font-weight: 550; white-space: nowrap; cursor: pointer; transition: color 0.2s; }
+.kinds button small { font-size: 0.8rem; font-variant-numeric: tabular-nums; }
+.kinds button:hover { color: var(--white); }
+.kinds button[aria-pressed="true"] { color: var(--white); box-shadow: inset 0 -3px var(--brand); }
+.kinds button:focus-visible { outline-offset: -3px; }
+
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(2rem, 3.4vw, 3rem) clamp(0.75rem, 1.6vw, 1.5rem); padding-top: clamp(1.25rem, 2.2vw, 2rem); list-style: none; }
+.grid li { grid-column: span 2; }
+.grid li[data-big] { grid-column: span 3; }
+@media (scripting: enabled) { .grid li[data-late] { display: none; } }
+.card { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: zoom-in; }
+.frame { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--card-dark); }
+[data-big] .frame { aspect-ratio: 3 / 2; }
+.frame img { object-fit: cover; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.card:hover .frame img { transform: scale(1.03); }
+.card b { margin-top: 0.85rem; font-size: 1.05rem; font-weight: 600; line-height: 1.3; }
+.who { margin-top: 0.2rem; font-size: 0.875rem; line-height: 1.45; color: var(--on-black); }
+.more { display: block; min-height: 3.25rem; margin: clamp(2.5rem, 5vw, 4rem) auto 0; padding: 0 1.75rem; border: 1px solid var(--white); background: var(--black); color: var(--white); font-weight: 600; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.more:hover { background: var(--white); color: var(--ink); }
+.more.moreUp { display: none; }
+@media (scripting: none) { .more, .moreUp, .kinds, .pause { display: none !important; } }
+
+/* ---- 4. One photo, full view ---- */
+.viewer { width: 100%; max-width: none; height: 100dvh; height: 100svh; max-height: none; margin: 0; padding: 1rem var(--pad-x) 1.1rem; border: 0; background: rgb(12 13 14 / 0.97); color: var(--white); overflow: hidden; }
+.viewer[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 1rem; }
+.viewer::backdrop { background: none; }
+.big { position: relative; width: 100%; max-width: 40rem; margin-inline: auto; touch-action: pinch-zoom; }
+.big[data-large] { max-width: 68rem; }
+.big img { object-fit: contain; opacity: 0; pointer-events: none; }
+.big img[data-on] { opacity: 1; pointer-events: auto; }
+.viewer:has([data-large]) .foot { max-width: 68rem; }
+.foot { display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 2rem; width: 100%; max-width: 40rem; margin-inline: auto; }
+.foot > div:first-child { display: grid; gap: 0.15rem; justify-items: start; }
+.foot b { font-size: 1.15rem; line-height: 1.3; }
+.foot span { font-size: 0.9rem; color: var(--on-dark-soft); }
+.foot a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.95rem; font-weight: 600; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.steps { display: flex; flex: none; align-items: center; gap: 0.5rem; }
+.steps span { margin-right: 0.75rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.steps button, .shut { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 1px solid var(--line-on-dark); background: var(--black); color: var(--white); cursor: pointer; transition: background-color 0.2s, color 0.2s; }
+.steps button:hover, .shut:hover { background: var(--white); color: var(--ink); }
+.steps svg { width: 1.1rem; }
+.shut { position: absolute; z-index: 2; top: 1rem; right: var(--pad-x); }
+.shut svg { width: 1rem; }
+
+@media (max-width: 1000px) {
+  .toolsIn { display: block; padding-top: 0.6rem; }
+  .tools .toolsIn h2 { font-size: 1.4rem; }
+  .kinds { margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); }
+  .kinds button { min-height: 2.9rem; }
+}
+@media (max-width: 720px) {
+  /* Two columns of uneven photos, names on the photos. A row is a quarter of a column, so a square is 4 rows, a tall one 5 or 6.
+     Gallery.tsx gives each photo its rows so that both columns end level. Client and place are in the full view. */
+  .grid { --gap: 0.375rem; --col: calc((100vw - 2 * var(--pad-x) - var(--gap)) / 2); grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: calc((var(--col) + var(--gap)) / 4); gap: 0 var(--gap); padding-top: 0.75rem;
+    content-visibility: auto; contain-intrinsic-height: calc(var(--units) * (var(--col) + var(--gap)) / 4); } /* card photos start loading about a screen and a half ahead, not during the opening; the height is known, so nothing jumps */
+  .grid li, .grid li[data-big] { grid-column: auto; grid-row: span var(--rows); padding-bottom: var(--gap); }
+  .grid li[data-full] { grid-column: 1 / -1; }
+  .card { position: relative; height: 100%; transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); }
+  .card:active { transform: scale(0.97); transition-duration: 0.08s; }
+  .frame, [data-big] .frame { height: 100%; aspect-ratio: auto; }
+  .frame::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(12 13 14 / 0.45) 45%, rgb(12 13 14 / 0.85)); }
+  [data-full] .frame::after { top: 62%; }
+  .card b { position: absolute; inset: auto 0.7rem 0.6rem; font-size: 0.875rem; line-height: 1.25; text-wrap: balance; }
+  [data-full] .card b { font-size: 1.0625rem; inset: auto 0.9rem 0.8rem; }
+  .who { display: none; }
+  .more { display: none; }
+  .more.moreUp { display: block; width: 100%; margin-top: 1.25rem; }
+}
+@media (max-width: 720px) and (scripting: none) { /* no full view to open, so the client stands on the photo */
+  .card b { bottom: 2rem; }
+  .who { position: absolute; inset: auto 0.7rem 0.6rem; display: block; overflow: hidden; font-size: 0.75rem; white-space: nowrap; text-overflow: ellipsis; color: var(--on-dark-soft); }
+}
+
+/* ---- Phones and small tablets ---- */
+@media (max-width: 899px) and (max-aspect-ratio: 1/1) { /* upright: its own flight, see Flight.tsx */
+  .flight { height: 270svh; }
+  .fly { top: 46%; z-index: var(--un); width: min(calc(var(--uw) * 1vw), calc(var(--uw) * 0.56svh)); aspect-ratio: var(--ur); visibility: var(--uv); transform: var(--ut); opacity: var(--uo); }
+  .fly i { opacity: var(--us); will-change: opacity; }
+  .fly[data-wide], .fly[data-wait] { display: none; }
+  .name { display: none; }
+  .floor { height: 15rem; transition: opacity 0.3s; }
+  .front { padding-bottom: 0.9rem; }
+  .front > div { transition: opacity 0.25s, visibility 0.25s; }
+  .row { gap: 0 1.1rem; max-width: calc(100% - 4.25rem); } /* clear of the WhatsApp button */
+  .stage .front h1 { font-size: clamp(2.6rem, 13vw, 5rem); }
+  .stage[data-off] h1, .stage[data-off] .front > div:first-child { opacity: 0; }
+  .stage[data-end] .row { opacity: 0; visibility: hidden; }
+  .stage[data-end] .floor { opacity: 0; }
+  .say { padding-block: 0 3.5rem; }
+}
+@media (max-width: 899px) and (min-aspect-ratio: 1/1) { .flight { height: 300svh; } .say { padding-block: 2.5rem 3rem; } }
+@media (max-width: 899px) {
+  /* The name scrolls away under the bar; only the row of kinds stays */
+  .tools { top: calc(var(--nav-h) - 2.6rem); }
+  .toolsIn { padding-top: 0; }
+  .tools .toolsIn h2 { display: flex; align-items: center; height: 2.6rem; font-size: 1.75rem; }
+  .kinds { gap: 1.35rem; padding-right: 2.5rem; overscroll-behavior-x: contain; mask-image: linear-gradient(90deg, transparent, #000 var(--pad-x), #000 calc(100% - 2.75rem), transparent); }
+  .kinds button { min-height: 3rem; font-size: 1.125rem; font-stretch: var(--display-stretch); font-weight: 600; } /* narrow letters: the second kind and its count show whole, the third runs off the edge */
+  .kinds button small { margin-left: 0.15rem; font-size: 0.875rem; color: var(--on-black); }
+  .kinds button[aria-pressed="true"] small { color: var(--brand); }
+  .kinds button:active { color: var(--white); }
+  .all { padding-bottom: 3.5rem; }
+  .row a:active, .row button:active, .foot a:active { opacity: 0.6; }
+
+  /* Full view: the photo runs edge to edge and follows the finger. --dim falls as it is pulled down to close */
+  .viewer { --dim: 1; padding: 0 var(--pad-x) 1.25rem; padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); background: none; touch-action: pinch-zoom; overscroll-behavior: contain; }
+  .viewer::before { content: ""; position: fixed; inset: 0; background: var(--black); opacity: var(--dim); }
+  .viewer[open] { gap: 0; }
+  .big, .big[data-large] { width: auto; max-width: none; margin: 4.5rem calc(-1 * var(--pad-x)) 1rem; will-change: transform; }
+  .big[data-ease] { transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+  .big img, .big img[data-on] { opacity: 1; }
+  .big img[data-side="-1"] { transform: translateX(calc(-100% - 1.5rem)); }
+  .big img[data-side="1"] { transform: translateX(calc(100% + 1.5rem)); }
+  .foot, .viewer:has([data-large]) .foot { position: relative; display: grid; gap: 0.75rem; max-width: none; opacity: var(--dim); }
+  .foot > div:first-child { min-height: 7.25rem; align-content: start; }
+  .foot b { font-size: 1.25rem; }
+  .foot span { font-size: 1rem; line-height: 1.4; }
+  .foot a { font-size: 1rem; }
+  .steps span { margin-right: auto; }
+  .steps button:active, .shut:active { background: var(--white); color: var(--ink); }
+  .shut { top: 0.75rem; opacity: var(--dim); }
+}
+@media (max-width: 899px) and (max-height: 480px) { /* on its side: photo left, words right */
+  .viewer[open] { grid-template: minmax(0, 1fr) / minmax(0, 1fr) 15rem; gap: 1.25rem; }
+  .big, .big[data-large] { margin: 0.75rem 0 0 calc(-1 * var(--pad-x)); clip-path: inset(0 0 0 0); }
+  .foot, .viewer:has([data-large]) .foot { align-content: end; }
+}
+@media (hover: none) and (max-width: 899px) { /* a touch screen keeps :hover on the last thing tapped */
+  .card:hover .frame img { transform: none; }
+  .steps button:not(:active):hover, .shut:not(:active):hover { background: var(--black); color: var(--white); }
+  .more:not(:active):hover { background: var(--black); color: var(--white); }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) { /* each photo drifts a little inside its frame as it is scrolled past; the browser moves it, no script */
+    .frame img { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@media (max-width: 899px) { .say div { display: grid; width: max-content; } }
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .grid li { animation: arrive 0.4s cubic-bezier(0.22, 1, 0.36, 1); } /* when a kind is picked or more photos are shown */
+  .viewer[open]::before, .viewer[open] .foot { animation: show 0.22s; }
+  .viewer[open] .big { animation: grow 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+@keyframes drift { from { transform: translateY(-4.5%) scale(1.1); } to { transform: translateY(4.5%) scale(1.1); } }
+@keyframes arrive { from { transform: translateY(1.25rem); } }
+@keyframes show { from { opacity: 0; } }
+@keyframes grow { from { transform: scale(0.9); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .flight { height: 100svh; }
+  .card, .big[data-ease], .floor, .front > div { transition: none; }
+  .pause { display: none !important; }
+  .frame img { transition: none; }
+}
+@media (scripting: none) { .flight { height: 100svh; } }
+@media (max-width: 899px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: no-preference) and (scripting: enabled) { .say { margin-top: -1.5rem; } } /* the last photo stands right above the statement */
+@media (max-width: 899px) and (max-aspect-ratio: 1/1) and (prefers-reduced-motion: reduce) { .say { padding-top: 1.5rem; } }

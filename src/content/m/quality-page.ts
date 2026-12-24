@@ -84,7 +84,8 @@ export const CHECKS = [
 ];
 
 export const SAFETY = {
-  photo: { src: "/projects/Iljin-3.jpg", alt: "Crew working on a substation structure" },
+  // Stock photo, until the client sends one of a crew in full PPE
+  photo: { src: "/img/about/electrician-panel.jpg", alt: "An electrician in a helmet, safety glasses and gloves working on a meter" },
   points: [
     { title: "Permit to work and lockout (LOTO)", text: "No circuit is touched until it is isolated, locked, tested dead and earthed, under a written permit." },
     { title: "Toolbox talk", text: "A short briefing on the day's tasks and hazards before work starts." },

@@ -28,7 +28,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "Where do you work?",
-    a: "We are based in Rahatni, Pune, and take on work anywhere in India. Our completed projects are across Maharashtra: in and around Pune (Hinjewadi, Chinchwad, Bhosari, Chakan, Rajgurunagar, Hadapsar, Rastapeth and Viman Nagar), and in Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
+    a: "We are based in Rahatani, Pune, and take on work anywhere in India. Our completed projects are across Maharashtra: in and around Pune (Hinjewadi, Chinchwad, Bhosari, Chakan, Rajgurunagar, Hadapsar, Rastapeth and Viman Nagar), and in Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
   },
 ];
 
@@ -64,7 +64,7 @@ export const HOME_FAQ: HomeFaq[] = [
   },
   {
     q: "Where do you work?",
-    a: "We are based in Rahatni, Pune, and take on work anywhere in India. Our completed projects are across Maharashtra: in and around Pune (Hinjewadi, Chinchwad, Bhosari, Chakan, Rajgurunagar, Hadapsar, Rastapeth and Viman Nagar), and in Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
+    a: "We are based in Rahatani, Pune, and take on work anywhere in India. Our completed projects are across Maharashtra: in and around Pune (Hinjewadi, Chinchwad, Bhosari, Chakan, Rajgurunagar, Hadapsar, Rastapeth and Viman Nagar), and in Satara, Raigad, Palghar, Thane, Ratnagiri, Akola and Mumbai, and outside the state in Chennai.",
     link: { href: "/projects", text: "All projects" },
   },
   {

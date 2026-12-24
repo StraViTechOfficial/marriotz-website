@@ -8,8 +8,9 @@ import s from "./Build.module.css";
   number beside the name, four points with amber ticks, then "You receive". Right: a side elevation of a substation
   (Elevation.tsx) that builds forward only.
   Desktop with motion: the frame holds the screen; scroll picks the stage, the card slides up over the earlier ones
-  (two show behind), the six bars are clickable. Phones: one card at a time with bars and Previous / Next, the
-  finished drawing on top. No JS: all six cards as a list, every point visible. Reduced motion: the list, no movement.
+  (two show behind), the six bars are clickable. Phones (phone.ts): the drawing on top, the cards as a sideways rail
+  under it; each stage builds its part of the drawing. No JS: all six cards (phones: on the rail), every point visible.
+  Reduced motion: the same, no movement.
 */
 const Tick = () => <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8.6l3.4 3.4 7.6-8" /></svg>;
 
@@ -43,7 +44,6 @@ export function Build() {
           </div>
           <figure className={s.sheet}>
             <Elevation />
-            <figcaption className={s.swipe}>Swipe along the line →</figcaption>
           </figure>
         </div>
       </div>

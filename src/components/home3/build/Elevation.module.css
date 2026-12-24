@@ -52,3 +52,5 @@
 :global([data-flowing]) .flow path { opacity: 0.9; animation: flow var(--d, 0.9s) linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -80; } }
 @media (prefers-reduced-motion: reduce) { .flow { display: none; } }
+/* Phones: the design lines are drawn small there, so they are a little lighter and heavier */
+@media (max-width: 899px) { .ghost * { stroke: #a3adb6 !important; stroke-width: 1.1 !important; } }

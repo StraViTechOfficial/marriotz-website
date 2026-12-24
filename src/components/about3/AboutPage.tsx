@@ -5,6 +5,7 @@ import { TEAM } from "@/content/m/team";
 import { Contact } from "@/components/home3/Contact";
 import { AboutMotion } from "./AboutMotion";
 import { Cta } from "@/components/home3/kit";
+import { Icon } from "@/components/ui/Icon";
 import s from "./AboutPage.module.css";
 
 // About: the company, in its own voice (19 Dec). Plain cards and screens, one simple movement each (AboutMotion).
@@ -52,6 +53,11 @@ export function AboutPage() {
               </figure>
             ))}
             <p className={s.deckCap}><span data-deck-cap>{HEAD.deck[0].alt}</span><span className={s.deckNo} data-deck-no>01 / {String(HEAD.deck.length).padStart(2, "0")}</span></p>
+            {/* phones only: the photos are a pile to swipe (aboutPhone.ts); these do the same by tap */}
+            <div className={s.deckNav}>
+              <button type="button" data-deck-go="-1" aria-label="Previous photo"><Icon name="arrowLeft" /></button>
+              <button type="button" data-deck-go="1" aria-label="Next photo"><Icon name="arrow" /></button>
+            </div>
           </div>
         </div>
       </section>
@@ -66,6 +72,7 @@ export function AboutPage() {
             <dl className={s.glance} data-rise-group>
               {COMPANY.glance.map(([k, v]) => <div key={k} data-rise><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
+            <button type="button" className={s.moreBtn} data-more aria-expanded="false"><span data-more-text>Show more</span><Icon name="plus" /></button>
           </div>
         </div>
       </section>
@@ -93,6 +100,7 @@ export function AboutPage() {
             <h2 id="purpose-title" className={s.h2} data-rise>Mission, vision and commitment</h2>
           </div>
           <div className={`${s.levels} ${s.levels3}`} role="tablist" aria-label="Mission, vision and commitment" data-rise-group>
+            <span className={s.levelInk} data-ink aria-hidden="true" />
             {PURPOSE.map((p, i) => (
               <button key={p.tab} type="button" role="tab" id={`pv-${i}`} aria-controls={`pp-${i}`} aria-selected={i === 0} tabIndex={i === 0 ? 0 : -1}
                 className={s.level} data-tab data-rise {...(i === 0 ? { "data-on": "" } : {})}>
@@ -126,13 +134,14 @@ export function AboutPage() {
           </div>
           <ol className={s.cards} data-rise-group>
             {VALUES.map((r, i) => (
-              <li key={r.title} className={s.card} data-rise>
+              <li key={r.title} className={s.card} data-rise data-fold {...(i === 0 ? { "data-fold-on": "" } : {})}>
                 <div className={s.cardPhoto}><Image src={r.photo} alt={r.alt} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 25vw" /></div>
                 <div className={s.cardText}>
                   <span className={s.cardNo}>{String(i + 1).padStart(2, "0")}</span>
                   <h3>{r.title}</h3>
                   <p>{r.text}</p>
                 </div>
+                <button type="button" className={s.cardBtn} data-fold-btn aria-expanded={i === 0} aria-label={r.title}><Icon name="plus" /></button>
               </li>
             ))}
           </ol>
@@ -140,7 +149,7 @@ export function AboutPage() {
       </section>
 
       {/* 6. Team: tabs by what people do */}
-      <section className={s.team} aria-labelledby="team-title" data-tabs>
+      <section className={s.team} aria-labelledby="team-title" data-tabs data-team>
         <div className="wrap">
           <div className={s.sectionHead}>
             <h2 id="team-title" className={s.h2} data-rise>Our electrical engineers, supervisors and electricians</h2>

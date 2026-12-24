@@ -7,4 +7,35 @@
 .row p { font-size: 0.98rem; line-height: 1.65; color: var(--on-black); }
 .act { margin-top: 1.75rem; }
 .small { position: relative; aspect-ratio: 3 / 4; overflow: hidden; }
-@media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .big { aspect-ratio: 16 / 10; } .row { grid-template-columns: 1fr; } .small { display: none; } }
+.moreBtn { display: none; }
+
+/* Phones: the yard photo runs edge to edge with the claim on it; the text opens on demand; the crew photo sits beside the button */
+@media (max-width: 860px) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: -3.5rem; }
+  .big { grid-area: 1 / 1; aspect-ratio: auto; height: min(125vw, 72svh, 34rem); margin-inline: calc(-1 * var(--pad-x)); clip-path: none; }
+  .big::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(12 13 14 / 0) 35%, rgb(12 13 14 / 0.6) 68%, var(--black)); }
+  .big img { object-position: 42% 50%; }
+  .copy { display: contents; }
+  .copy h2 { grid-area: 1 / 1; align-self: end; z-index: 1; padding-bottom: 0.5rem; text-wrap: balance; }
+  .row { grid-area: 2 / 1; display: block; margin-top: 0.75rem; padding-top: 0; border-top: 0; position: relative; }
+  .n { display: none; }
+  .row p { font-size: 1rem; line-height: 1.6; color: #b9bec2; interpolate-size: allow-keywords; }
+  .moreBtn { display: inline-flex; align-items: center; gap: 0.55rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: var(--white); font: inherit; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+  .moreBtn::after { content: ""; width: 0.5rem; height: 0.5rem; margin-top: -0.25rem; border: solid var(--brand); border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform 0.3s; }
+  .moreBtn[aria-expanded="true"]::after { transform: translateY(0.25rem) rotate(225deg); }
+  .row p:has(+ .moreBtn[aria-expanded="false"]) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; block-size: calc(6 * 1.6em); overflow: hidden; }
+  .row p:has(+ .moreBtn[aria-expanded="true"]) { block-size: auto; overflow: clip; transition: block-size 0.45s cubic-bezier(0.2, 0.7, 0.1, 1); }
+  .act { display: flex; align-items: flex-end; min-height: calc(42vw * 0.8); max-width: calc(58% - 1.25rem); margin-top: 1.25rem; }
+  .small { position: absolute; right: 0; bottom: 0; width: 42%; aspect-ratio: 5 / 4; }
+}
+/* From 600 px the text fits whole */
+@media (min-width: 600px) and (max-width: 860px) { .big { height: min(70vw, 72svh); } .big img { object-position: 50% 50%; } .moreBtn { display: none; } .row p:has(+ .moreBtn[aria-expanded="false"]) { display: block; block-size: auto; }
+  .act { min-height: 11rem; } .small { width: 14.5rem; } }
+@media (max-width: 860px) and (scripting: none) { .moreBtn { display: none; } .row p:has(+ .moreBtn[aria-expanded="false"]) { display: block; block-size: auto; } }
+/* The yard drifts a little inside its frame as the page moves, like looking past a window edge */
+@supports (animation-timeline: view()) {
+  @media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+    .big img { animation: drift linear both; animation-timeline: view(); }
+  }
+}
+@keyframes drift { from { transform: scale(1.12) translateY(-3%); } to { transform: scale(1.12) translateY(3%); } }

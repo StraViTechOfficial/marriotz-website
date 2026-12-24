@@ -1,10 +1,14 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { getImageProps } from "next/image";
+import { flushSync } from "react-dom";
 import type { ServicePageData } from "@/content/m/service-pages";
 import { Cta } from "@/components/home3/kit";
 import s from "./Dial.module.css";
 
 type Entry = Pick<ServicePageData, "slug" | "name" | "short" | "photo"> & { items: { id: string; title: string }[] };
+// Phones get a small copy of each photo; the disc on laptops keeps the originals
+const small = (src: string) => getImageProps({ src, alt: "", width: 1200, height: 800, sizes: "(max-width: 899px) 320px, 900px" }).props;
 const WAIT = 5000, TURN = 900, RING = 119.4;
 
 /*
@@ -16,6 +20,15 @@ const WAIT = 5000, TURN = 900, RING = 119.4;
 */
 export function Dial({ entries }: { entries: Entry[] }) {
   const root = useRef<HTMLElement>(null);
+  // Phones only: rows that open. CSS closes them, and only where scripts run; without JavaScript all four stand open.
+  const [open, setOpen] = useState<string[]>([]);
+  const toggle = (e: React.MouseEvent<HTMLButtonElement>, slug: string) => {
+    const row = e.currentTarget.closest<HTMLElement>("[data-entry]")!, from = row.offsetHeight;
+    flushSync(() => setOpen((o) => (o.includes(slug) ? o.filter((x) => x !== slug) : [...o, slug])));
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    row.getAnimations().forEach((a) => a.cancel());
+    row.animate([{ height: `${from}px` }, { height: `${row.offsetHeight}px` }], { duration: 420, easing: "cubic-bezier(.3,0,.1,1)" });
+  };
   useEffect(() => {
     const sec = root.current!;
     const $ = <T extends Element>(q: string) => sec.querySelector<T>(q)!;
@@ -74,7 +87,7 @@ export function Dial({ entries }: { entries: Entry[] }) {
     const pause = () => { off = !off; cue.toggleAttribute("data-off", off); stop.setAttribute("aria-label", off ? "Start automatic change" : "Pause automatic change"); left = WAIT; };
     const step = () => { if (at < lastOne) go(at + 1); };
     const enter = () => { over = true; }, leave = () => { over = false; };
-    entries.forEach((x) => { const m = new Image(); m.src = x.photo.src; });
+    if (big.matches) entries.forEach((x) => { const m = new Image(); m.src = x.photo.src; });
     const texts = cards.map((c) => c.querySelector<HTMLElement>("[data-text]")!);
     texts.forEach((x) => { x.addEventListener("pointerenter", enter); x.addEventListener("pointerleave", leave); });
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sec.toggleAttribute("data-away", !seen); wake(); });
@@ -99,18 +112,19 @@ export function Dial({ entries }: { entries: Entry[] }) {
     <section className={s.dial} ref={root} aria-label="Our services">
       <div className={s.pin} data-pin>
         <div className={s.disc} aria-hidden="true">
-          <div data-side><img src={entries[0].photo.src} alt="" style={{ objectPosition: entries[0].photo.pos }} /></div>
-          <div data-side><img src={entries[1].photo.src} alt="" style={{ objectPosition: entries[1].photo.pos }} /></div>
+          <div data-side><img src={entries[0].photo.src} alt="" loading="lazy" /* hidden on phones: not fetched there */ style={{ objectPosition: entries[0].photo.pos }} /></div>
+          <div data-side><img src={entries[1].photo.src} alt="" loading="lazy" style={{ objectPosition: entries[1].photo.pos }} /></div>
         </div>
         {entries.map((x, n) => (
-          <article key={x.slug} className={s.entry} data-entry>
-            <div className={s.photo}><span><img src={x.photo.src} alt="" loading={n ? "lazy" : undefined} style={{ objectPosition: x.photo.pos }} /></span></div>
+          <article key={x.slug} className={s.entry} data-entry data-open={open.includes(x.slug) || undefined} style={{ "--n": n } as React.CSSProperties}>
+            <div className={s.photo}><span><img srcSet={small(x.photo.src).srcSet} sizes={small(x.photo.src).sizes} src={x.photo.src} alt="" loading={n ? "lazy" : undefined} style={{ objectPosition: x.photo.pos }} /></span></div>
             <div className={s.text} data-text>
               <h2>{x.name}</h2>
               <p>{x.short}</p>
-              <ul>{x.items.map((it, k) => <li key={it.id} style={{ "--k": k } as React.CSSProperties}>{it.title}</li>)}</ul>
+              <ul id={`in-${x.slug}`}>{x.items.map((it, k) => <li key={it.id} style={{ "--k": k } as React.CSSProperties}>{it.title}</li>)}</ul>
               <div className={s.open}><Cta href={`/services/${x.slug}`}>See the service</Cta></div>
             </div>
+            <button type="button" className={s.toggle} aria-expanded={open.includes(x.slug)} aria-controls={`in-${x.slug}`} aria-label={x.name} onClick={(e) => toggle(e, x.slug)}><i aria-hidden="true" /></button>
           </article>
         ))}
         <div className={s.cue} data-cue>

@@ -100,20 +100,6 @@
   .body { grid-template-columns: minmax(0, 1fr); }
   .status { margin-left: 0; }
 }
-.swipe { display: none; }
-@media (max-width: 600px) {
-  .mapScroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); }
-  .mapScroll::-webkit-scrollbar { display: none; }
-  .mapScroll svg { width: 42rem; max-width: none; }
-  .swipe { display: block; margin-top: 0.4rem; font-size: 0.8rem; color: var(--muted); }
-  .chips { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); scrollbar-width: none; }
-  .chips::-webkit-scrollbar { display: none; }
-  .chip { flex: none; }
-  .select { flex: 1 1 100%; justify-content: space-between; }
-  .select select { flex: 1; }
-  .badge { display: none; }
-  .list { max-height: 26rem; }
-}
 @media (prefers-reduced-motion: reduce) { .pin, .chip, .tag rect { transition: none; } .ring { display: none; } }
 
 /* ---- /projects: view switch and the photo grid ---- */
@@ -161,10 +147,97 @@
 
 @media (max-width: 1100px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 960px) { .right { margin-left: 0; } }
-@media (max-width: 640px) {
-  .cards { grid-template-columns: minmax(0, 1fr); }
-  .right { width: 100%; flex-wrap: nowrap; justify-content: space-between; gap: 0.5rem; }
-  .right .status button, .views button { padding-inline: 0.62rem; }
-  .views svg { display: none; }
+
+/* ---- Phones and small tablets (899 px and less). The filters are the bar and sheet in projects3/PhoneFilter. ---- */
+.chosen, .more, .railHead, .rowKv { display: none; }
+@media (max-width: 899px) {
+  .filters, .gridHead, .listHead, .legend span, .north, .grid, .tip { display: none; }
+  .explorer:not([data-ready]) > :first-child { visibility: hidden; } /* the bar needs the script */
+  .explorer[data-ready] .cards > li[data-more] { display: none; } /* without the script all 40 stay on the page */
+  .explorer[data-ready] .cards > li { animation: none; }
+  .explorer .cards, .chosen { margin-top: 1rem; }
+
+  .chosen { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chosen button { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0 0.85rem; border: 0; background: var(--ink); color: var(--white); font-size: 0.94rem; font-weight: 550; cursor: pointer; transition: transform 0.15s; }
+  .chosen button:active, .more:active, .railHead button:active { transform: scale(0.96); }
+  .chosen svg { width: 0.6rem; height: 0.6rem; fill: none; stroke: var(--brand); stroke-width: 1.8; }
+  .chosen .chosenAll { padding-inline: 0.4rem; background: none; color: var(--text); text-decoration: underline; text-underline-offset: 0.25em; }
+
+  .card { transition: transform 0.18s; }
+  .card:hover { border-color: var(--line); box-shadow: none; }
+  .card:active { transform: scale(0.98); }
+  .cardStatus, .cardKv, .cardText small b { font-size: 0.75rem; }
+  .cardText small, .cardFoot { font-size: 0.875rem; }
+  .cardText > span { font-size: 0.94rem; }
+  .cardFoot { color: var(--muted); }
+  .cardFoot > span { white-space: normal; }
+  .more { display: block; width: 100%; min-height: 3.1rem; margin-top: 1.25rem; border: 1px solid var(--ink); background: var(--white); font-size: 1rem; font-weight: 650; color: var(--text); cursor: pointer; transition: transform 0.15s; }
+
+  /* Map view: map, then the projects right under it */
+  .body { gap: 0; }
+  .map { margin-inline: calc(-1 * var(--pad-x)); overflow: hidden; }
+  .map svg { overflow: hidden; touch-action: manipulation; }
+  .tag text { font-size: 24px; font-stretch: var(--display-stretch); }
+  .hit { fill: transparent; }
+  .explorer .pin { outline: none; -webkit-tap-highlight-color: transparent; }
+  .pin:focus-visible .tag rect { stroke: var(--brand); stroke-width: 5; }
+  .marker { opacity: 0; transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.25s; }
+  .marker[data-on] { opacity: 1; }
+  .marker circle { fill: rgb(252 168 12 / 0.35); stroke: var(--ink); stroke-width: 2; }
+  .map .legend { position: absolute; right: var(--pad-x); bottom: 0.4rem; width: 8.2rem; margin: 0; text-align: right; line-height: 1.35; pointer-events: none; } /* in the empty ground south-east of the state */
+  .legend small { font-size: 0.75rem; color: var(--muted); }
+
+  .listBox { display: block; border: 0; min-width: 0; }
+  .railHead { display: flex; align-items: center; gap: 0 1.1rem; min-height: 2.75rem; font-size: 0.94rem; color: var(--muted); }
+  .railHead p { margin-right: auto; white-space: nowrap; }
+  .railHead b { font-weight: 650; color: var(--text); }
+  .railHead button { min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: 0.94rem; font-weight: 600; color: var(--text); text-align: left; text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  .list { max-height: none; overflow: visible; }
+  .row { grid-template-columns: 6rem minmax(0, 1fr); padding: 0.75rem 0; transition: transform 0.18s; }
+  .row:hover { background: none; }
+  .row:active { transform: scale(0.98); }
+  .badge { display: none; }
+  .thumb { aspect-ratio: 1; }
+  .rowText { gap: 0.25rem; }
+  .rowText b { font-size: 1.2rem; font-stretch: var(--display-stretch); font-weight: 600; line-height: 1.12; }
+  .rowText small { font-size: 0.875rem; line-height: 1.35; white-space: normal; }
+  .rowMeta { color: var(--muted) !important; }
 }
-@media (max-width: 380px) { .right { flex-wrap: wrap; } } /* a 320 px phone: status and view on two lines */
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .explorer[data-ready] .cards > li[data-fresh] { animation: settle 0.4s cubic-bezier(0.2, 0.7, 0.1, 1) both; animation-delay: calc(var(--j) * 0.025s); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: reduce) { .marker, .card, .row, .more, .chosen button { transition: none; } }
+
+/* Under 700 px the map's projects are a swipe rail, the next one showing at the edge */
+@media (max-width: 699px) {
+  .list { display: flex; gap: 0.75rem; margin-inline: calc(-1 * var(--pad-x)); padding: 0 var(--pad-x) 0.25rem; overflow: auto hidden; overscroll-behavior: contain auto; /* sideways only: the laptop list scrolls up and down and would hold the page */ scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad-x); scrollbar-width: none; }
+  .list::-webkit-scrollbar { display: none; }
+  .list > li { flex: none; width: min(86%, 24rem); display: flex; scroll-snap-align: start; }
+  .list li + li { border-top: 0; }
+  .list > .empty { width: 100%; }
+  .row { grid-template-columns: 7.25rem minmax(0, 1fr); width: 100%; min-height: 8rem; gap: 0; align-items: stretch; padding: 0; border: 1px solid var(--line); }
+  .thumb { aspect-ratio: auto; }
+  .rowText { align-content: center; padding: 0.7rem 0.85rem; }
+}
+@media (max-width: 350px) { .row { grid-template-columns: 5.75rem minmax(0, 1fr); } }
+@media (min-width: 700px) and (max-width: 899px) {
+  .body { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 1.5rem; }
+  .map { margin-right: 0; }
+  .explorer[data-ready] .list > li[data-more] { display: none; }
+}
+
+@media (min-width: 700px) and (max-width: 899px) and (min-height: 600px) { .map { position: sticky; top: calc(var(--nav-h) + 3.6rem); } }
+
+/* Under 600 px the list is compact rows; every tenth project opens with its photo at full width */
+@media (max-width: 599px) {
+  .cards { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .cards > li:not([data-lead]) .card { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 0 1rem; align-items: center; padding: 0.7rem 0; border: 0; border-bottom: 1px solid var(--line); }
+  .cards > li:not([data-lead]) .cardPhoto { aspect-ratio: 1; }
+  .cards > li:not([data-lead]) :is(.cardFoot, .cardKv, .cardText > span, .cardText small b) { display: none; }
+  .cards > li:not([data-lead]) .cardStatus { inset: auto 0 0; text-align: center; }
+  .cards > li:not([data-lead]) .cardText { gap: 0.3rem; padding: 0; }
+  .cards > li:not([data-lead]) .cardText strong { order: -1; font-size: 1.3rem; }
+  .cards > li:not([data-lead]) .rowKv { display: block; font-size: 0.875rem; font-style: normal; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+  .cards > li[data-lead] { margin-bottom: 0.4rem; }
+  .cards > li[data-lead]:not(:first-child) { margin-top: 1.1rem; }
+}

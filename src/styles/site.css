@@ -7,3 +7,11 @@
 .accent { color: var(--brand-head); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .site :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+/* Answers inside the two enquiry forms (components/forms/useEnquiry.tsx), on black and on white */
+.site form [data-error] { font-size: 0.85rem; font-weight: 600; color: #c4320a; }
+.site #contact form [data-error] { color: #ffb4a1; }
+.site form [aria-invalid="true"] { border-color: currentColor; box-shadow: 0 1px 0 currentColor; }
+.site form button[disabled] { opacity: 0.65; cursor: progress; }
+.site form [role="status"]:focus { outline: none; }
+.site form [role="status"][data-status="sent"], .site form [role="status"][data-status="failed"] { padding: 0.9rem 1rem; border-left: 3px solid var(--brand); font-size: 1rem; line-height: 1.5; color: inherit; background: rgb(252 168 12 / 0.1); }
+.site form [role="status"] a { color: inherit; font-weight: 650; text-decoration: underline; text-underline-offset: 0.2em; }

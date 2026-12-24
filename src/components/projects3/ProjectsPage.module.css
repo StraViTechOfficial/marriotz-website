@@ -15,3 +15,12 @@
   .headGrid { grid-template-columns: minmax(0, 1fr); align-items: start; }
   .photos { height: clamp(13rem, 55vw, 20rem); }
 }
+/* Phones: the three photos run edge to edge as one band, and the browser follows straight after */
+@media (max-width: 899px) {
+  .head { padding-bottom: 0; }
+  .headGrid { gap: 1.5rem; }
+  .lead { margin-top: 1rem; }
+  .photos { gap: 3px; height: clamp(11rem, 46vw, 20rem); margin-inline: calc(-1 * var(--pad-x)); }
+  .p0 { clip-path: none; }
+  .browse { padding-block: 0 3.25rem; }
+}

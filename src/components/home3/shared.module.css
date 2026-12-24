@@ -10,3 +10,5 @@
 .pad { padding-block: clamp(5rem, 10vw, 8rem); }
 /* One clipped corner (bottom-right), BaseGrid's notch. */
 .notch { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }
+/* Phones: tighter bands, one step under the laptop's */
+@media (max-width: 899px) { .pad { padding-block: 3.5rem; } .h2 { margin-top: 0; font-size: clamp(2.1rem, 9.4vw, 3rem) !important; } }

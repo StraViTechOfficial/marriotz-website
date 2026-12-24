@@ -16,7 +16,6 @@ export function Hero() {
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.film} aria-hidden="true">
         <picture>
-          <source media="(max-width: 720px) and (orientation: portrait)" type="image/avif" srcSet="/video/still-tall.avif" />
           <source type="image/avif" srcSet="/video/still-1280.avif 1280w, /video/still-1920.avif 1920w" sizes="100vw" />
           <img src="/video/still.jpg" alt="" width={1600} height={900} fetchPriority="high" />
         </picture>

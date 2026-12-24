@@ -6,13 +6,17 @@ import { Contact } from "@/components/home3/Contact";
 import { Cta, Arrow } from "@/components/home3/kit";
 import faq from "@/components/home3/Faq.module.css";
 import { Reveal } from "./Reveal";
+import { ItemTabs } from "./ItemTabs";
 import s from "./ServicePage.module.css";
 
 /*
   One service (founder's rulings, 19 Dec): head, overview with the enquiry card, then every item in a full-width black
   section. Photo and text swap sides; each item stays and the next slides up over it (CSS sticky, as Home's service
-  cards). Photos are whole and sharp: no fades, no tint. No scroll lock. Phone and reduced space: plain order.
+  cards). Photos are whole and sharp: no fades, no tint. No scroll lock. Phones (to 860 px): the items are a sideways rail under a held row of their names.
 */
+// A title without its bracket or voltage tail, for the phone's row of names
+const brief = (t: string) => t.replace(/ \([^)]*\)/, "").replace(/, \d.*$/, "");
+
 export function ServicePage({ page: p }: { page: ServicePageData }) {
   const n = p.items.length;
   return (
@@ -25,7 +29,7 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
             <Cta href="#contact">Get a quote</Cta>
           </div>
           <div className={`${s.headPhoto} ${s.notch}`}>
-            <Image src={p.photo.src} alt={p.photo.alt} fill preload sizes="(max-width: 860px) 100vw, 55vw" style={{ objectPosition: p.photo.pos }} />
+            <Image src={p.photo.src} alt={p.photo.alt} fill preload sizes="(max-width: 599px) 100vw, (max-width: 860px) 50vw, 55vw" style={{ objectPosition: p.photo.pos }} />
           </div>
         </div>
       </section>
@@ -58,11 +62,12 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
 
       <section className={s.items} aria-labelledby="items-title">
         <div className="wrap"><h2 id="items-title" className={s.itemsTitle}>{p.itemsHeading}</h2></div>
-        <div style={{ timelineScope: p.items.map((_, i) => `--item${i}`).join(", ") } as React.CSSProperties}>
+        <ItemTabs label={p.itemsHeading} items={p.items.map((x) => ({ id: x.id, name: brief(x.title) }))} />
+        <div data-rail style={{ timelineScope: p.items.map((_, i) => `--item${i}`).join(", ") } as React.CSSProperties}>
           {p.items.map((x, i) => (
             <article key={x.id} id={x.id} className={s.item} style={{ viewTimelineName: `--item${i}`, "--next": `--item${i + 1}` } as React.CSSProperties}>
               <div className={s.photo}>
-                <Image src={x.photo} alt={x.alt} fill sizes="(max-width: 860px) 100vw, 50vw" style={{ objectPosition: x.pos }} />
+                <Image src={x.photo} alt={x.alt} fill sizes="(max-width: 599px) 95vw, (max-width: 860px) 45vw, 50vw" style={{ objectPosition: x.pos }} />
               </div>
               <div className={s.text}>
                 <p className={s.count}><b>{i + 1}</b> / {n}</p>
@@ -85,7 +90,7 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
           <Reveal as="div" className={s.cards}>
             {p.projects.map((x, i) => (
               <Link key={x.slug} href={`/projects/${x.slug}`} className={s.card} style={{ "--i": i } as React.CSSProperties}>
-                <span className={s.cardPhoto}><Image src={x.photo} alt="" fill sizes="(max-width: 860px) 100vw, 33vw" /></span>
+                <span className={s.cardPhoto}><Image src={x.photo} alt="" fill sizes={i ? "(max-width: 860px) 45vw, 33vw" : "(max-width: 860px) 100vw, 33vw"} /></span>
                 <span className={s.badges}><b>{x.status}</b><b>{x.volt}</b></span>
                 <span className={s.cardText}><strong>{x.title}</strong><span>{x.text}</span><em>View project <Arrow /></em></span>
               </Link>

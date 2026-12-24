@@ -1,11 +1,14 @@
-import type { Metadata } from "next";
 import { AboutPage } from "@/components/about3/AboutPage";
+import { JsonLd, pageGraph } from "@/lib/seo/jsonld";
+import { metaFor } from "@/lib/seo/meta";
 
-export const metadata: Metadata = {
-  title: "Electrical Company in Pune: HT/LT & Substations",
-  description: "Marriotz is a government licensed electrical company in Pune: HT/LT systems, substations up to 220 kV, panels and MSEDCL liaisoning. Meet the team of 60+.",
-};
+export const metadata = metaFor("/about");
 
 export default function Page() {
-  return <AboutPage />;
+  return (
+    <>
+      <JsonLd graph={pageGraph("/about")} />
+      <AboutPage />
+    </>
+  );
 }

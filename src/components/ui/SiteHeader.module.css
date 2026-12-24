@@ -76,5 +76,25 @@
   .burger { display: block; }
   .menu { display: flex; }
 }
+/* The open menu: its rows arrive one after another, once, and answer a press */
+@media (max-width: 899px) {
+  .menu { gap: 1rem; padding-top: 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom)); }
+  .menu nav > ul > li > a { min-height: 3rem; font-size: 1.65rem; }
+  .menu nav > ul > li ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; margin-bottom: 0.4rem; }
+  .menu li li a { padding-left: 0; line-height: 1.25; }
+  .reach { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1rem; position: sticky; bottom: calc(-1rem - env(safe-area-inset-bottom)); margin-inline: calc(-1 * var(--pad-x)); padding: 0.75rem var(--pad-x) 1rem; background: var(--black); }
+  .reach > a:first-child { grid-column: 1 / -1; justify-self: stretch; justify-content: space-between; }
+  .reach > a:not(:first-child) { justify-content: center; min-height: 2.9rem; border: 1px solid var(--line-on-dark); white-space: nowrap; font-size: 0.95rem; }
+  .burger, .menu a { -webkit-tap-highlight-color: transparent; }
+  .burger:active { transform: scale(0.9); }
+  .menu nav > ul > li, .reach { opacity: 0; transform: translateY(0.9rem); transition: opacity 0.2s, transform 0.2s; }
+  .menu[data-open] nav > ul > li, .menu[data-open] .reach { opacity: 1; transform: none; transition: opacity 0.4s var(--d, 0.08s), transform 0.5s var(--d, 0.08s) cubic-bezier(0.22, 1, 0.36, 1); }
+  .menu li:nth-child(2) { --d: 0.11s; } .menu li:nth-child(3) { --d: 0.14s; } .menu li:nth-child(4) { --d: 0.17s; }
+  .menu li:nth-child(5) { --d: 0.2s; } .menu li:nth-child(6) { --d: 0.23s; } .menu li:nth-child(7) { --d: 0.26s; } .reach { --d: 0.3s; }
+  .menu a:active { color: var(--brand); }
+}
+@media (min-width: 481px) and (max-width: 899px) { .reach > a:first-child { display: none; } } /* the bar already shows it */
+@media (max-width: 899px) and (max-height: 480px) { .reach { position: static; } }
+@media (max-width: 350px) { .reach > a:not(:first-child) { font-size: 0.85rem; } }
 @media (max-width: 480px) { .act { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bar, .bar *, .bar *::after { transition-duration: 0.01s !important; } }

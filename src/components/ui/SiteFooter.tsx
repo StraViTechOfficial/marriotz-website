@@ -17,7 +17,7 @@ export function SiteFooter() {
           <p>Government licensed turnkey electrical contractors and suppliers. All electrification from EHV to ELV, from liaisoning to handover, across India.</p>
           <Cta href="/contact" tone="dark">Work with us</Cta>
         </div>
-        <nav className={s.col} aria-label="Footer">
+        <nav className={`${s.col} ${s.explore}`} aria-label="Footer">
           <h3>Explore</h3>
           <ul>{NAV.map((l) => <li key={l.label}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/contact">Get in touch</Link></li></ul>
         </nav>
@@ -30,6 +30,7 @@ export function SiteFooter() {
           <ul>
             {CONTACT.phones.map((p) => <li key={p.href}><a href={p.href}>{p.text}</a></li>)}
             <li><a href={CONTACT.emails[0].href}>{CONTACT.emails[0].text}</a></li>
+            <li className={s.phoneOnly}><a href={CONTACT.whatsapp} target="_blank" rel="noopener">WhatsApp us</a></li>
             <li className={s.addr}>{CONTACT.address.join(", ")}</li>
           </ul>
         </div>
@@ -42,6 +43,7 @@ export function SiteFooter() {
         <div className={s.bottom}>
           <span>© {new Date().getFullYear()} {COMPANY.name}</span>
           <span>Pune, Maharashtra</span>
+          <Link href="/privacy-policy">Privacy policy</Link>
         </div>
       </div>
     </footer>

@@ -6,6 +6,7 @@
 .side2 { display: grid; gap: 0.9rem; justify-items: start; padding-bottom: 0.4rem; }
 .side2 p { margin-top: 0; }
 @media (max-width: 860px) { .head { grid-template-columns: 1fr; gap: 1rem; } }
+.unfold { display: none; }
 .stack { display: grid; gap: 1.5rem; list-style: none; timeline-scope: --c1, --c2, --c3; }
 
 /* Card: header bar across the top; text left, photo right. Sticks a little lower than the one before. */
@@ -62,16 +63,59 @@
 @keyframes sink { to { transform: scale(0.95); } }
 @keyframes dim { to { opacity: 0.12; } }
 
-@media (max-width: 860px) {
-  .card { position: relative; grid-template-columns: 1fr; min-height: 0; }
-  .card::after { display: none; }
-  .side { order: 3; margin-top: 1.25rem; }
-  .photo { aspect-ratio: 16 / 10; min-height: 0; }
-  .points { grid-template-columns: 1fr; }
-}
-
 /* Who the service is for (and, for approvals, the authorities): the one fact not said elsewhere */
 .meta { display: grid; gap: 0.55rem; margin-top: 1.4rem; }
 .meta div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.75rem; font-size: 0.86rem; line-height: 1.45; }
 .meta dt { color: var(--faint); }
 .meta dd { color: var(--text); font-weight: 550; }
+
+/* Phones: four photo tiles, all four in view. The title is on the photo; a tap unfolds the tile to the list, who it is
+   for, and its two links. Tiles open and close on their own, so nothing above the finger moves. */
+@media (max-width: 860px) {
+  .head { margin-bottom: 1.5rem; }
+  .ruleLink { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0; border: 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.3em; }
+  .ruleLink span { margin-left: 0.4em; }
+  .stack { gap: 0.5rem; margin-inline: calc(-1 * var(--pad-x)); }
+  .card { --shut: 7rem; --photo: 12.5rem; position: relative; top: auto; display: flex; flex-direction: column; min-height: 0; padding: 0; border: 0; box-shadow: none;
+    block-size: var(--shut); overflow: clip; interpolate-size: allow-keywords; scroll-margin-top: calc(var(--nav-h) + 0.5rem); }
+  .card[data-open] { block-size: auto; }
+  .card::after { display: none; }
+  .card::before { content: ""; height: var(--photo); } /* room for the photo */
+  .card::before, .points, .meta, .bar, .related { flex: none; }
+  .text, .side { display: contents; }
+  .text h3 a { display: flex; align-items: flex-end; height: 100%; }
+  .text h3 { position: absolute; z-index: 2; left: var(--pad-x); right: 4.75rem; top: 0; display: flex; align-items: flex-end; height: var(--shut); padding-bottom: 1.05rem; font-size: 1.7rem; line-height: 1.02; color: var(--white); text-wrap: pretty; }
+  .photo { position: absolute; inset: 0 0 auto; height: var(--photo); min-height: 0; }
+  .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(12 13 14 / 0.35), rgb(12 13 14 / 0.72) calc(var(--shut) * 0.85), rgb(12 13 14 / 0)); }
+  .card:not([data-open]) .photo img { transform: translateY(calc((var(--shut) - var(--photo)) / 2)); }
+  .photo figcaption { max-width: none; right: 0; padding: 0.45rem var(--pad-x); font-size: 0.8rem; }
+  .unfold { position: absolute; z-index: 3; inset: 0 0 auto; display: block; height: var(--shut); padding: 0; border: 0; background: none; color: var(--white); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .unfold::before, .unfold::after { content: ""; position: absolute; right: calc(var(--pad-x) + 0.75rem); bottom: 1.75rem; width: 1.15rem; height: 2px; background: currentColor; transition: transform 0.35s cubic-bezier(0.65, 0, 0.35, 1); }
+  .unfold::after { transform: rotate(90deg); }
+  .card[data-open] .unfold::after { transform: rotate(0deg); }
+  .unfold:active { background: rgb(252 168 12 / 0.18); }
+  .unfold:focus-visible { outline: 3px solid var(--brand); outline-offset: -3px; }
+
+  .points { grid-template-columns: 1fr; margin: 0.5rem var(--pad-x) 0; border-top: 0; font-size: 1rem; }
+  .points li { padding-block: 0.6rem; }
+  .points li::before { top: calc(0.6rem + 0.5em); }
+  .meta { margin: 1rem var(--pad-x) 1.1rem; }
+  .meta div { grid-template-columns: 2.75rem minmax(0, 1fr); font-size: 0.95rem; }
+  .meta dt { color: var(--muted); }
+  .bar { order: 5; display: block; margin: 0; padding: 0; border: 0; border-top: 1px solid var(--line); }
+  .n { display: none; }
+  .more { display: flex; align-items: center; justify-content: space-between; min-height: 3.25rem; padding-inline: var(--pad-x); font-size: 1rem; font-weight: 600; }
+  .related { order: 6; min-height: 3.25rem; padding: 0 var(--pad-x); font-size: 1rem; }
+  .more:active { background: var(--wash); }
+  .related:active { background: #2a2f32; }
+  /* Folded: what is out of sight is also out of the tab order */
+  .card:not([data-open]) :is(.points, .meta, .bar, .related) { visibility: hidden; }
+}
+@media (min-width: 600px) and (max-width: 860px) { .points { grid-template-columns: 1fr 1fr; } .card { --photo: 17rem; } }
+@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
+  .card { transition: block-size 0.5s cubic-bezier(0.4, 0, 0.1, 1); }
+  .photo img { transition: transform 0.5s cubic-bezier(0.4, 0, 0.1, 1); }
+  .card :is(.points, .meta, .bar, .related) { transition: visibility 0.5s; }
+}
+/* No script: every tile open, no plus */
+@media (max-width: 860px) and (scripting: none) { .card, .card:not([data-open]) { block-size: auto; } .card:not([data-open]) :is(.points, .meta, .bar, .related) { visibility: visible; } .card:not([data-open]) .photo img { transform: none; } .unfold { display: none; } }

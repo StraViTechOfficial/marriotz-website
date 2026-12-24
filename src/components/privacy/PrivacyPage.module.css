@@ -1,0 +1,14 @@
+/* /privacy-policy. A page to read: the paper head of the other pages, then headings beside their text. */
+.head { background: var(--paper) var(--grain); padding-block: calc(var(--nav-h) + clamp(1.75rem, 4vw, 3rem)) clamp(2.25rem, 5vw, 4rem); border-bottom: 1px solid var(--line); }
+.title { font-size: clamp(2.6rem, min(6.4vw, 14svh), 6rem) !important; font-stretch: var(--display-stretch); font-weight: 600 !important; line-height: 0.95 !important; letter-spacing: -0.01em !important; }
+.lead { margin-top: 1.4rem; max-width: 40rem; font-size: clamp(1.0625rem, 1.2vw, 1.12rem); line-height: 1.6; color: var(--muted); }
+.date { margin-top: 1rem; font-size: 0.9rem; color: var(--muted); }
+.body { padding-block: clamp(2.5rem, 5vw, 4.5rem); }
+.body section { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 0.9rem 3rem; padding-block: clamp(1.5rem, 3vw, 2.25rem); border-top: 1px solid var(--line); }
+.body h2 { grid-row: 1 / span 3; font-size: clamp(1.45rem, 2vw, 1.9rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1.1; }
+.body p { grid-column: 2; max-width: 40rem; line-height: 1.65; }
+.body a { font-weight: 600; text-underline-offset: 0.2em; }
+@media (max-width: 720px) {
+  .body section { grid-template-columns: minmax(0, 1fr); }
+  .body h2, .body p { grid-column: 1; grid-row: auto; }
+}
