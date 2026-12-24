@@ -24,14 +24,16 @@ export function ClientList({ groups, children }: { groups: { sector: string; row
   }, [on]);
 
   useEffect(() => {
+    const el = list.current; // kept: on leaving the page the ref is emptied before the last frame is cancelled
+    if (!el) return;
     setReady(true);
     const mq = matchMedia("(min-width: 900px)");
-    const links = [...list.current!.querySelectorAll<HTMLElement>("[data-row]")];
+    const links = [...el.querySelectorAll<HTMLElement>("[data-row]")];
     let raf = 0;
     const read = () => {
       raf = 0;
-      if (!mq.matches) return;
-      const box = list.current!.getBoundingClientRect(), y = innerHeight * 0.52;
+      if (!mq.matches || !el.isConnected) return;
+      const box = el.getBoundingClientRect(), y = innerHeight * 0.52;
       if (box.bottom < 0 || box.top > innerHeight) return;
       let best = 0, gap = Infinity;
       links.forEach((el, i) => { const r = el.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - y); if (d < gap) { gap = d; best = i; } });

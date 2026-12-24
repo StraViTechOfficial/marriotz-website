@@ -25,7 +25,7 @@ Replace this file's contents as work moves. Never append history.
 
 ## RULES THAT STILL HOLD
 - Use `import Link from "@/components/ui/Link"`, never next/link. Never `git clean -x`. Never push `full-site`. research/ and source/ stay git-ignored.
-- Before saying a change is done: `tools/phone.sh desk-lock.cjs check`, `phone.cjs`, `rail-test.cjs`, `gallery-test.cjs`, `swipe-test.cjs`, and `node tools/seo-check.cjs`.
+- Before saying a change is done: `tools/phone.sh desk-lock.cjs check`, `phone.cjs`, `rail-test.cjs`, `gallery-test.cjs`, `swipe-test.cjs`, `leave-test.cjs` (leaves each page mid-scroll; also with 390x780), and `node tools/seo-check.cjs`.
 
 ## RIG
 - Headless shots: `LD_LIBRARY_PATH=/home/muqsit/.cache/pw-libs/x/usr/lib/x86_64-linux-gnu`, Playwright at `/home/muqsit/stravitech/offertag-full/offertag-website/web/node_modules/playwright`, exe `~/.cache/ms-playwright/chromium_headless_shell-1255/.../chrome-headless-shell`. Tools: `tools/look.sh`, `tools/scrollshot.cjs`, `tools/swipe-test.cjs` (Home build input test, 21 cases, PASS/FAIL; `SLOW=4` for a slowed CPU), `tools/frames-test.cjs` (frame pacing).

@@ -18,8 +18,9 @@ export function ItemTabs({ label, items }: { label: string; items: { id: string;
     const clear = () => { at = -1; nav.removeAttribute("data-live"); shots.forEach((m) => { m.style.transform = ""; }); };
     const draw = () => {
       raf = 0;
-      if (!phone.matches) return;
+      if (!phone.matches || !nav.isConnected) return; // the page may be gone by the time the frame runs
       const step = cards[1].offsetLeft - cards[0].offsetLeft, end = rail.scrollWidth - rail.clientWidth;
+      if (step <= 0) return; // not laid out
       const x0 = Math.max(0, Math.min(end, rail.scrollLeft)), i = Math.min(Math.floor(x0 / step), cards.length - 2);
       const k = (x0 - i * step) / (Math.min(end, (i + 1) * step) - i * step), p = i + k, a = tabs[i], b = tabs[i + 1];
       const pad = parseFloat(getComputedStyle(a).paddingLeft); // the mark is as wide as the name itself
