@@ -16,8 +16,8 @@ export function Hero() {
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.film} aria-hidden="true">
         <picture>
-          <source type="image/avif" srcSet="/video/still-1280.avif 1280w, /video/still-1920.avif 1920w" sizes="100vw" />
-          <img src="/video/still.jpg" alt="" width={1600} height={900} fetchPriority="high" />
+          <source type="image/avif" srcSet="/video/film-still-768.avif 768w, /video/film-still-1280.avif 1280w, /video/film-still-1920.avif 1920w" sizes="100vw" />
+          <img src="/video/film-still.jpg" alt="" width={1600} height={900} fetchPriority="high" />
         </picture>
         <HeroVideo />
       </div>
@@ -31,7 +31,7 @@ export function Hero() {
           {PICKS.map((p) => (
             <li key={p.n}>
               <Link href={p.href} className={s.pick}>
-                <Image src={p.src} alt="" width={240} height={160} sizes="120px" />
+                <Image src={p.src} alt={`${p.name} substation: site photograph`} width={240} height={160} sizes="120px" />
                 <span className={s.pickN}>{p.n}</span>
                 <span className={s.pickName}>{p.name}</span>
               </Link>

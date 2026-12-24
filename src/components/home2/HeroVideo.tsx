@@ -5,10 +5,12 @@ const opening = () => "opening" in document.documentElement.dataset; // set by h
 
 type Connection = { saveData?: boolean; effectiveType?: string };
 
-// The film behind the hero. Fetched after the page has loaded; never with reduced motion, data saver or
+// The film behind the hero (founder's own film, 24 Dec 2026: bare land, survey, approved drawing, the substation built and lit, the MEEP logo).
+// Its files are film*.mp4; the first film's files, hero*.mp4, are still in public/video. A new film needs new file names: browsers keep these 30 days.
+// Fetched after the page has loaded; never with reduced motion, data saver or
 // a 2G/3G line; paused while off screen. While Home's opening plays it loads and waits on its first frame, then starts from there. The still picture under it stays when the video does not play.
 export function HeroVideo({ className }: { className?: string }) {
-  const [file, setFile] = useState<"hero" | "hero-phone">();
+  const [file, setFile] = useState<"film" | "film-phone">();
   const [playing, setPlaying] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
 
@@ -19,7 +21,7 @@ export function HeroVideo({ className }: { className?: string }) {
     const slow = line?.saveData || /2g|3g/.test(line?.effectiveType ?? "");
     const choose = () => {
       setPlaying(false);
-      setFile(still.matches || slow ? undefined : upright.matches ? "hero-phone" : "hero");
+      setFile(still.matches || slow ? undefined : upright.matches ? "film-phone" : "film");
     };
     if (document.readyState === "complete") choose();
     else window.addEventListener("load", choose, { once: true });

@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
+import { photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { Contact } from "@/components/home3/Contact";
 import { CLIENTS_HEAD, LOGOS } from "@/content/m/clients-list";
@@ -28,7 +30,7 @@ export function ClientsPage() {
     <>
       <section className={s.head} aria-labelledby="clients-title">
         <div className={s.photo}>
-          <Image src={photos.switchyard.src} alt={photos.switchyard.alt} fill priority sizes="100vw" />
+          <Image src={photos.switchyard.src} alt={photos.switchyard.alt} fill priority fetchPriority="high" sizes="100vw" />
         </div>
         <div className={`wrap ${s.words}`}>
           <h1 id="clients-title">{CLIENTS_HEAD.title}</h1>
@@ -63,9 +65,9 @@ export function ClientsPage() {
                   <Link href={c.href} prefetch={false}>
                     <span className={s.shot}>
                       <span className={s.shade} data-shade><span className={s.lift} data-lift>
-                        <Image data-drift="" src={c.photo} alt="" fill sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 420px" />
+                        <Image data-drift="" src={c.photo} alt={photoAlt(c.name, c.photo)} fill placeholder={SHIMMER} sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 420px" />
                       </span></span>
-                      <span className={s.mark}><Image src={`/clients/${l.file}.webp`} alt="" width={l.width} height={l.height} /></span>
+                      <span className={s.mark}><Image src={`/clients/${l.file}.webp`} alt={`${l.name} logo`} width={l.width} height={l.height} /></span>
                     </span>
                     <b>{c.name}</b>
                     <span className={s.facts}>{c.facts.map((f) => <span key={f}>{f}</span>)}</span>

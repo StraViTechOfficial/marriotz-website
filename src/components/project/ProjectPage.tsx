@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
+import { isStock, photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { DISTRICTS, SIZE } from "@/content/m/maharashtra";
 import { CONTACT } from "@/content/m/company";
@@ -27,8 +29,8 @@ export function ProjectPage({ p }: { p: Project }) {
   ].filter(Boolean) as { k: string; v: string }[];
   const [first, ...rest] = p.photos;
   // A stock photo is tagged on the picture itself; the client's own photos need no tag
-  const stock = (src: string) => src.startsWith("/photos/stock/");
-  const alt = (src: string, n: number) => `${p.title}: ${stock(src) ? "representative photo" : "site photograph"}${n ? ` ${n + 1}` : ""}`;
+  const stock = isStock;
+  const alt = (src: string, n: number) => photoAlt(p.title, src, n);
   const tag = (src: string) => (stock(src) ? <figcaption className={s.rep}>Representative photo</figcaption> : null);
   const related = relatedTo(p);
   const here = PROJECTS.indexOf(p), n = PROJECTS.length;
@@ -55,9 +57,9 @@ export function ProjectPage({ p }: { p: Project }) {
 
       <div className={`wrap ${s.top}`}>
         <PhotoRail className={`${s.photos} ${rest.length ? "" : s.single}`} count={p.photos.length} label={`${p.title}: photographs`}>
-          <figure className={s.main}><Image src={first} alt={alt(first, 0)} fill priority sizes="(max-width: 899px) min(86vw, 24rem), 60vw" />{tag(first)}</figure>
+          <figure className={s.main}><Image src={first} alt={alt(first, 0)} fill placeholder={SHIMMER} priority fetchPriority="high" sizes="(max-width: 899px) min(86vw, 24rem), 60vw" />{tag(first)}</figure>
           {rest.map((src, i) => (
-            <figure key={src} className={i < 4 ? s.small : s.extra}><Image src={src} alt={alt(src, i + 1)} fill sizes="(max-width: 899px) min(86vw, 24rem), 36vw" />{tag(src)}</figure>
+            <figure key={src} className={i < 4 ? s.small : s.extra}><Image src={src} alt={alt(src, i + 1)} fill placeholder={SHIMMER} sizes="(max-width: 899px) min(86vw, 24rem), 36vw" />{tag(src)}</figure>
           ))}
         </PhotoRail>
         <aside className={s.facts} aria-label="Project facts">
@@ -104,7 +106,7 @@ export function ProjectPage({ p }: { p: Project }) {
             {related.map((r) => (
               <li key={r.slug} data-next={r === next || undefined}>
                 <Link href={`/projects/${r.slug}`} className={s.card}>
-                  <span className={s.cardPhoto}><Image src={r.photos[0]} alt="" fill sizes="(max-width: 899px) 112px, 40vw" /></span>
+                  <span className={s.cardPhoto}><Image src={r.photos[0]} alt={photoAlt(r.title, r.photos[0])} fill placeholder={SHIMMER} sizes="(max-width: 899px) 112px, 40vw" /></span>
                   <span className={s.cardText}>
                     <small>{r.category} · {r.place}</small>
                     <b>{r.title}</b>
@@ -119,7 +121,7 @@ export function ProjectPage({ p }: { p: Project }) {
 
       <nav className={s.onward} aria-label="More projects">
         <Link href={`/projects/${next.slug}`} className={s.next}>
-          <Image src={next.photos[0]} alt="" fill sizes="(max-width: 899px) 100vw, 1px" />
+          <Image src={next.photos[0]} alt={photoAlt(next.title, next.photos[0])} fill sizes="(max-width: 899px) 100vw, 1px" />
           <span><small>Next project</small><b>{next.title}</b></span>
           <Arrow />
         </Link>

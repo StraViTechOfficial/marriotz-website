@@ -42,7 +42,7 @@
   --card: #ffffff;
   --text: #1d2125;
   --muted: #5d656c;          /* body copy and leads */
-  --faint: #8a9198;
+  --faint: #676e75;          /* small labels: 5.2:1 on white, 4.6:1 on paper (was #8a9198, 3.2:1, below the 4.5 small text needs) */
   --border: #e6e8ea;
   --footer: #15181b;         /* Adler's navy footer becomes Marriotz charcoal */
   --footer-text: #aab0b5;

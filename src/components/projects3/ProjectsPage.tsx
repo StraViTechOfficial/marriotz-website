@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
 import { Explorer, PROJECT_FIGURES } from "@/components/home3/Reach";
 import { Contact } from "@/components/home3/Contact";
 import sh from "@/components/home3/shared.module.css";
@@ -32,7 +33,7 @@ export function ProjectsPage() {
           <div className={s.photos}>
             {PHOTOS.map((p, i) => (
               <figure key={p.src} className={s[`p${i}`]}>
-                <Image src={p.src} alt={p.alt} fill priority={i === 0} sizes={i === 0 ? "(max-width: 900px) 60vw, 26vw" : "(max-width: 900px) 40vw, 16vw"} />
+                <Image src={p.src} alt={p.alt} fill placeholder={SHIMMER} priority={i === 0} fetchPriority={i === 0 ? "high" : undefined} sizes={i === 0 ? "(max-width: 900px) 60vw, 26vw" : "(max-width: 900px) 40vw, 16vw"} />
               </figure>
             ))}
           </div>

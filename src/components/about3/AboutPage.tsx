@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
 import Link from "@/components/ui/Link";
 import { HEAD, COMPANY, LEADERSHIP, PURPOSE, VALUES, TEAM_GROUPS } from "@/content/m/about-page";
 import { TEAM } from "@/content/m/team";
@@ -17,7 +18,7 @@ function Photo({ src, alt, sizes, cls = "", priority }: { src: string; alt: stri
   return (
     <div className={`${s.frame} ${cls}`} data-reveal>
       <div className={s.frameIn} data-reveal-in>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} />
+        <Image src={src} alt={alt} fill placeholder={SHIMMER} sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} />
       </div>
     </div>
   );
@@ -47,7 +48,7 @@ export function AboutPage() {
               <figure key={p.src} className={s.deckCard} data-card data-slot={i === 0 ? "big" : i === 1 ? "small" : "off"} aria-hidden={i > 1 ? true : undefined}>
                 <div className={s.deckIn} {...(i < 2 ? { "data-open": "" } : {})}>
                   <div className={s.frameIn} {...(i < 2 ? { "data-open-in": "" } : {})}>
-                    <Image src={p.src} alt={p.alt} fill priority={i < 2} loading={i < 2 ? undefined : "eager"} sizes="(max-width: 900px) 90vw, 42vw" />
+                    <Image src={p.src} alt={p.alt} fill placeholder={SHIMMER} priority={i < 2} fetchPriority={i === 0 ? "high" : i > 1 ? "low" : undefined /* the three cards waiting their turn must not slow the two in view */} loading={i < 2 ? undefined : "eager"} sizes="(max-width: 900px) 90vw, 42vw" />
                   </div>
                 </div>
               </figure>
@@ -112,7 +113,7 @@ export function AboutPage() {
             {PURPOSE.map((p, i) => (
               <div key={p.tab} role="tabpanel" id={`pp-${i}`} aria-labelledby={`pv-${i}`} className={s.panel} data-panel {...(i === 0 ? { "data-on": "" } : {})}>
                 <div className={s.panelPhoto}>
-                  <div className={s.frame}><div className={s.frameIn} data-wipe><Image src={p.photo} alt={p.alt} fill sizes="(max-width: 900px) 100vw, 45vw" loading="eager" /></div></div>
+                  <div className={s.frame}><div className={s.frameIn} data-wipe><Image src={p.photo} alt={p.alt} fill placeholder={SHIMMER} sizes="(max-width: 900px) 100vw, 45vw" loading="eager" /></div></div>
                 </div>
                 <div className={`${s.panelText} ${s.statement}`}>
                   <b className={s.noJsLabel}>{p.tab}</b>
@@ -187,12 +188,12 @@ export function AboutPage() {
       <nav className={s.next} aria-label="More about Marriotz">
         <div className={`wrap ${s.nextGrid}`} data-rise-group>
           <Link href="/quality-safety" className={s.tile} data-rise>
-            <span className={s.tilePhoto}><Image src="/photos/stock/about-tile-helmet.jpg" alt="" fill sizes="160px" /></span>
+            <span className={s.tilePhoto}><Image src="/photos/stock/about-tile-helmet.jpg" alt="Electrician in a helmet and gloves working on a wall-mounted switch" fill sizes="160px" /></span>
             <span className={s.tileText}><b>Quality and safety</b><span>How work is checked, tested and done safely on site</span></span>
             <span className={s.tileGo} aria-hidden="true">→</span>
           </Link>
           <Link href="/projects?view=map#project-map" className={s.tile} data-rise>
-            <span className={s.tilePhoto}><Image src="/projects/dc-4.jpg" alt="" fill sizes="160px" /></span>
+            <span className={s.tilePhoto}><Image src="/projects/dc-4.jpg" alt="Overhead line pole with insulators against the sky" fill sizes="160px" /></span>
             <span className={s.tileText}><b>Our electrical projects</b><span>See them on the map, by district and kind of work</span></span>
             <span className={s.tileGo} aria-hidden="true">→</span>
           </Link>

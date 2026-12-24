@@ -9,6 +9,8 @@ import s from "./Dial.module.css";
 type Entry = Pick<ServicePageData, "slug" | "name" | "short" | "photo"> & { items: { id: string; title: string }[] };
 // Phones get a small copy of each photo; the disc on laptops keeps the originals
 const small = (src: string) => getImageProps({ src, alt: "", width: 1200, height: 800, sizes: "(max-width: 899px) 320px, 900px" }).props;
+// The disc's photo: the 1200 px copy (the disc is 670 to 900 px across), not the original file, which is up to 650 KB
+const disc = (src: string) => small(src).srcSet?.split(", ").find((u) => u.endsWith(" 1200w"))?.split(" ")[0] ?? src;
 const WAIT = 5000, TURN = 900, RING = 119.4;
 
 /*
@@ -44,7 +46,7 @@ export function Dial({ entries }: { entries: Entry[] }) {
     const nav = () => parseFloat(getComputedStyle(pin).top) || 72;
     const top0 = () => sec.getBoundingClientRect().top + scrollY - nav();
     const span = () => sec.offsetHeight - (innerHeight - nav());
-    const face = (k: number, i: number) => { const m = sides[k].firstElementChild as HTMLImageElement; m.src = entries[i].photo.src; m.style.objectPosition = entries[i].photo.pos; };
+    const face = (k: number, i: number) => { const m = sides[k].firstElementChild as HTMLImageElement; m.src = disc(entries[i].photo.src); m.style.objectPosition = entries[i].photo.pos; };
     const words = (i: number) => { cards.forEach((c, k) => c.toggleAttribute("data-on", k === i)); cue.toggleAttribute("data-end", i === lastOne); left = WAIT; };
     const mask = (el: HTMLElement, v: string) => { el.style.maskImage = v; el.style.setProperty("-webkit-mask-image", v); };
     const size = () => {
@@ -87,7 +89,7 @@ export function Dial({ entries }: { entries: Entry[] }) {
     const pause = () => { off = !off; cue.toggleAttribute("data-off", off); stop.setAttribute("aria-label", off ? "Start automatic change" : "Pause automatic change"); left = WAIT; };
     const step = () => { if (at < lastOne) go(at + 1); };
     const enter = () => { over = true; }, leave = () => { over = false; };
-    if (big.matches) entries.forEach((x) => { const m = new Image(); m.src = x.photo.src; });
+    if (big.matches) entries.forEach((x) => { const m = new Image(); m.src = disc(x.photo.src); });
     const texts = cards.map((c) => c.querySelector<HTMLElement>("[data-text]")!);
     texts.forEach((x) => { x.addEventListener("pointerenter", enter); x.addEventListener("pointerleave", leave); });
     const io = new IntersectionObserver(([e]) => { seen = e.isIntersecting; sec.toggleAttribute("data-away", !seen); wake(); });
@@ -112,12 +114,12 @@ export function Dial({ entries }: { entries: Entry[] }) {
     <section className={s.dial} ref={root} aria-label="Our services">
       <div className={s.pin} data-pin>
         <div className={s.disc} aria-hidden="true">
-          <div data-side><img src={entries[0].photo.src} alt="" loading="lazy" /* hidden on phones: not fetched there */ style={{ objectPosition: entries[0].photo.pos }} /></div>
-          <div data-side><img src={entries[1].photo.src} alt="" loading="lazy" style={{ objectPosition: entries[1].photo.pos }} /></div>
+          <div data-side><img src={disc(entries[0].photo.src)} alt="" loading="lazy" /* hidden on phones: not fetched there */ style={{ objectPosition: entries[0].photo.pos }} /></div>
+          <div data-side><img src={disc(entries[1].photo.src)} alt="" loading="lazy" style={{ objectPosition: entries[1].photo.pos }} /></div>
         </div>
         {entries.map((x, n) => (
           <article key={x.slug} className={s.entry} data-entry data-open={open.includes(x.slug) || undefined} style={{ "--n": n } as React.CSSProperties}>
-            <div className={s.photo}><span><img srcSet={small(x.photo.src).srcSet} sizes={small(x.photo.src).sizes} src={x.photo.src} alt="" loading={n ? "lazy" : undefined} style={{ objectPosition: x.photo.pos }} /></span></div>
+            <div className={s.photo}><span><img srcSet={small(x.photo.src).srcSet} sizes={small(x.photo.src).sizes} src={x.photo.src} alt={x.photo.alt} loading={n ? "lazy" : undefined} style={{ objectPosition: x.photo.pos }} /></span></div>
             <div className={s.text} data-text>
               <h2>{x.name}</h2>
               <p>{x.short}</p>

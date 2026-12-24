@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { SHIMMER } from "@/lib/shimmer";
 import Image from "next/image";
 import { CARDS, FLIGHT, KINDS, SHOTS, type Kind } from "@/content/m/gallery";
 import { Flight } from "./Flight";
@@ -87,12 +88,12 @@ export function Gallery({ children }: { children: React.ReactNode }) {
               const x = SHOTS[i], wide = whole && x.big, full = !rows[n];
               return (
                 <li key={x.src} data-big={wide || undefined} data-full={full || undefined} data-late={(whole && n >= shown) || undefined} style={{ "--rows": rows[n] || 5 } as React.CSSProperties}>
-                  <button type="button" className={s.card} onClick={(e) => open(i, [...list, ...OPENING.filter((o) => !kind || SHOTS[o].kind === kind)], e.currentTarget)}>
+                  <button type="button" className={s.card} aria-labelledby={x.client ? `shot-${i} shot-${i}-who` : `shot-${i}` /* the photo's alt says the same words: read them once */} onClick={(e) => open(i, [...list, ...OPENING.filter((o) => !kind || SHOTS[o].kind === kind)], e.currentTarget)}>
                     <span className={s.frame}>
-                      <Image src={x.src} alt="" fill sizes={`${full ? "(max-width: 720px) 80vw" : "(max-width: 720px) and (min-resolution: 2.5dppx) 32vw, (max-width: 720px) 45vw"}, ${wide ? "50vw" : "(max-width: 1360px) 33vw, 420px"}`} />
+                      <Image src={x.src} alt={x.title} fill placeholder={SHIMMER} sizes={`${full ? "(max-width: 720px) 80vw" : "(max-width: 720px) and (min-resolution: 2.5dppx) 32vw, (max-width: 720px) 45vw"}, ${wide ? "50vw" : "(max-width: 1360px) 33vw, 420px"}`} />
                     </span>
-                    <b>{x.title}</b>
-                    {x.client ? <span className={s.who}>{x.client}, {x.place}</span> : null}
+                    <b id={`shot-${i}`}>{x.title}</b>
+                    {x.client ? <span id={`shot-${i}-who`} className={s.who}>{x.client}, {x.place}</span> : null}
                   </button>
                 </li>
               );

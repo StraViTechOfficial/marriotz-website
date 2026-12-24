@@ -44,6 +44,8 @@ export function SiteFooter() {
           <span>© {new Date().getFullYear()} {COMPANY.name}</span>
           <span>Pune, Maharashtra</span>
           <Link href="/privacy-policy">Privacy policy</Link>
+          {/* Who built the site. A plain followed link to our own address; it opens beside the client's site, not in its place. */}
+          <span className={s.by}>Website by <a href="https://www.stravitech.com" target="_blank" rel="noopener">StraViTech</a></span>
         </div>
       </div>
     </footer>

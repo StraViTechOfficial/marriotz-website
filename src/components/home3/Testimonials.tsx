@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
 import Link from "@/components/ui/Link";
 import { TESTIMONIALS } from "@/content/m/testimonials";
 import { projectBySlug } from "@/content/m/projects";
@@ -39,7 +40,7 @@ function Reference({ c, order }: { c: Card; order: number }) {
   return (
     <figure className={s.card} style={{ ["--o" as string]: order } as React.CSSProperties}>
       <div className={`${s.photo} ${sh.notch}`}>
-        <Image src={c.photo} alt="" fill sizes="(max-width: 899px) 84vw, 26rem" />
+        <Image src={c.photo} alt={c.caption} fill placeholder={SHIMMER} sizes="(max-width: 899px) 84vw, 26rem" />
         <p className={s.caption}>{c.caption}</p>
       </div>
       <ul className={s.facts}>{c.facts.map((f) => <li key={f}>{f}</li>)}</ul>

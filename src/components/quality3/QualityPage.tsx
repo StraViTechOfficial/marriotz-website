@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
 import Link from "@/components/ui/Link";
 import { Q_HEAD, TESTS, CHECKS, SAFETY, HANDOVER } from "@/content/m/quality-page";
 import { Cta } from "@/components/home3/kit";
@@ -33,7 +34,7 @@ export function QualityPage() {
             <p className={s.lead}>{Q_HEAD.lead}</p>
           </div>
           <figure className={s.headPhoto}>
-            <Image src={Q_HEAD.photo.src} alt={Q_HEAD.photo.alt} fill priority sizes="(max-width: 900px) 100vw, 45vw" />
+            <Image src={Q_HEAD.photo.src} alt={Q_HEAD.photo.alt} fill placeholder={SHIMMER} priority fetchPriority="high" sizes="(max-width: 900px) 100vw, 45vw" />
           </figure>
         </div>
       </header>

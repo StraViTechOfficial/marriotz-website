@@ -1,5 +1,6 @@
 "use client";
 import { Answer, Trap, useEnquiry } from "@/components/forms/useEnquiry";
+import { Select } from "@/components/forms/Select";
 import { CONTACT } from "@/content/m/company";
 import s from "./ContactPage.module.css";
 
@@ -18,7 +19,7 @@ export function EnquiryForm() {
       <label><span>Phone</span><input {...field("phone")} type="tel" required autoComplete="tel" />{error("phone")}</label>
       <label><span>Email</span><input {...field("email")} type="email" autoComplete="email" />{error("email")}</label>
       <label><span>Kind of work</span>
-        <select key={state.at} name="work" defaultValue={state.values?.work ?? WORK[0]}>{WORK.map((w) => <option key={w}>{w}</option>)}</select>
+        <Select key={state.at} name="work" label="Kind of work" defaultValue={state.values?.work ?? WORK[0]} options={WORK.map((w) => ({ value: w, label: w }))} />
       </label>
       <label><span>Site location</span><input {...field("site")} placeholder="Town and state, or MIDC area" /></label>
       <label className={s.wide}><span>Load or voltage, if known</span><input {...field("load")} placeholder="e.g. 1,500 kVA at 22 kV" /></label>

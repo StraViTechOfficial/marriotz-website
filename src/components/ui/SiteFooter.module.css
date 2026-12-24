@@ -47,4 +47,7 @@
 @media (min-width: 561px) and (max-width: 720px) { .explore ul { grid-template-columns: 1fr; } }
 .bottom a { color: inherit; text-underline-offset: 0.25em; }
 .bottom a:hover { color: var(--brand-ink); }
+.by a { font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; }
 @media (max-width: 720px) { .bottom { align-items: center; } .bottom a { display: inline-flex; align-items: center; min-height: 2.75rem; } }
+/* The WhatsApp button sits over the page's bottom right corner: on windows narrower than the content width plus its margin, the last line ends short of it */
+@media (min-width: 721px) and (max-width: 1400px) { .bottom { padding-right: 3.25rem; } }

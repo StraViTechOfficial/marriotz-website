@@ -22,7 +22,8 @@ export const photos = {
   yardFromAbove: p("yard-from-above", 2880, 1920, "An outdoor substation seen from above, blue transformers and breakers on gravel", "Wikimedia Commons, Saiphani02, CC BY 4.0", true),
 };
 
-// Photographs in the hero video (tools/hero-video.cjs). All allow business use and changes. None shows a Marriotz project.
+// Photographs in the FIRST hero video (tools/hero-video.cjs, files public/video/hero*.mp4), not shown since 24 Dec 2026: the founder supplied
+// his own film (public/video/film*.mp4). Kept in case the first film returns. All allow business use and changes. None shows a Marriotz project.
 // "credit" must appear on the site before launch, with a link to the licence, where the licence is CC BY.
 export const videoCredits = [
   { shot: "Towers at dusk", credit: "ImagePerson", licence: "CC BY 4.0", page: "https://commons.wikimedia.org/w/index.php?curid=143531046" },

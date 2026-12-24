@@ -1,5 +1,8 @@
 "use client";
 import Image from "next/image";
+import { Select } from "@/components/forms/Select";
+import { SHIMMER } from "@/lib/shimmer";
+import { photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { PhoneBar, PhoneSheet, type Group } from "@/components/projects3/PhoneFilter";
@@ -193,17 +196,13 @@ export function ProjectExplorer({ rows, pins, works, size, views = ["map"], chil
         </div>
         <div className={s.selects}>
           <label className={s.select}><span>Work</span>
-            <select value={pick.work} onChange={(e) => setPick((p) => ({ ...p, work: e.target.value }))}>
-              <option value="">All kinds of work</option>
-              {works.map((w) => <option key={w.slug} value={w.slug}>{w.label} ({count("work", w.slug)})</option>)}
-            </select>
+            <Select look="box" label="Work" value={pick.work} onChange={(work) => setPick((p) => ({ ...p, work }))}
+              options={[{ value: "", label: "All kinds of work" }, ...works.map((w) => ({ value: w.slug, label: `${w.label} (${count("work", w.slug)})` }))]} />
           </label>
           <label className={s.select}><span>District</span>
-            <select value={pick.district} onChange={(e) => setPick((p) => ({ ...p, district: e.target.value }))}>
-              <option value="">All districts</option>
-              {pins.map((p) => <option key={p.name} value={p.name} disabled={!byDistrict[p.name]}>{p.name} ({byDistrict[p.name] ?? 0})</option>)}
-              <option value={NONE} disabled={!unpinned}>Maharashtra, town not listed ({unpinned})</option>
-            </select>
+            <Select look="box" label="District" value={pick.district} onChange={(district) => setPick((p) => ({ ...p, district }))}
+              options={[{ value: "", label: "All districts" }, ...pins.map((p) => ({ value: p.name, label: `${p.name} (${byDistrict[p.name] ?? 0})`, disabled: !byDistrict[p.name] })),
+                { value: NONE, label: `Maharashtra, town not listed (${unpinned})`, disabled: !unpinned }]} />
           </label>
           <div className={s.right}>
           <div className={s.status} role="group" aria-label="Status">
@@ -249,7 +248,7 @@ export function ProjectExplorer({ rows, pins, works, size, views = ["map"], chil
                 style={{ ["--i" as string]: Math.min(i, 8), ["--j" as string]: i % STEP } as React.CSSProperties}>
                 <Link href={`/projects/${r.slug}`} className={s.card}>
                   <span className={s.cardPhoto}>
-                    <Image src={r.photo} alt="" fill sizes={i % STEP === 0 ? "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" : "(max-width: 599px) 112px, (max-width: 1100px) 50vw, 33vw"} />
+                    <Image src={r.photo} alt={photoAlt(r.title, r.photo)} fill placeholder={SHIMMER} sizes={i % STEP === 0 ? "(max-width: 640px) 100vw, (max-width: 1100px) 50vw, 33vw" : "(max-width: 599px) 112px, (max-width: 1100px) 50vw, 33vw"} />
                     {r.status === "Ongoing" ? <span className={`${s.cardStatus} ${s.cardOngoing}`}>Ongoing</span> : null /* most are completed: mark only the exceptions */}
                     {r.voltage ? <span className={s.cardKv}>{r.voltage}</span> : null}
                   </span>
@@ -354,7 +353,7 @@ export function ProjectExplorer({ rows, pins, works, size, views = ["map"], chil
             {list.map((r, i) => (
               <li key={r.slug} data-more={i >= shown || undefined} onMouseEnter={() => !phone && r.district && setHover(r.district)} onMouseLeave={() => setHover("")}>
                 <Link href={`/projects/${r.slug}`} className={s.row} onFocus={() => r.district && setHover(r.district)} onBlur={() => setHover("")}>
-                  <span className={s.thumb}><Image src={r.photo} alt="" fill sizes="(max-width: 899px) 112px, 72px" /></span>
+                  <span className={s.thumb}><Image src={r.photo} alt={photoAlt(r.title, r.photo)} fill sizes="(max-width: 899px) 112px, 72px" /></span>
                   <span className={s.rowText}>
                     <b>{r.title}</b>
                     <small>{r.client}</small>

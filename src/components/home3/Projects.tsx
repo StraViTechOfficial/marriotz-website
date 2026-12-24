@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
+import { photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { FEATURED, PROJECTS } from "@/content/m/projects";
 import { Arrow, Cta } from "./kit";
@@ -54,7 +56,7 @@ export function Projects() {
             <article className={s.card}>
               <div className={`${s.photo} ${sh.notch}`} data-flip>
                 {p.photos.map((src, k) => (
-                  <Image key={src} src={src} alt="" fill sizes="(max-width: 700px) 84vw, (max-width: 1100px) 46vw, 30vw"
+                  <Image key={src} src={src} alt={photoAlt(p.title, src, k)} fill placeholder={SHIMMER} sizes="(max-width: 700px) 84vw, (max-width: 1100px) 46vw, 30vw"
                     className={s.shot} data-shot={k} aria-hidden={k > 0 || undefined} />
                 ))}
                 <span className={s.shade} aria-hidden="true" />

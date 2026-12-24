@@ -211,3 +211,15 @@ Changes he will notice: stretch is one screen (section 200svh); dwell 4 s (was 5
 - Left out for good: stock that shows American or Japanese equipment (round socket meters, pole-mounted cans). 48 unused stock files were deleted; they are in Irfan's zip.
 - Exception: Vasai's own three photos are blurred, so its Home card shows stock. Ask the client for one.
 - Still open from Irfan's list: permission for logos; S.M Power, White Hills and Indiabulls may be the wrong companies; an engineer reads the captions.
+
+## 24 Dec 2026, night: SEO, speed and small fixes (founder: "full technical SEO, shimmer, page insights, services hover, improve the dropdown, credit us")
+- The site is closed to Google only by the launch switch (`SITE_LIVE`); everything else for search was already in place and passes `tools/seo-check.cjs`.
+- Alt text on every content picture; stock is called "representative photo" (`src/lib/seo/alt.ts`).
+- Loading photos show a moving grey band (`src/lib/shimmer.ts`).
+- The browser's plain dropdown is replaced, with a mouse, by our own list (`src/components/forms/Select.tsx`): enquiry form and project filters. Phones keep the browser's picker. Test: `tools/select-test.cjs`.
+- Services panel in the header: a closing panel could open itself again after a scroll or a press outside; a click on the arrow shut what the pointer had just opened; it opened when the pointer only crossed the word. All fixed. Test: `tools/nav-test.cjs` (30 cases).
+- Footer: "Website by StraViTech", a followed link to https://www.stravitech.com, opening in a new tab.
+- Small labels (`--faint`) are darker, #676e75, to pass the 4.5:1 contrast rule; the three step numbers on Contact use `--brand-head`.
+- Quality & Safety, laptops: the tabs are drawn from the first paint (they used to fold after the script loaded and moved the page).
+- **Home film replaced (founder, same night):** his own film (bare land, survey, approved drawing, the substation built and lit, the MEEP logo; 25.5 s, loops). Files `public/video/film*.mp4` (wide 3.2 MB AV1 / 5.2 MB H.264; phone 960 px, 1.3 / 1.8 MB) and `film-still*`; the still is the film's first frame, so film and still match. Not rotated or trimmed. The first film's files (`hero*.mp4`, `still*`) stay in the folder, unused. Told him: the film carries an AI-generator mark bottom right, its own captions and logo card sit under the headline, and the still is bare land.
+

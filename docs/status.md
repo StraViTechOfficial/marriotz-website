@@ -2,11 +2,13 @@
 
 Replace this file's contents as work moves. Never append history.
 
-**Updated:** 24 December 2026, evening
-**Phase:** **marriotz.com serves `main` at `c1858f4`** (published 24 Dec 2026, night): the photo round and the logo opening are live, still closed to Google (`SITE_LIVE` not set). Founder is to look at it; if the client dislikes the photos, main goes back to branch `main-before-photos-2026-12-24`.
+**Updated:** 24 December 2026, night
+**Phase:** marriotz.com still serves `main` at `c1858f4`, closed to Google (`SITE_LIVE` not set). **The working folder is ahead of it and not committed:** the SEO, speed, dropdown, menu and footer round and the founder's new Home film (below). Waiting for his word to commit and publish, and to open the site to Google.
 **Pages:** Home, /about, /services + 4, /projects + 40, /gallery, /quality-safety, /clients, /contact, /privacy-policy. /oldhome is deleted. All hidden from Google until launch.
 
 ## THIS ROUND
+- **Night round, not committed (24 Dec):** all of it is listed in the last entry of `docs/decisions.md`; pictures and speed in `docs/seo.md`. In short: alt text everywhere (`src/lib/seo/alt.ts`), loading shimmer (`src/lib/shimmer.ts`), our own dropdown (`src/components/forms/Select.tsx`), Services panel fixes (`ui/HeaderBar.tsx`), "Website by StraViTech" in the footer, darker `--faint`, Quality & Safety no longer shifts, and the **new Home film** (`public/video/film*`, `home2/HeroVideo.tsx`). `tools/.desk-lock` was saved after it.
+- Lighthouse rig used that night was in a scratch folder (gone after a reboot): `npm i lighthouse`, Chrome at `~/.cache/ms-playwright/chromium-1248/chrome-linux64/chrome`, against a production build on 8097. Phone scores swing 15 to 20 points when this machine is busy: take three runs and compare against a control page.
 - **Photos (24 Dec, evening):** Irfan's stock photos applied, mixed with the client's own; rule and choices in the last entry of `docs/decisions.md`. Main before it: branch `main-before-photos-2026-12-24` (to go back: point main at it). Gallery: all 73 of the client's photos plus 15 stock cards; `tools/gallery-test.cjs` expects 87 cards. Judge that test on a production build: on the dev server its hover case times out when the machine is busy. Gallery frame pacing at 4x slower CPU: mean 25.4 ms on the live site against a limit of 25 (was one frame over before too); the `reduced motion` case of the gallery test is flaky. `tools/.desk-lock` was saved again after this round.
 - **Phones:** every page redesigned below 900 px; laptop unchanged except the footer's privacy link, the Quality safety photo and the two spellings. Rules: `docs/handoff/phone-brief.md`.
 - **Enquiry forms** send by SMTP: `src/app/actions/enquiry.ts`, `src/lib/mail.ts`, `src/components/forms/useEnquiry.tsx`. Tested with a dummy mailbox, not yet with Zoho. Settings: `.env.example`.
@@ -16,6 +18,7 @@ Replace this file's contents as work moves. Never append history.
 
 ## NEXT
 Read `research/domain-move.md` (internal: plan, records as found, the prompt for the browser extension).
+0. Founder says commit and publish the night round (and whether to set `SITE_LIVE=1` in the same deploy). After publishing: PageSpeed Insights on the public address, and `BASE=https://marriotz.com node tools/seo-check.cjs` (add `LIVE=1` once open).
 1. Founder looks at the photo round on marriotz.com and says keep or swap back. Irfan wanted the link before it went live: send it to him.
    On his word: set `SITE_LIVE=1` (Production) and deploy again. marriotz.com says noindex until then, so do not leave it long.
    Publish: push main, fresh clean clone of main in a scratch folder, `vercel link --project marriotz-website --scope krisha-project`, `vercel deploy --prod`. Never run `vercel` from this folder. The CLI is not on PATH: `~/.npm/_npx/67eb4586ca667318/node_modules/.bin/vercel` (signed in). Then test the public address with `BASE=`.
@@ -29,7 +32,7 @@ Read `research/domain-move.md` (internal: plan, records as found, the prompt for
 
 ## RULES THAT STILL HOLD
 - Use `import Link from "@/components/ui/Link"`, never next/link. Never `git clean -x`. Never push `full-site`. research/ and source/ stay git-ignored.
-- Before saying a change is done: `tools/phone.sh desk-lock.cjs check`, `phone.cjs`, `rail-test.cjs`, `gallery-test.cjs`, `swipe-test.cjs`, `leave-test.cjs` (leaves each page mid-scroll; also with 390x780), and `node tools/seo-check.cjs`.
+- Before saying a change is done: `tools/phone.sh desk-lock.cjs check`, `phone.cjs`, `rail-test.cjs`, `gallery-test.cjs`, `swipe-test.cjs`, `nav-test.cjs` (Services panel), `select-test.cjs` (dropdowns), `hero-test.cjs`, `leave-test.cjs` (leaves each page mid-scroll; also with 390x780), and `node tools/seo-check.cjs`.
 
 ## RIG
 - Headless shots: `LD_LIBRARY_PATH=/home/muqsit/.cache/pw-libs/x/usr/lib/x86_64-linux-gnu`, Playwright at `/home/muqsit/stravitech/offertag-full/offertag-website/web/node_modules/playwright`, exe `~/.cache/ms-playwright/chromium_headless_shell-1255/.../chrome-headless-shell`. Tools: `tools/look.sh`, `tools/scrollshot.cjs`, `tools/swipe-test.cjs` (Home build input test, 21 cases, PASS/FAIL; `SLOW=4` for a slowed CPU), `tools/frames-test.cjs` (frame pacing).

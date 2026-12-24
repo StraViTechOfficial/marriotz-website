@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import { photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { useEffect, useRef, useState } from "react";
 import type { Row } from "./list";
@@ -9,6 +10,9 @@ import s from "./ClientsPage.module.css";
 // opens beside the list; pointing at a row, or tabbing to it, picks that row until the next scroll. The page scrolls as
 // normal. Phones: each row carries its own small photo, and a long
 // sector shows four clients until asked for the rest. Without JavaScript: the list and the first photo.
+// "tata-communications" -> "Tata Communications": a row can carry two companies' logos, so each is named from its own file
+const logoName = (file: string) => file.replace(/(^|-)([a-z])/g, (_, gap: string, c: string) => (gap ? " " : "") + c.toUpperCase());
+
 export function ClientList({ groups, children }: { groups: { sector: string; rows: Row[] }[]; children: React.ReactNode }) {
   const rows = groups.flatMap((g) => g.rows);
   const [on, setOn] = useState(0);
@@ -65,8 +69,8 @@ export function ClientList({ groups, children }: { groups: { sector: string; row
                   <li key={r.name} data-more={k > 3 ? "" : undefined}>
                     <Link href={r.href} prefetch={false} data-row="" data-on={i === on ? "" : undefined} onFocus={() => setOn(i)}
                       onPointerMove={(e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) setOn(i); }}>
-                      <span className={s.thumb}><Image src={r.photo} alt="" width={72} height={72} /></span>
-                      {r.logos.length ? <span className={s.brand}>{r.logos.map((l) => <span key={l}><Image src={`/clients/${l}.webp`} alt="" fill sizes="120px" /></span>)}</span> : null}
+                      <span className={s.thumb}><Image src={r.photo} alt={photoAlt(r.name, r.photo)} width={72} height={72} /></span>
+                      {r.logos.length ? <span className={s.brand}>{r.logos.map((l) => <span key={l}><Image src={`/clients/${l}.webp`} alt={`${logoName(l)} logo`} fill sizes="120px" /></span>)}</span> : null}
                       <b>{r.name}</b>
                       <span className={s.job}>{r.work}</span>
                       <span className={s.rate}>{r.rating}</span>

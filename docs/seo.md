@@ -18,6 +18,17 @@ Checked with `node tools/seo-check.cjs` (52 pages; run it after any change to a 
 **Company type:** schema.org has one type for electrical contracting, `Electrician`, a kind of local business. The services,
 "HT/LT", "220 kV" and all-India area in the same data make the scale clear.
 
+## Pictures and speed (24 Dec 2026, night)
+- **Alt text:** every picture a visitor is meant to read has it. A project's photo is named by `src/lib/seo/alt.ts`: "site photograph" for the client's own,
+  "representative photo" for stock, so stock never claims a job. Logos say "<company> logo". Pictures that only repeat what is beside them, or sit in a hidden
+  layer (the hero film, the services disc), stay empty on purpose.
+- **While a photo loads** its box shows a grey ground with a moving band (`src/lib/shimmer.ts`, `placeholder={SHIMMER}`). Not for logos or thumbnails.
+- **A page's main photo** carries `priority fetchPriority="high"`: in Next 16 `priority` alone no longer asks for high priority.
+- **Measured** with Lighthouse on a production build (Google's PageSpeed API allows no more tests today): laptop 99 to 100 on all eleven pages tested;
+  phone 96 to 99, except About 83 and Projects 88, whose figure is the test's own estimate on a local server (the picture was painted at 0.18 s). Accessibility and
+  best practices 100 on all. Quality & Safety no longer shifts on load (was 0.21). Run PageSpeed on the public address after publishing and judge there.
+- Tried and dropped: styles inside the page (`inlineCss`). No gain in three runs each way, and the page tripled in size.
+
 ## Going live
 Until launch every page, photo and header says noindex. `robots.txt` blocks nothing on purpose: a crawler must open a page to see its noindex.
 

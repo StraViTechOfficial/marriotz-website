@@ -1,4 +1,6 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
+import { photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { SERVICE_PAGES, type ServicePageData } from "@/content/m/service-pages";
 import { CONTACT } from "@/content/m/company";
@@ -29,7 +31,7 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
             <Cta href="#contact">Get a quote</Cta>
           </div>
           <div className={`${s.headPhoto} ${s.notch}`}>
-            <Image src={p.photo.src} alt={p.photo.alt} fill preload sizes="(max-width: 599px) 100vw, (max-width: 860px) 50vw, 55vw" style={{ objectPosition: p.photo.pos }} />
+            <Image src={p.photo.src} alt={p.photo.alt} fill placeholder={SHIMMER} preload fetchPriority="high" sizes="(max-width: 599px) 100vw, (max-width: 860px) 50vw, 55vw" style={{ objectPosition: p.photo.pos }} />
           </div>
         </div>
       </section>
@@ -90,7 +92,7 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
           <Reveal as="div" className={s.cards}>
             {p.projects.map((x, i) => (
               <Link key={x.slug} href={`/projects/${x.slug}`} className={s.card} style={{ "--i": i } as React.CSSProperties}>
-                <span className={s.cardPhoto}><Image src={x.photo} alt="" fill sizes={i ? "(max-width: 860px) 45vw, 33vw" : "(max-width: 860px) 100vw, 33vw"} /></span>
+                <span className={s.cardPhoto}><Image src={x.photo} alt={photoAlt(x.title, x.photo)} fill placeholder={SHIMMER} sizes={i ? "(max-width: 860px) 45vw, 33vw" : "(max-width: 860px) 100vw, 33vw"} /></span>
                 <span className={s.badges}><b>{x.status}</b><b>{x.volt}</b></span>
                 <span className={s.cardText}><strong>{x.title}</strong><span>{x.text}</span><em>View project <Arrow /></em></span>
               </Link>
@@ -123,7 +125,7 @@ export function ServicePage({ page: p }: { page: ServicePageData }) {
           <div className={s.tiles}>
             {SERVICE_PAGES.filter((x) => x.slug !== p.slug).map((x) => (
               <Link key={x.slug} href={`/services/${x.slug}`} className={s.tile}>
-                <span className={s.tilePhoto}><Image src={x.photo.src} alt="" fill sizes="112px" style={{ objectPosition: x.photo.pos }} /></span>
+                <span className={s.tilePhoto}><Image src={x.photo.src} alt={x.photo.alt} fill sizes="112px" style={{ objectPosition: x.photo.pos }} /></span>
                 <b>{x.name}</b><Arrow />
               </Link>
             ))}

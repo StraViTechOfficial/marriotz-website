@@ -152,7 +152,7 @@ export function Flight({ open }: { open: (shot: number) => void }) {
                   "--w": f.w, "--r": f.r, "--n": FLIGHT.length - i, "--v": at.visibility, "--t": at.transform, "--o": at.opacity, "--s": at.shade,
                   ...(up && { "--uw": shape.w, "--ur": shape.r, "--un": PHONE.length - k, "--uv": up.visibility, "--ut": up.transform, "--uo": up.opacity, "--us": up.shade }),
                 } as React.CSSProperties}>
-                <Image src={SHOTS[f.shot].src} alt="" fill loading={i < 5 ? "eager" : "lazy"} fetchPriority={i < 5 ? "high" : "low"} sizes={`${UPRIGHT} ${k === 0 ? 60 : 45}vw, 34vw`} draggable={false} />
+                <Image src={SHOTS[f.shot].src} alt={SHOTS[f.shot].title} fill loading={i < 5 ? "eager" : "lazy"} fetchPriority={i < 5 ? "high" : "low"} sizes={`${UPRIGHT} ${k === 0 ? 60 : 45}vw, 34vw`} draggable={false} />
                 <i />
               </div>
             );

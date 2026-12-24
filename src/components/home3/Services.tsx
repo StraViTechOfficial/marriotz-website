@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SHIMMER } from "@/lib/shimmer";
 import Link from "@/components/ui/Link";
 import { SERVICES } from "@/content/m/services";
 import { projectsFor } from "@/content/m/projects";
@@ -51,7 +52,7 @@ export function Services() {
                 </div>
                 <figure className={s.side}>
                   <div className={s.photo}>
-                    <Image src={ph.src} alt="" fill sizes="(max-width: 860px) 100vw, 40vw" />
+                    <Image src={ph.src} alt={ph.caption} fill placeholder={SHIMMER} sizes="(max-width: 860px) 100vw, 40vw" />
                     {ph.caption ? <figcaption>{ph.caption}</figcaption> : null}
                   </div>
                   <Link href={`/projects?work=${sv.slug}#project-map`} className={s.related}>
