@@ -1,10 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 
+const opening = () => "opening" in document.documentElement.dataset; // set by home3/opening.ts while it plays
+
 type Connection = { saveData?: boolean; effectiveType?: string };
 
 // The film behind the hero. Fetched after the page has loaded; never with reduced motion, data saver or
-// a 2G/3G line; paused while off screen. The still picture under it stays when the video does not play.
+// a 2G/3G line; paused while off screen. While Home's opening plays it loads and waits on its first frame, then starts from there. The still picture under it stays when the video does not play.
 export function HeroVideo({ className }: { className?: string }) {
   const [file, setFile] = useState<"hero" | "hero-phone">();
   const [playing, setPlaying] = useState(false);
@@ -34,22 +36,24 @@ export function HeroVideo({ className }: { className?: string }) {
     const v = video.current;
     if (!v) return;
     let inView = false;
-    const run = () => (inView && !document.hidden ? void v.play().catch(() => {}) : v.pause());
+    const run = () => (inView && !document.hidden && !opening() ? void v.play().catch(() => {}) : v.pause());
     const seen = new IntersectionObserver((all) => { inView = all[all.length - 1].isIntersecting; run(); });
     seen.observe(v);
     // Phones stop the film when the visitor switches app; start it again when they come back
     document.addEventListener("visibilitychange", run);
     window.addEventListener("pageshow", run);
+    window.addEventListener("openingend", run);
     return () => {
       seen.disconnect();
       document.removeEventListener("visibilitychange", run);
       window.removeEventListener("pageshow", run);
+      window.removeEventListener("openingend", run);
     };
   }, [file]);
 
   if (!file) return null;
   return (
-    <video key={file} ref={video} className={className} muted loop playsInline autoPlay disablePictureInPicture tabIndex={-1}
+    <video key={file} ref={video} className={className} muted loop playsInline preload="auto" autoPlay={!opening()} disablePictureInPicture tabIndex={-1}
       style={{ opacity: playing ? 1 : 0 }} onPlaying={() => setPlaying(true)}>
       <source src={`/video/${file}-av1.mp4`} type='video/mp4; codecs="av01.0.08M.10"' />
       <source src={`/video/${file}.mp4`} type="video/mp4" />

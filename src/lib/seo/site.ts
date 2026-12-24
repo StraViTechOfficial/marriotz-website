@@ -48,7 +48,7 @@ export const OLD_ADDRESSES = [
   to("home", `(?:index|home)${HTML}`, "/"),
   to("about", `about${GAP}us${HTML}`, "/about"),
   to("team", `our${GAP}team${HTML}`, "/about#team-title"),
-  to("words", `testimonials?${HTML}`, "/clients#words-title"),
+  to("words", `testimonials?${HTML}`, "/clients#said-title"),
   to("same", "projects\\.html", "/projects"),
   to("same", "services\\.html", "/services"),
   to("same", "contact\\.html", "/contact"),

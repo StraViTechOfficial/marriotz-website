@@ -195,3 +195,9 @@ Changes he will notice: stretch is one screen (section 200svh); dwell 4 s (was 5
 - Built after research on 19 client pages (Ramp, Linear, BaseGrid and others): photo head with all logos; six major clients pass a heading that stays, each with voltage and capacity in large figures; all 33 named clients by sector, where rows light on scroll and the photo beside them changes; ten main contractors; two large and four smaller testimonials; contact.
 - No second dark block button near the footer's "Work with us" (he saw them as the same thing).
 - Client to send: names behind "45+ clients" (33 are named), original logo files, larger project photos.
+
+## 24 Dec 2026: Home's opening (founder)
+- Five ideas not based on the logo were set aside; he wants it based on the logo. Of three logo versions he chose his own: a line, the screen parts, the MEEP logo, then through its bolt into the page. **On black, not white.**
+- Only the opening is new: the page, film, text and buttons under it stay as they were, with no added movement.
+- The hero film loads during the opening but waits on its first frame, and starts as the opening ends or is skipped.
+- Plays on landing on Home, once per tab, about 2.3 s; any input ends it; none with reduced motion. All ideas and research: `research/entrance-library/` (internal).

@@ -2,25 +2,27 @@
 
 Replace this file's contents as work moves. Never append history.
 
-**Updated:** 24 December 2026, launch round
-**Phase:** launch round and the new Clients page committed, pushed and published to https://marriotz-website.vercel.app (hidden from Google). Next is launch day.
+**Updated:** 24 December 2026, evening
+**Phase:** Home's logo opening and the film timing are built, tested and committed locally, **not pushed or published**. The live preview https://marriotz-website.vercel.app is at `119aed1` (hidden from Google). Next: publish, then move marriotz.com to it.
 **Pages:** Home, /about, /services + 4, /projects + 40, /gallery, /quality-safety, /clients, /contact, /privacy-policy. /oldhome is deleted. All hidden from Google until launch.
 
 ## THIS ROUND
 - **Phones:** every page redesigned below 900 px; laptop unchanged except the footer's privacy link, the Quality safety photo and the two spellings. Rules: `docs/handoff/phone-brief.md`.
 - **Enquiry forms** send by SMTP: `src/app/actions/enquiry.ts`, `src/lib/mail.ts`, `src/components/forms/useEnquiry.tsx`. Tested with a dummy mailbox, not yet with Zoho. Settings: `.env.example`.
+- **Home's opening:** `src/components/home3/opening.ts`, run by `ui/HeadScript.tsx`. See it again with `/?opening`. Test: `OPENING=1 tools/phone.sh opening-test.cjs`; other tests treat it as seen (`tools/kit.cjs`). The hero film waits for it (`home2/HeroVideo.tsx`). The other ideas: `research/entrance-library/README.md`.
 - **SEO:** `docs/seo.md`. Launch switch `SITE_LIVE=1`, read at build time.
 - Founder's launch answers: last entry of `docs/decisions.md`.
 
-
-
 ## NEXT
-1. Founder tries it on a real phone. Never tested on one yet, nor on iPhone Safari.
-2. To publish again: commit, push, then `vercel deploy --prod` from a clean clone of main linked to the Vercel project `marriotz-website`. Never run `vercel` from this folder.
-3. Launch day: hosting plan, SMTP settings, domain (keep the Zoho mail records), one real test enquiry, then `SITE_LIVE=1` and Search Console.
+Read `research/domain-move.md` (internal: plan, records as found, the prompt for the browser extension).
+1. He was asked: "push and publish this version, then add marriotz.com and www to the Vercel project?" No answer yet. On his yes, do both.
+   Publish: push main, fresh clean clone of main in a scratch folder, `vercel link --project marriotz-website --scope krisha-project`, `vercel deploy --prod`. Never run `vercel` from this folder. The CLI is not on PATH: `~/.npm/_npx/67eb4586ca667318/node_modules/.bin/vercel` (signed in). Then test the public address with `BASE=`.
+2. Put Vercel's two DNS values into the prompt, give it to him, then check the domain, https, www, old links and email records.
+3. On his word: `SITE_LIVE=1`, deploy again, Search Console (`docs/seo.md`).
+4. He tries the site on a real phone. Never tested on one, nor on iPhone Safari.
 
 ## WAITING
-- Founder: Zoho app password (goes into the hosting settings), hosting account, domain login, repo to private.
+- Founder: yes to push, publish and add the domain; Vercel Pro (the account is on Hobby, non-commercial only); Zoho app password (he types it into Vercel himself; the enquiry form cannot send until then); GitHub repo to private (it is public, notes included; offered, no answer); the hero film cuts to a man with his face in his hands soon after the opening (told; he wants the film kept as it is for now).
 - Client: the names behind "45+ clients" (33 are named), original logo files; approve the privacy policy; real photos per project (about 20 repeats between projects), a crew photo in full PPE, larger originals; YM Motors, Chennai or Bhosari; opening hours; the Google listing.
 
 ## RULES THAT STILL HOLD
@@ -30,4 +32,5 @@ Replace this file's contents as work moves. Never append history.
 ## RIG
 - Headless shots: `LD_LIBRARY_PATH=/home/muqsit/.cache/pw-libs/x/usr/lib/x86_64-linux-gnu`, Playwright at `/home/muqsit/stravitech/offertag-full/offertag-website/web/node_modules/playwright`, exe `~/.cache/ms-playwright/chromium_headless_shell-1255/.../chrome-headless-shell`. Tools: `tools/look.sh`, `tools/scrollshot.cjs`, `tools/swipe-test.cjs` (Home build input test, 21 cases, PASS/FAIL; `SLOW=4` for a slowed CPU), `tools/frames-test.cjs` (frame pacing).
 - Code map: Home `src/components/home3/`; About `about3/`; Projects `projects3/` + explorer in `home3/ProjectExplorer.tsx` (views prop, ?view=map) and `home3/Reach.tsx` (`Explorer`); project pages `project/`; Q&S `quality3/` + `content/m/quality-page.ts`; Clients `clients5/` + `content/m/clients-list.ts`; Contact `contact3/`; footer `ui/SiteFooter.*`.
+- Production test: copy the files to a scratch folder, `cp -al node_modules`, `next build`, `next start -p 8097`. Judge speed there, not on the dev server (8090). Known: `gallery-test` frame pacing at 4x slower CPU fails by one frame.
 - Ports: 8774 and 8775 belong to STITCH mock-ups; leave them.

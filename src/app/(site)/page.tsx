@@ -1,3 +1,5 @@
+import { HeadScript } from "@/components/ui/HeadScript";
+import { OPENING } from "@/components/home3/opening";
 import { Hero } from "@/components/home3/Hero";
 import { Logos } from "@/components/home3/Logos";
 import { About } from "@/components/home3/About";
@@ -21,6 +23,7 @@ export default function Home() {
   return (
     <>
       <JsonLd graph={pageGraph("/", HOME_FAQ)} />
+      <HeadScript html={OPENING} />
       <Hero />
       <Logos />
       <About />
