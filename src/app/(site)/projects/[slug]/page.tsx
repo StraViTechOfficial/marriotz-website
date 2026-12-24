@@ -11,7 +11,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = projectBySlug((await params).slug);
   if (!p) return {};
-  return { title: `${p.title} | Marriotz Electromech & Engineering Projects`, description: p.summary };
+  return { title: p.title, description: p.meta ?? p.summary };
 }
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {

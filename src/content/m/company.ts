@@ -5,15 +5,15 @@ export const COMPANY = {
   name: "Marriotz Electromech & Engineering Projects",
   short: "Marriotz",
   abbr: "MEEP",
-  tagline: "Turnkey Electrical Contractor", // as marriotz.com: "leading Turnkey Electrical Contractors"
-  scope: "ELV to EHV, up to 220 kV", // marriotz.com: "ELV to EHV systems", "EHV lines up to 220 KV"
+  tagline: "Government Licensed Turnkey Electrical Contractors & Suppliers", // as marriotz.com: "leading Turnkey Electrical Contractors"
+  scope: "EHV to ELV, up to 220 kV", // marriotz.com: "ELV to EHV systems", "EHV lines up to 220 KV"
   city: "Pune",
   state: "Maharashtra",
   founder: "Mr. Md. Mustafa", // Founder & Managing Director
   founderRole: "Founder & Managing Director",
   gstin: "GSTIN to be confirmed", // SEED
   summary:
-    "Marriotz Electromech & Engineering Projects is engaged in design, consultancy, supply, installation, testing and commissioning of a wide range of electrical systems, from ELV to EHV, substations and transmission lines. The firm has in-house capability for all operations.",
+    "Marriotz Electromech & Engineering Projects is engaged in design, consultancy, supply, installation, testing and commissioning of a wide range of electrical systems, from EHV to ELV, substations and transmission lines. The firm has in-house capability for all operations.",
 };
 
 export const CONTACT = {

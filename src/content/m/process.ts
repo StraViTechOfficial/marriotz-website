@@ -12,21 +12,21 @@ export const STAGES: Stage[] = [
     n: "01",
     name: "Load study and feasibility",
     summary: "We fix the load, the supply voltage and the point of supply before any design starts.",
-    work: ["Site survey and audit of the existing installation", "Maximum demand and contract demand", "Choice of supply voltage", "Route and right-of-way survey"],
+    work: ["Site survey", "Maximum demand and contract demand", "Choice of supply voltage", "Route and right-of-way survey"],
     receives: "Load schedule and preliminary SLD",
   },
   {
     n: "02",
     name: "Design and engineering",
     summary: "Detailed electrical design, prepared for the utility and the Electrical Inspector.",
-    work: ["SLD, GA and layout drawings", "Cable and equipment sizing, fault level and voltage drop", "Earthing and lightning protection design", "Protection coordination and BOQ"],
-    receives: "Approved SLD, drawings and BOQ",
+    work: ["SLD, GA and layout drawings", "Cable sizing and equipment rating, fault level and voltage drop", "Earthing and lightning protection design", "Coordination and BOM preparation"],
+    receives: "Approved SLD, drawings and BOM",
   },
   {
     n: "03",
     name: "Approvals and liaisoning",
-    summary: "Applications, sanctions and drawing approvals with MSEDCL, MSETCL, MIDC and PWD.",
-    work: ["New connection, load sanction or load enhancement", "MSETCL connectivity and bay approval for EHV work", "CEIG / Electrical Inspector drawing approval", "MIDC, PWD and road-crossing permissions"],
+    summary: "Applications, sanctions and plan approvals with MSEDCL, MSETCL, MIDC and PWD.",
+    work: ["Load sanction and plan approval for new electricity connectivity", "MSETCL/MSEDCL connectivity and bay approval for EHV work", "CEIG / Electrical Inspector plan approval and charging permission", "MIDC, PWD and Gram-Panchayat permissions"],
     receives: "Load sanction and approved drawings",
   },
   {
@@ -40,7 +40,7 @@ export const STAGES: Stage[] = [
     n: "05",
     name: "Installation and erection",
     summary: "Site work to the approved drawings, with the utility supervising its part.",
-    work: ["Foundations, earth mat and earth pits", "Tower erection and stringing, or HT cable laying and jointing", "Transformer, HT/LT panel, RMU and bus duct erection", "Cabling and terminations"],
+    work: ["Foundations, earth mat and design of earth pits", "Tower erection and stringing, or HT cable laying and jointing", "Transformer, HT/LT panel, RMU and bus duct erection", "Cabling and terminations"],
     receives: "Installation complete to approved drawings",
   },
   {
@@ -58,10 +58,10 @@ export const STAGES: Stage[] = [
 // is STITCH's wording. The client-confirmation items above still apply.
 export type HomeStage = { name: string; points: string[]; receives: string };
 export const HOME_STAGES: HomeStage[] = [
-  { name: "Load study and feasibility", points: ["Site survey and audit of the existing installation", "Maximum demand and contract demand", "Choice of supply voltage", "Route and right-of-way survey"], receives: "Load schedule and preliminary SLD" },
-  { name: "Design and engineering", points: ["SLD, GA and layout drawings", "Cable and equipment sizing", "Earthing and lightning protection", "Protection coordination and BOQ"], receives: "Approved SLD, drawings and BOQ" },
-  { name: "Approvals and liaisoning", points: ["New connection, load sanction or enhancement", "MSETCL connectivity and bay approval", "CEIG / Electrical Inspector drawing approval", "MIDC, PWD and road-crossing permissions"], receives: "Load sanction and approved drawings" },
+  { name: "Load study and feasibility", points: ["Site survey", "Maximum demand and contract demand", "Choice of supply voltage", "Route and right-of-way survey"], receives: "Load schedule and preliminary SLD" },
+  { name: "Design and engineering", points: ["SLD, GA and layout drawings", "Cable sizing and equipment rating", "Earthing and lightning protection", "Coordination and BOM preparation"], receives: "Approved SLD, drawings and BOM" },
+  { name: "Approvals and liaisoning", points: ["Load sanction and plan approval for new electricity connectivity", "MSETCL/MSEDCL connectivity and bay approval", "CEIG / Electrical Inspector plan approval and charging permission", "MIDC, PWD and Gram-Panchayat permissions"], receives: "Load sanction and approved drawings" },
   { name: "Procurement and inspection", points: ["Vendor drawing approval", "Approved makes only", "Inspection with test certificates", "Delivery to site"], receives: "Inspected equipment with test certificates" },
-  { name: "Installation and erection", points: ["Foundations, earth mat and earth pits", "Tower stringing or HT cable laying", "Transformer, panels, RMU and bus duct", "Cabling and terminations"], receives: "Installation complete to approved drawings" },
+  { name: "Installation and erection", points: ["Foundations, earth mat and design of earth pits", "Tower stringing or HT cable laying", "Transformer, panels, RMU and bus duct", "Cabling and terminations"], receives: "Installation complete to approved drawings" },
   { name: "Testing, commissioning and charging", points: ["IR, ratio, BDV, relay and earth tests", "Electrical Inspector’s inspection", "Utility metering and charging", "Handover to your team"], receives: "Charging permission, test reports and as-built drawings" },
 ];

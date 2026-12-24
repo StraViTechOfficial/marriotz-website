@@ -19,7 +19,7 @@ export function Projects() {
         <div className={s.head}>
           <div>
             <h2 id="projects-title" className={sh.h2}>Executed across Maharashtra</h2>
-            <p className={s.lead}>From 132 kV and 33/11 kV substations and tower lines to MSEDCL network works, transformer centres and building wiring. 46+ projects over 15+ years.</p>
+            <p className={s.lead}>From 132 kV and 33/11 kV substations and tower lines to MSEDCL network works, transformer centres and building wiring. 46+ projects over 7+ years.</p>
           </div>
           <div className={s.controls}>
             <div className={s.progress} aria-hidden="true">

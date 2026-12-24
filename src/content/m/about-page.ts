@@ -3,11 +3,11 @@
 // docs/seeded/about-quality-clients.md.
 
 export const HEAD = {
-  lines: ["Electrical engineering", "and contracting, ELV to EHV"], // SEED, from marriotz.com "ELV to EHV systems"
+  lines: ["Electrical engineering", "and contracting company"], // SEED
   // marriotz.com About: "complete electrical and MEP solutions across India, covering ELV to EHV systems"
-  lead: "Marriotz Electromech & Engineering Projects is a turnkey electrical engineering and contracting company, headquartered in Pune. We design, supply, install, test and commission electrical systems for industry, utilities and infrastructure across India.",
+  lead: "Marriotz Electromech & Engineering Projects is an electrical company based in Pune. We design, supply, install, test and commission HT and LT systems, panels, and substations and lines up to 220 kV, for industry, utilities and buildings across India.",
   figures: [
-    { v: "15+", k: "Years of experience" },
+    { v: "7+", k: "Years of experience" },
     { v: "46+", k: "Projects completed" },
     { v: "45+", k: "Clients served" },
     { v: "60+", k: "Team members" },
@@ -23,20 +23,22 @@ export const HEAD = {
   ],
 };
 
-// Our company: marriotz.com Home "Who we are" and About, lightly tidied.
+// Our company: SEED wording (SEO, 23 Dec), facts from marriotz.com Home "Who we are" and About.
 export const COMPANY = {
-  title: "Our company",
+  title: "A government licensed electrical contractor",
   paras: [
-    "Marriotz Electromech & Engineering Projects (MEEP) is engaged in design, consultancy, supply, installation, testing and commissioning of a wide range of electrical systems, from ELV to EHV: substations, transmission lines and power systems for reliable, seamless power distribution.",
-    "The company has steadily grown to become a trusted name in the industry, with in-house capability for every operation and a professional, client-focused approach: dependable service and quality equipment, matched to each project's requirements.",
+    "Marriotz Electromech & Engineering Projects (MEEP) is a government licensed turnkey electrical contractor and supplier. We handle the whole electrical job: design and consultancy, MSEDCL liaisoning and approvals, supply, installation, testing and commissioning, and maintenance after handover. The work runs from EHV to ELV: transmission lines and substations, HT panels, and building wiring and ELV systems.",
+    "Our own engineers, supervisors, fitters and electricians carry out each stage, so one team stays responsible from liaisoning to handover. Over 7+ years we have completed 46+ projects across Maharashtra, for factories, IT parks, housing, hotels and MSEDCL.",
   ],
-  // Founding year left out until the client confirms it (IndiaMART says 2019; the site says 15+ years)
+  // Founding year left out until the client confirms it (IndiaMART says 2019; the site says 15+ years; founder ruled 7+ years on 23 Dec 2026)
   glance: [
     ["Company", "Marriotz Electromech & Engineering Projects (MEEP)"],
     ["Headquarters", "Metro 9 Business Centre, Rahatni, Pune"],
-    ["Scope", "ELV to EHV: substations, transmission lines up to 220 kV, HT and LT systems, solar"],
+    ["Scope", "EHV to ELV: HT and LT systems, panels, substations and lines up to 220 kV, rooftop solar"],
     ["Clients", "Industry, utilities, IT and data centres, housing, hotels and commercial buildings"],
-    ["Approvals", "Liaison with MSEDCL, MSETCL, MIDC and PWD"],
+    ["Approvals", "Liaisoning with MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG)"],
+    ["Maintenance", "Transformer maintenance, oil filtration and thermography testing"],
+    ["Where we work", "Sites across India; completed projects across Maharashtra"],
     ["Team", "60+ engineers, supervisors, fitters and electricians"],
   ] as [string, string][],
 };
@@ -61,8 +63,8 @@ export const PURPOSE: Statement[] = [
     text: "To deliver superior solutions that enhance performance, ensure efficiency, and maximize operational capacity.", // marriotz.com
     more: "We specialize in executing turnkey electrification projects, built on a foundation of sincerity, technical expertise, and dedication." }, // marriotz.com
   { tab: "Vision", sub: "Where we are going", photo: "/photos/switchyard.jpg", alt: "A switchyard under a clear sky",
-    text: "To be the electrical contractor industry, utilities and builders call first: for safe work, clean approvals and power switched on when promised.", // SEED (about.ts)
-    more: "Growing from Pune across Maharashtra, one well-built project at a time." }, // SEED
+    text: "To be the electrical contractor that industry, utilities and builders call first: for safe work, clean approvals and power switched on when promised.", // SEED (about.ts)
+    more: "Growing from Pune across India, one well-built project at a time." }, // SEED
   { tab: "Commitment", sub: "What we promise", photo: "/photos/whitehills-transformer.jpg", alt: "A transformer being set on its plinth",
     text: "We are committed to engineering excellence and delivering results that speak for themselves.", // marriotz.com
     more: "Our commitment to excellence ensures optimal performance, efficiency, and long-term value for every client." }, // marriotz.com
@@ -74,7 +76,7 @@ export const VALUES = [
   { title: "Sincerity", photo: "/photos/cable-trench.jpg", alt: "HT cables laid in a trench",
     text: "Straight answers on scope, cost and time, and the work done the way it was agreed." },
   { title: "Technical expertise", photo: "/photos/breaker-board.jpg", alt: "Breakers wired and labelled in a distribution board",
-    text: "Design, estimation and supervision done in-house, from LT boards to EHV lines." },
+    text: "Design, estimation and supervision done in-house, from LT panels to EHV lines." },
   { title: "Dedication", photo: "/photos/iljin-gate.jpg", alt: "A new substation gate garlanded on the day of charging",
     text: "A hard-working, experienced team that sees each job through to charging." },
   { title: "Client focus", photo: "/photos/cable-tray.jpg", alt: "Cable trays installed in an office building",

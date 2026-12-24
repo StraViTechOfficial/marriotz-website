@@ -95,7 +95,7 @@ export function ProjectExplorer({ rows, pins, works, size, views = ["map"], chil
   };
   const active = pick.district || pick.sector || pick.status || pick.work;
   const workLabel = works.find((w) => w.slug === pick.work)?.label;
-  const districtLabel = pick.district === NONE ? "Location not stated" : pick.district;
+  const districtLabel = pick.district === NONE ? "Maharashtra, town not listed" : pick.district;
 
   return (
     <div className={s.explorer} data-ready={ready || undefined}>
@@ -117,7 +117,7 @@ export function ProjectExplorer({ rows, pins, works, size, views = ["map"], chil
             <select value={pick.district} onChange={(e) => setPick((p) => ({ ...p, district: e.target.value }))}>
               <option value="">All districts</option>
               {pins.map((p) => <option key={p.name} value={p.name} disabled={!byDistrict[p.name]}>{p.name} ({byDistrict[p.name] ?? 0})</option>)}
-              <option value={NONE} disabled={!unpinned}>Location not stated ({unpinned})</option>
+              <option value={NONE} disabled={!unpinned}>Maharashtra, town not listed ({unpinned})</option>
             </select>
           </label>
           <div className={s.right}>

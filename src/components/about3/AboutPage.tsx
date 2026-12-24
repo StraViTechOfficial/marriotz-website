@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "@/components/ui/Link";
 import { HEAD, COMPANY, LEADERSHIP, PURPOSE, VALUES, TEAM_GROUPS } from "@/content/m/about-page";
 import { TEAM } from "@/content/m/team";
-import { PROJECTS } from "@/content/m/projects";
 import { Contact } from "@/components/home3/Contact";
 import { AboutMotion } from "./AboutMotion";
 import { Cta } from "@/components/home3/kit";
@@ -144,8 +143,8 @@ export function AboutPage() {
       <section className={s.team} aria-labelledby="team-title" data-tabs>
         <div className="wrap">
           <div className={s.sectionHead}>
-            <h2 id="team-title" className={s.h2} data-rise>The people who run the work</h2>
-            <p className={s.sub} data-rise>The engineers, supervisors and fitters who carry out the work: {TEAM_GROUPS.reduce((n, g) => n + g.people.length, 0)} named here, and more than 40 field engineers, fitters and electricians on site.</p>
+            <h2 id="team-title" className={s.h2} data-rise>Our electrical engineers, supervisors and electricians</h2>
+            <p className={s.sub} data-rise>Meet {TEAM_GROUPS.reduce((n, g) => n + g.people.length, 0)} of the people behind the work. More than 40 field engineers, fitters and electricians work with them on site.</p>
           </div>
           <div className={s.teamTabs} role="tablist" aria-label="Team" data-rise>
             {TEAM_GROUPS.map((g, i) => (
@@ -185,7 +184,7 @@ export function AboutPage() {
           </Link>
           <Link href="/projects?view=map#project-map" className={s.tile} data-rise>
             <span className={s.tilePhoto}><Image src="/photos/rastapeth-dtc.jpg" alt="" fill sizes="160px" /></span>
-            <span className={s.tileText}><b>See the work</b><span>{PROJECTS.length} projects on the map, by district and kind of work</span></span>
+            <span className={s.tileText}><b>Our electrical projects</b><span>See them on the map, by district and kind of work</span></span>
             <span className={s.tileGo} aria-hidden="true">→</span>
           </Link>
         </div>

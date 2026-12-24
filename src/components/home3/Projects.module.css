@@ -23,7 +23,8 @@
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: calc((min(100vw, var(--wrap) + 2 * var(--pad-x)) - 2 * var(--pad-x) - 2 * var(--gap)) / 3);
   --gap: clamp(1rem, 1.6vw, 1.5rem); gap: var(--gap); list-style: none;
   padding: 0.25rem var(--inset) 0.5rem; scroll-padding-inline: var(--inset);
-  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  overflow-x: auto; overflow-y: hidden; /* sideways only: with overflow-y left at auto the rail could also scroll 32 px up and down, and swallowed the wheel so the page stood still */
+  overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .rail::-webkit-scrollbar { display: none; }
 .item { scroll-snap-align: start; display: flex; }
 

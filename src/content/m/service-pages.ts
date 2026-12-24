@@ -34,7 +34,7 @@ export const SERVICE_PAGES: ServicePageData[] = [
     stops: [
       {
         name: "Design",
-        text: "Load study, drawings and BOQ"
+        text: "Load study, drawings and BOM"
       },
       {
         name: "Approvals",
@@ -622,11 +622,11 @@ export const SERVICE_PAGES: ServicePageData[] = [
   {
     slug: "approvals-and-liaisoning",
     name: "Approvals & Testing",
-    h1: "Liaisoning, Approvals, Testing & Maintenance",
+    h1: "Liaisoning, Approvals & Testing",
     seoTitle: "MSEDCL Liaisoning, CEIG Approval & Testing",
-    seoDescription: "MSEDCL liaisoning across Maharashtra: new connections, load sanction, name and tariff changes, CEIG approval, electrical inspection, testing and maintenance.",
+    seoDescription: "MSEDCL liaisoning across Maharashtra: new connections, load sanction, name and tariff changes, CEIG approval, electrical inspection and testing.",
     short: "From load application to switch-on.",
-    sub: "New MSEDCL connections, load sanction, CEIG approval, testing, inspection and permission to switch on, then maintenance.",
+    sub: "New MSEDCL connections, load sanction, CEIG approval, testing, inspection and permission to switch on.",
     photo: {
       src: "/services/approvals.webp",
       pos: "45% 40%",

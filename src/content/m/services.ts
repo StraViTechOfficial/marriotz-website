@@ -36,7 +36,7 @@ export const SERVICES: Service[] = [
     sectors: ["Factories & industrial parks", "Commercial complexes", "Residential colonies", "Hotels & showrooms"],
     banner: "/projects/Sliderbanner-2.jpg",
     photo: "/projects/services-5-15.jpg",
-    facts: [{ k: "Systems", v: "HT and LT" }, { k: "Scope", v: "Design to handover" }, { k: "Sites", v: "Industry, commercial, residential" }],
+    facts: [{ k: "Systems", v: "HT and LT" }, { k: "Scope", v: "Liaisoning to handover" }, { k: "Sites", v: "Industry, commercial, residential" }],
   },
   {
     slug: "ehv-substations-and-lines",
@@ -85,7 +85,7 @@ export const SERVICES: Service[] = [
   {
     slug: "approvals-and-liaisoning",
     n: "04",
-    title: "Liaisoning, Approvals, Testing & Maintenance",
+    title: "Liaisoning, Approvals & Testing",
     icon: "check",
     short:
       "Load sanction, plan approval, electrical inspection and charging permission with MSEDCL, MSETCL, MIDC and PWD, then testing and commissioning.",

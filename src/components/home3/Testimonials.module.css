@@ -50,7 +50,7 @@
   .centre { position: static; height: auto; display: block; margin-bottom: 2rem; }
   .centreIn { max-width: none; justify-items: start; text-align: left; }
   .cols { display: grid; grid-auto-flow: column; grid-auto-columns: min(84vw, 26rem); gap: 1rem; padding: 0 var(--pad-x) 0.25rem;
-    margin-inline: calc(-1 * var(--pad-x)); scroll-padding-inline: var(--pad-x); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+    margin-inline: calc(-1 * var(--pad-x)); scroll-padding-inline: var(--pad-x); overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .cols::-webkit-scrollbar { display: none; }
   .col { display: contents; }
   .card { order: var(--o); scroll-snap-align: start; }

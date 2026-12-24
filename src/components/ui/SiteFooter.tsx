@@ -14,7 +14,7 @@ export function SiteFooter() {
     <footer className={s.footer}>
       <div className={`wrap ${s.top}`}>
         <div className={s.about}>
-          <p>Turnkey electrical work from ELV to EHV, for industry, utilities and buildings across India.</p>
+          <p>Government licensed turnkey electrical contractors and suppliers. All electrification from EHV to ELV, from liaisoning to handover, across India.</p>
           <Cta href="/contact" tone="dark">Work with us</Cta>
         </div>
         <nav className={s.col} aria-label="Footer">

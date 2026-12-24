@@ -1,0 +1,65 @@
+/* /contact. Square, notched, condensed headings: the Home and About manner. */
+.top { background: var(--paper) var(--grain); padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vw, 3rem)) clamp(3rem, 6vw, 5rem); border-bottom: 1px solid var(--line); }
+.topGrid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.title { font-size: clamp(3.2rem, min(7vw, 15svh), 6.5rem) !important; font-stretch: var(--display-stretch); font-weight: 600 !important; line-height: 0.95 !important; letter-spacing: -0.01em !important; }
+.lead { margin-top: 1.4rem; max-width: 30rem; font-size: clamp(1rem, 1.2vw, 1.12rem); line-height: 1.6; color: var(--muted); }
+
+.ways { display: grid; margin: clamp(1.75rem, 4vw, 2.75rem) 0 0; border-top: 1px solid var(--ink); }
+.ways div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--paper-line); }
+.ways dt { padding-top: 0.3rem; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.ways dd { display: grid; gap: 0.15rem; margin: 0; }
+.ways a { font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 600; color: var(--text); text-decoration: none; overflow-wrap: anywhere; transition: color 0.2s; }
+.ways a:hover { color: var(--brand-ink); }
+.ways a:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+/* The form card: white, square, one notched corner */
+.card { background: var(--white); padding: clamp(1.5rem, 3vw, 2.5rem); box-shadow: 0 18px 40px -28px rgb(23 26 28 / 0.4);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }
+.formTitle { grid-column: 1 / -1; font-size: clamp(1.6rem, 2.3vw, 2.2rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1; }
+.form { display: grid; grid-template-columns: 1fr 1fr; gap: 1.35rem 1.5rem; }
+.form label { display: grid; gap: 0.4rem; min-width: 0; }
+.form label span { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+.form input, .form textarea, .form select { width: 100%; padding: 0.55rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent;
+  color: var(--text); font: inherit; font-size: 1rem; resize: vertical; transition: border-color 0.2s; }
+.form select { appearance: none; padding-right: 1.5rem; cursor: pointer;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23171a1c' stroke-width='1.4'/%3E%3C/svg%3E") no-repeat right 0.2rem center / 0.65rem; }
+.form input::placeholder { color: var(--faint); }
+.form input:focus, .form textarea:focus, .form select:focus { outline: none; border-color: var(--brand); box-shadow: 0 1px 0 var(--brand); }
+.wide { grid-column: 1 / -1; }
+.send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.4rem; }
+.send button { display: inline-flex; align-items: center; gap: 0.8rem; min-height: 3.1rem; padding: 0 1.4rem; border: 0; background: var(--brand); color: var(--ink);
+  font: inherit; font-size: 0.8rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.send button svg { width: 1rem; transition: transform 0.25s; }
+.send button:hover svg { transform: translateX(4px); }
+.send button:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.send p { font-size: 0.85rem; color: var(--muted); }
+.send p a { color: var(--text); font-weight: 600; overflow-wrap: anywhere; }
+.note { grid-column: 1 / -1; font-size: 0.85rem; color: var(--muted); }
+.note:empty { display: none; }
+
+/* After you send */
+.next { background: var(--white); padding-block: clamp(3rem, min(7vw, 11svh), 5rem); }
+.h3 { font-size: clamp(1.6rem, 2.4vw, 2.3rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1; }
+.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(1.25rem, 3vw, 2rem); list-style: none; border-top: 1px solid var(--ink); }
+.steps li { display: grid; gap: 0.35rem; align-content: start; padding: 1.25rem clamp(1rem, 2.5vw, 2rem) 0 0; }
+.steps li + li { padding-left: clamp(1rem, 2.5vw, 2rem); border-left: 1px solid var(--line); }
+.steps span { font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
+.steps b { margin-top: 0.4rem; font-size: 1.1rem; font-weight: 650; }
+.steps p { font-size: 0.94rem; line-height: 1.55; color: var(--muted); }
+
+/* Office and map */
+.office { padding-block: clamp(3.5rem, min(9vw, 13svh), 7rem); }
+.officeGrid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: stretch; }
+.address { display: grid; gap: 0.2rem; margin-top: 1.4rem; font-style: normal; font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.5; color: var(--white); }
+.dir { margin-top: 1.75rem; }
+.map { position: relative; margin: 0; min-height: clamp(18rem, 55svh, 26rem); background: #1d2124;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--notch)), calc(100% - var(--notch)) 100%, 0 100%); }
+.map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+@media (max-width: 900px) {
+  .topGrid, .officeGrid { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: minmax(0, 1fr); }
+  .steps li, .steps li + li { padding: 1.1rem 0; border-left: 0; }
+  .steps li + li { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) { .form { grid-template-columns: minmax(0, 1fr); } }

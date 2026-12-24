@@ -10,9 +10,9 @@ import { Faq } from "@/components/home3/Faq";
 import { Contact } from "@/components/home3/Contact";
 
 export const metadata: Metadata = {
-  title: { absolute: "HT/LT Electrical Contractor in Pune, All India | Marriotz" },
+  title: { absolute: "Marriotz | HT/LT Electrical Contractor in Pune, All India" },
   description:
-    "Licensed electrical contractor in Pune for HT/LT work, substations up to 220 kV, panels, MSEDCL liaisoning and maintenance. Serving sites across India.",
+    "Government licensed turnkey electrical contractor and supplier in Pune: HT/LT work, substations up to 220 kV, panels and MSEDCL liaisoning. Sites across India.",
 };
 
 /*

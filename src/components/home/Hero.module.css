@@ -1,0 +1,20 @@
+/* After BaseGrid: headline, one line and buttons in one block on the left, centred in height, over a moving picture. */
+.hero { position: relative; isolation: isolate; display: grid; align-items: center; min-height: calc(100svh - var(--header)); padding: clamp(2rem, 8svh, 5rem) var(--gutter); overflow: hidden; background: var(--ink); color: var(--white); }
+.film { position: absolute; inset: 0; z-index: -1; }
+.film img, .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film video { opacity: 0; }
+.film video[data-playing] { opacity: 1; }
+/* Shade behind the text only: the right side of the picture stays clear */
+.film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(15 18 20 / 0.86), rgb(15 18 20 / 0.74) 38%, rgb(15 18 20 / 0.12) 78%); }
+
+
+.text h1 { max-width: 9.2em; font-size: var(--size-hero); font-weight: 650; font-stretch: 75%; line-height: 1.08; letter-spacing: 0; text-wrap: balance; }
+.text p { max-width: 35rem; text-wrap: balance; margin-top: 1.25rem; font-size: var(--size-lead); line-height: 1.55; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.875rem; margin-top: 2rem; }
+
+@media (max-width: 720px) {
+  .film::after { background: rgb(15 18 20 / 0.66); }
+}
+@media (max-width: 420px) {
+  .actions a { flex: 1 1 auto; padding-inline: 1rem; }
+}

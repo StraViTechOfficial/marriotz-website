@@ -6,7 +6,7 @@ import { Dial } from "@/components/services/pages/Dial";
 export const metadata: Metadata = {
   title: "Electrical Services: Substations, Panels, MSEDCL",
   description:
-    "Electrical services across India: HT/LT systems, substations and lines up to 220 kV, LT, PCC, MCC and APFC panels, MSEDCL liaisoning, testing and maintenance.",
+    "Electrical services across India: HT/LT systems, substations and lines up to 220 kV, LT, PCC, MCC and APFC panels, MSEDCL liaisoning, approvals and testing.",
 };
 
 const ENTRIES = SERVICE_PAGES.map(({ slug, name, short, photo, items }) => ({ slug, name, short, photo, items: items.map(({ id, title }) => ({ id, title })) }));
@@ -14,7 +14,7 @@ const ENTRIES = SERVICE_PAGES.map(({ slug, name, short, photo, items }) => ({ sl
 export default function ServicesPage() {
   return (
     <>
-      <h1 className="visually-hidden">Electrical services: substations, HT/LT panels, MSEDCL approvals and maintenance</h1>
+      <h1 className="visually-hidden">Electrical services: substations, HT/LT panels, MSEDCL liaisoning, approvals and testing</h1>
       <Dial entries={ENTRIES} />
       <Contact />
     </>

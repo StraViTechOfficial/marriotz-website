@@ -24,8 +24,8 @@ export function Hero() {
       </div>
       <div className={`wrap ${s.inner}`}>
         <div className={s.copy}>
-          <h1 id="hero-title" className={s.title}>Turnkey electrical contractor for industry, utilities and buildings</h1>
-          <p className={s.lead}>From MSEDCL approvals to switch-on: HT/LT systems, substations and lines up to 220 kV, and panels. Based in Pune, serving sites across India.</p>
+          <h1 id="hero-title" className={s.title}>Government licensed turnkey electrical contractors &amp; suppliers for industry</h1>
+          <p className={s.lead}>From liaisoning to handover: HT/LT systems, substations and lines up to 220 kV, and panels. Based in Pune, serving sites across India.</p>
           <div className={s.actions}><Cta href="/contact">Get a quote</Cta></div>
         </div>
         <ul className={s.picks} aria-label="Recent projects">

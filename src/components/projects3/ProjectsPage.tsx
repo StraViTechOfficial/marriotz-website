@@ -21,12 +21,12 @@ export function ProjectsPage() {
       <header className={s.head}>
         <div className={`wrap ${s.headGrid}`}>
           <div className={s.text}>
-            <h1 className={s.title}>Projects</h1>
+            <h1 className={s.title}>Electrical projects</h1>
             {/* SEED: marriotz.com's Projects page has no intro text (docs/seeded/services-projects-contact.md) */}
             <p className={s.lead}>
-              Substations, tower lines, transformer centres, panels and statutory approvals for utilities, industry,
-              commercial buildings and housing. {total} projects, {ongoing} of them under way, in {districts} districts of
-              Maharashtra.
+              Substations, tower lines, transformers, panels, underground cabling and MSEDCL approvals for utilities,
+              factories, offices and housing. 46+ projects over 7+ years: here are {total} of them, {ongoing} still under way,
+              across {districts} districts of Maharashtra.
             </p>
           </div>
           <div className={s.photos}>

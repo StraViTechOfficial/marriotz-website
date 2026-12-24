@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "@/components/ui/Link";
 import { DISTRICTS, SIZE } from "@/content/m/maharashtra";
 import { CONTACT } from "@/content/m/company";
-import { PROJECTS, districtOf, relatedTo, type Project } from "@/content/m/projects";
+import { districtOf, relatedTo, servicesOf, type Project } from "@/content/m/projects";
+import { SERVICE_PAGES } from "@/content/m/service-pages";
 import { Cta } from "@/components/home3/kit";
 import s from "./ProjectPage.module.css";
 
-// A project's own page: what was done, for whom and where, in the client's words from marriotz.com.
+// A project's own page: what was done, for whom and where, short text from the facts on marriotz.com.
 // Facts first, then the photos, the scope with its key items, the district on a small map, two related projects
 // and the enquiry. Still; no script.
 export function ProjectPage({ p }: { p: Project }) {
@@ -23,6 +24,7 @@ export function ProjectPage({ p }: { p: Project }) {
   ].filter(Boolean) as { k: string; v: string }[];
   const [first, ...rest] = p.photos;
   const related = relatedTo(p);
+  const used = SERVICE_PAGES.filter((sv) => servicesOf(p).includes(sv.slug));
   const box = district ? DISTRICTS.find((d) => d.name === district) : undefined;
 
   return (
@@ -57,6 +59,9 @@ export function ProjectPage({ p }: { p: Project }) {
         <section aria-labelledby="scope-title">
           <h2 id="scope-title" className={s.h2}>Scope of work</h2>
           <p className={s.scope}>{p.scope ?? p.summary}</p>
+          {used.length ? (
+            <p className={s.used}><b>Services used:</b> {used.map((sv, i) => <span key={sv.slug}>{i ? ", " : ""}<Link href={`/services/${sv.slug}`}>{sv.name}</Link></span>)}</p>
+          ) : null}
         </section>
         <div className={s.side}>
           {p.deliverables?.length ? (
@@ -79,7 +84,7 @@ export function ProjectPage({ p }: { p: Project }) {
         <div className="wrap">
           <div className={s.relatedHead}>
             <h2 id="related-title" className={s.h2}>Related projects</h2>
-            <Link href="/projects" className={s.all}>All {PROJECTS.length} projects</Link>
+            <Link href="/projects" className={s.all}>See all projects</Link>
           </div>
           <ul className={s.related}>
             {related.map((r) => (

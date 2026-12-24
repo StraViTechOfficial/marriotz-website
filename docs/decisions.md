@@ -155,3 +155,22 @@ Full text: `~/stravitech/site-factory/STATUS.md`, "Marriotz motion plan". Each s
 - The district map is removed from Home and lives only on /projects (say it once). Project pages stay simple and link back to /projects.
 - 19 Dec night: Quality & Safety and Clients rebuilt in the v3 manner (founder: "go ahead, build it"). Q&S shows tests by equipment, three checks before charging, safety, handover documents; no ISO, incident figures or time limits. Clients ties every logo and name to its project; testimonials as a list, not the Home strip.
 - 19 Dec night: footer wordmark gets "Electromech / & Engineering Projects" beside MARRIOTZ in Bricolage Grotesque 500 (founder picked from nine upright options; italics and Compote rejected/declined). Plan-v3 step 6 clean-up done.
+
+## 23 Dec 2026: founder's wording round
+- Years in business shown as **7+** everywhere (replaces 15+ from marriotz.com). Scope order written "EHV to ELV".
+- Home h1: "Government licensed turnkey electrical contractors & suppliers for industry". About band heading: "All electrification, from liaisoning to handover".
+- Service 04 title: "Liaisoning, Approvals & Testing" (no "Maintenance" in the title).
+- "How a project runs" lines reworded by him (BOM not BOQ, plan approval not drawing approval, Gram-Panchayat not road-crossing, MSETCL/MSEDCL). See `src/content/m/process.ts`.
+- Favicon is the logo's amber M on dark; Home tab title leads with "Marriotz".
+- SEO wording v04 (About, Projects, project pages, Quality & Safety, Clients, Contact) applied.
+
+## 23 Dec 2026: How a project runs, engine rebuilt from the root (founder: swipes lost, page runs past, not smooth)
+Causes found, each reproduced by a failing case in `tools/swipe-test.cjs` before the fix:
+- Gentle swipes ignored: a gesture was judged from one wheel event's size. Now events are grouped into gestures; a gesture steps once after 3 px of travel.
+- A second quick swipe lost: it fell in a 0.9 s lock-out and was thrown away. Now the lock-out is 0.42 s and a swipe made inside it plays when the card is up.
+- No hold when coming back up; it scrolled past. Now it holds from both sides (first stage from above, last from below).
+- Auto-advance never ran with the pointer resting on the cards (pause on hover). Hover pause removed.
+- Two stages for one swipe on a busy machine: late frames merge wheel events, and size-based rules read that as a new push. Now judged by speed, with event times.
+- Page-wide: the blocking wheel listener was on the whole page all the time. Now it exists only near the section.
+- Projects rail (next section) could scroll 32 px vertically and swallowed the wheel: page moved in 1 of 8 swipes over it. `overflow-y: hidden`.
+Changes he will notice: stretch is one screen (section 200svh); dwell 4 s (was 5); card slide 0.55 s (was 0.8); a mouse notch during a card's arrival is dropped, a trackpad swipe is kept.

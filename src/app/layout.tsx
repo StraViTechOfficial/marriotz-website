@@ -11,9 +11,9 @@ const mona = localFont({
 });
 
 export const metadata: Metadata = {
-  title: { default: "HT/LT Electrical Contractor in Pune, All India | Marriotz", template: "%s | Marriotz" },
+  title: { default: "Marriotz | HT/LT Electrical Contractor in Pune, All India", template: "%s | Marriotz" },
   description:
-    "Licensed electrical contractor in Pune for HT/LT work, substations up to 220 kV, panels, MSEDCL liaisoning and maintenance. Serving sites across India.",
+    "Government licensed turnkey electrical contractor and supplier in Pune: HT/LT work, substations up to 220 kV, panels and MSEDCL liaisoning. Sites across India.",
   robots: { index: false, follow: false }, // until launch
 };
 export const viewport: Viewport = { themeColor: "#171a1c" };

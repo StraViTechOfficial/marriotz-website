@@ -8,7 +8,7 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: "What voltage levels do you support?",
-    a: "From ELV and LT systems up to EHV: HT VCB panels up to 33 kV, 33/11 kV and 132/22 kV substations, and EHV lines up to 220 kV.",
+    a: "From EHV to ELV: EHV lines up to 220 kV, 132/22 kV and 33/11 kV substations, HT VCB panels up to 33 kV, and LT and ELV systems.",
   },
   {
     q: "Do you handle complete turnkey projects?",
@@ -49,7 +49,7 @@ export const HOME_FAQ: HomeFaq[] = [
   },
   {
     q: "What voltage levels and sites do you work on?",
-    a: "From ELV and LT systems up to EHV: HT VCB panels up to 33 kV, 33/11 kV and 132/22 kV substations, and EHV lines up to 220 kV. For factories and industrial parks, utilities such as MSEDCL, IT offices and data centres, housing, hotels and wind power.",
+    a: "From EHV to ELV: EHV lines up to 220 kV, 132/22 kV and 33/11 kV substations, HT VCB panels up to 33 kV, and LT and ELV systems. For factories and industrial parks, utilities such as MSEDCL, IT offices and data centres, housing, hotels and wind power.",
     link: { href: "/services/ehv-substations-and-lines", text: "Substations and lines" },
   },
   {
@@ -74,6 +74,6 @@ export const HOME_FAQ: HomeFaq[] = [
   {
     q: "Do you maintain transformers and HT panels after handover?",
     a: "Yes. We do transformer maintenance and oil filtration, thermography testing with reports, and servicing of HT VCB panels, RMUs and breakers, for sites we built and for existing installations.",
-    link: { href: "/services/approvals-and-liaisoning", text: "Testing and maintenance" },
+    link: { href: "/services/approvals-and-liaisoning", text: "Liaisoning, approvals and testing" },
   },
 ];

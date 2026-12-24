@@ -1,7 +1,7 @@
 /* Home 5. Without JS, reduced motion and phones: a normal section, six cards in a list, the drawing complete.
    Live (desktop): the section is six stages tall; its frame sticks under the bar, one stage per scroll. */
 .build { position: relative; background: var(--black); color: var(--white); }
-.build[data-live] { height: 140svh; } /* the frame stays put over a short stretch; the reader is held there and steps */
+.build[data-live] { height: 200svh; } /* the frame stays put over one screen of scroll (the stretch); inside it the reader is held and steps */
 .pin { padding-block: clamp(4rem, 8vw, 6rem); }
 .build[data-live] .pin { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); display: grid;
   padding-block: clamp(0.9rem, 3svh, 2rem); }
@@ -35,17 +35,15 @@
 .rail button:hover::before { background: rgb(255 255 255 / 0.4); }
 .rail button::after { background: var(--brand); transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.1, 1); }
 .rail button[data-done]::after, .rail button[data-on]::after { transform: none; }
-/* Auto-advance: the current bar fills over --dwell; when it is full the next stage comes (BuildMotion) */
-.build[data-auto] .rail button[data-on]::after { transform: scaleX(0); transition: none; animation: fill var(--dwell, 5s) linear forwards; }
-.build[data-auto][data-paused] .rail button[data-on]::after { animation-play-state: paused; }
-@keyframes fill { to { transform: none; } }
+/* The count (BuildMotion): the current bar starts empty and one Web Animation fills it; the last stage has no count */
+.build[data-count] .rail button[data-on]:not(:last-child)::after { transform: scaleX(0); transition: none; }
 .rail button:focus-visible, .step button:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 
-/* The stack: constant size; the card slides up over 0.8 s, then its points and "You receive" appear in order */
+/* The stack: constant size; the card slides up over 0.55 s, then its points and "You receive" appear in order */
 .build[data-stack] .deck { position: relative; display: grid; gap: 0; margin: clamp(0.2rem, 0.8svh, 0.6rem) -1.5rem 0; padding: 1.5rem 1.5rem 1.75rem; overflow: hidden; }
 .build[data-stack] .card { grid-area: 1 / 1; min-height: clamp(21rem, calc(100svh - 16.5rem), 29rem); opacity: 0; visibility: hidden; transform: translateY(106%); transform-origin: 50% 0;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.35s, visibility 0.35s; }
-.build[data-stack] .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--black); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.1, 1), opacity 0.3s, visibility 0.3s; }
+.build[data-stack] .card::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--black); opacity: 0; transition: opacity 0.45s; pointer-events: none; }
 .build[data-stack] .points { flex: 1; }
 .build[data-stack] .card[data-skip] { transition: none; }
 .build[data-stack] .card[data-on] { opacity: 1; visibility: visible; transform: none; }
@@ -56,7 +54,7 @@
 .build[data-stack] .card[data-back="3"] { transform: translateY(-1.25rem) scale(0.92); }
 .build[data-stack] .points li, .build[data-stack] .receives { opacity: 0; transform: translateY(8px); }
 .build[data-stack] .card:is([data-on], [data-back]) :is(.points li, .receives) { opacity: 1; transform: none;
-  transition: opacity 0.4s, transform 0.5s cubic-bezier(0.2, 0.7, 0.1, 1); transition-delay: calc(0.28s + var(--d) * 0.07s); }
+  transition: opacity 0.3s, transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1); transition-delay: calc(0.16s + var(--d) * 0.05s); }
 
 /* Live (desktop with motion): the frame holds the screen under the bar, 40% cards / 60% drawing */
 .build[data-live] .layout { height: 100%; align-items: center; }
@@ -69,7 +67,7 @@
 
 @media (max-width: 899px) {
   .layout { grid-template-columns: 1fr; }
-  .sheet { order: -1; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); } /* --pad-x is .wrap's own padding */
+  .sheet { order: -1; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--pad-x)); padding-inline: var(--pad-x); } /* --pad-x is .wrap's own padding */
   .sheet::-webkit-scrollbar { display: none; }
   .sheet svg { width: 46rem; max-width: none; }
   .swipe { display: block; }

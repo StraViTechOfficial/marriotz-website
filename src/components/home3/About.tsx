@@ -12,11 +12,11 @@ export function About() {
           <Image src="/photos/yard-from-above.jpg" alt="A Marriotz substation yard seen from above" fill sizes="(max-width: 860px) 100vw, 45vw" />
         </div>
         <div className={s.copy}>
-          <h2 id="about-title" className={sh.h2}>One electrical contractor, from design to handover</h2>
+          <h2 id="about-title" className={sh.h2}>All electrification, from liaisoning to handover</h2>
           <div className={s.row}>
             <div>
               <span className={s.n}>01</span>
-              <p>Marriotz Electromech &amp; Engineering Projects is a government licensed electrical contractor based in Pune. We design, supply, install, test and commission HT and LT electrical systems from ELV to EHV, and handle the liaisoning and approvals with MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG). After handover we look after them too: transformer maintenance, oil filtration and thermography testing. Over 15 years, 46+ projects across Maharashtra, with in-house capability for every operation.</p>
+              <p>Marriotz Electromech &amp; Engineering Projects is a government licensed electrical contractor based in Pune. We offer design, supply, installation, testing and commissioning of HT and LT electrical systems from EHV to ELV, and handle the liaisoning and approvals with MSEDCL, MSETCL, MIDC, PWD and the Electrical Inspector (CEIG). After handover we look after them too: transformer maintenance, oil filtration and thermography testing. Over 7+ years, 46+ projects across Maharashtra, with in-house capability for every operation.</p>
               <div className={s.act}><Cta href="/about">About us</Cta></div>
             </div>
             <div className={`${s.small} ${sh.notch}`}>

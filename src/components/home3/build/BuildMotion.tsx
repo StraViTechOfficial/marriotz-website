@@ -1,29 +1,43 @@
 "use client";
 import { useEffect } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const LAST = 5; // six stages, 0 to 5
-const DWELL = 5; // seconds a stage stays before the next comes: about the time to read a card (~25 words)
+const DWELL = 4; // seconds a stage stays before the next comes by itself
+const READY = 420; // ms after a step before the next one may start: the card is most of the way up by then
+const QUIET = 160; // ms without wheel events: whatever comes next is a new gesture
 const NS = "http://www.w3.org/2000/svg";
 // How far the drawing has been built. Kept for the life of the page (also across client-side navigation), so the
 // drawing never takes itself apart: it is built once, forward only, until the page is reloaded.
 let built = -1;
 
 /*
-  The step engine and the build of the elevation (founder, 19 Dec: "one swipe, one stage; or wait and it moves on").
-  Desktop with motion: the section is one screen tall. When its top reaches the bar it holds there, and while it
-  holds, one scroll gesture of any size moves one stage (down: next, up: back). A gesture counts once: trackpad
-  momentum after a step is absorbed, so one swipe never skips cards. Down at the last stage or up at the first lets
-  the page scroll on. The page never moves by itself.
-  Each stage also moves on by itself: its bar fills in DWELL seconds, then the next card comes (stops at the last).
-  Any swipe, key or click restarts the count; it pauses while the pointer is on the cards, or the section is out of view.
-  The cards follow the stage both ways. The drawing only goes forward, one GSAP timeline with a segment per stage,
-  each on its own clock; if the reader runs ahead it catches up at two or three times the speed, in order.
-  Phones: one card at a time with bars, Previous / Next and the same auto-advance. Reduced motion: nothing moves by
-  itself (desktop shows the list). The markup is the finished drawing and all six cards for no JavaScript.
+  The step engine and the build of the elevation (founder, 19 Dec: "one swipe, one stage; or wait and it moves on";
+  rebuilt 23 Dec after his report that swipes were lost, the page ran past, and it was not smooth).
+
+  How it holds. On a desktop with motion the section is two screens tall and its frame is sticky, so across one
+  screen of scroll (the "stretch") nothing on screen moves. Whenever the page is inside the stretch the section is
+  HELD: wheel and arrow keys step the stages instead of scrolling. It holds from above (starts at stage 1) and from
+  below (starts at the last stage). At the first or last stage the next gesture puts the page at that edge of the
+  stretch and lets it scroll on. Scrollbar drags, touch and Home / End are never blocked: they pass through.
+
+  How a gesture is read (the old version judged single events, which lost gentle and quick swipes):
+  wheel events are grouped into gestures. A new gesture starts after QUIET ms of silence, on a change of direction,
+  on a separate mouse-wheel notch, or when the fading momentum of the last swipe clearly rises again. A gesture
+  moves one stage, once, as soon as it has travelled 3 px; everything after that in the same gesture is absorbed.
+  A swipe made while the last card is still arriving is kept and plays when that card is up (READY ms).
+  Times come from the events themselves, so a busy frame cannot make one swipe look like two.
+
+  The page stays smooth because the wheel listener that can block scrolling exists only while the section is near
+  the screen; everywhere else the browser scrolls without waiting for script.
+
+  Each stage also moves on by itself after DWELL seconds, while held: the bar's fill is the clock (one Web Animation,
+  so what you see and what fires cannot drift). Any swipe, key or click restarts it; it waits while the pointer is
+  on the cards.
+  The cards follow the stage both ways. The drawing only goes forward, one GSAP timeline with a segment per stage;
+  if the reader runs ahead it catches up at two or three times the speed, in order.
+  Phones and touch screens: one card at a time with bars, Previous / Next and the same count. Reduced motion:
+  nothing moves by itself (desktop shows the list). The markup is the finished drawing and all six cards for no JS.
 */
 export function BuildMotion() {
   useEffect(() => {
@@ -37,11 +51,11 @@ export function BuildMotion() {
     const cards = [...sec.querySelectorAll<HTMLElement>("[data-card]")];
     const bars = [...sec.querySelectorAll<HTMLButtonElement>("[data-bar]")];
     const prevB = sec.querySelector<HTMLButtonElement>("[data-prev]")!, nextB = sec.querySelector<HTMLButtonElement>("[data-next]")!;
-    const showStage = (k: number) => {
+    const showStage = (k: number, quiet = false) => { // quiet: no slide at all (set while the section is off screen)
       cards.forEach((c, i) => {
         // On a jump back, a card that was behind now waits below: it goes at once instead of sliding down across the
         // deck (that flashed every card). Only the card that was on top slides away, and only on a one-stage step.
-        c.toggleAttribute("data-skip", (i > k && c.dataset.back !== undefined) || (i > k + 1 && c.hasAttribute("data-on")));
+        c.toggleAttribute("data-skip", quiet || (i > k && c.dataset.back !== undefined) || (i > k + 1 && c.hasAttribute("data-on")));
         c.toggleAttribute("data-on", i === k);
         if (i < k) c.dataset.back = String(Math.min(3, k - i)); else delete c.dataset.back;
       });
@@ -60,39 +74,28 @@ export function BuildMotion() {
       prevB.onclick = nextB.onclick = null;
     };
 
-    // ---- auto-advance: the current bar fills over DWELL (CSS); when it is full, the next stage comes ----
-    const deck = sec.querySelector<HTMLElement>("ol")!, rail = bars[0]?.parentElement as HTMLElement;
-    type Auto = { stop: () => void; pause: (reason: string, on: boolean) => void };
-    const autoplay = (at: () => number, step: (k: number) => void, startPaused: string[] = []): Auto => {
-      if (reduce) return { stop: () => {}, pause: () => {} };
-      sec.style.setProperty("--dwell", `${DWELL}s`);
-      sec.dataset.auto = "";
-      const why = new Set<string>(["view", ...startPaused]);
-      const sync = () => { if (why.size) sec.dataset.paused = ""; else delete sec.dataset.paused; };
-      const pause = (r: string, on: boolean) => { if (on) why.add(r); else why.delete(r); sync(); };
-      sync();
-      const io = new IntersectionObserver(([e]) => pause("view", !e.isIntersecting), { threshold: 0.6 });
-      io.observe(deck);
-      const enterD = () => pause("hover", true), leaveD = () => pause("hover", false);
-      deck.addEventListener("pointerenter", enterD); deck.addEventListener("pointerleave", leaveD);
-      const vis = () => pause("hidden", document.hidden);
+    // ---- the count: the current bar fills over DWELL; when it is full, onDone runs. One clock for eye and code ----
+    if (!reduce) sec.dataset.count = ""; // CSS: the current bar starts empty and is filled by the count
+    const counter = (onDone: () => void) => {
+      let a: Animation | null = null;
+      const why = new Set<string>();
+      const apply = () => { if (!a || a.playState === "finished") return; if (why.size) a.pause(); else a.play(); };
+      const vis = () => { if (document.hidden) why.add("hidden"); else why.delete("hidden"); apply(); };
       document.addEventListener("visibilitychange", vis);
-      const done = (e: AnimationEvent) => {
-        const b = e.target as HTMLElement;
-        if (b.hasAttribute("data-on") && at() < LAST) step(at() + 1);
-      };
-      rail.addEventListener("animationend", done);
       return {
-        pause,
-        stop: () => {
-          io.disconnect(); deck.removeEventListener("pointerenter", enterD); deck.removeEventListener("pointerleave", leaveD);
-          document.removeEventListener("visibilitychange", vis); rail.removeEventListener("animationend", done);
-          delete sec.dataset.auto; delete sec.dataset.paused;
+        start: (k: number) => { // from zero, for stage k; the last stage has nothing to wait for
+          a?.cancel(); a = null;
+          if (reduce || k >= LAST || !bars[k]) return;
+          a = bars[k].animate([{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }], { duration: DWELL * 1000, easing: "linear", fill: "forwards", pseudoElement: "::after" });
+          const mine = a;
+          a.onfinish = () => { if (a === mine) onDone(); };
+          apply();
         },
+        pause: (r: string, on: boolean) => { if (on) why.add(r); else why.delete(r); apply(); },
+        clear: () => { a?.cancel(); a = null; },
+        stop: () => { a?.cancel(); a = null; document.removeEventListener("visibilitychange", vis); },
       };
     };
-    // Restart the current bar's count (after a swipe, key or click on the same stage)
-    const recount = (k: number) => { const b = bars[k]; if (!b) return; b.removeAttribute("data-on"); void b.offsetWidth; b.setAttribute("data-on", ""); };
 
     // Hold-and-step needs a wheel or trackpad: only a wide screen with a mouse-like pointer. Touch screens (tablets
     // too) get the one-card-at-a-time steps with Previous / Next.
@@ -211,109 +214,166 @@ export function BuildMotion() {
         if (gap <= 0) return;
         const own = goal - (ends[k - 1] ?? 0);
         run?.kill();
-        const speed = gap <= own + 0.4 ? 1 : gap > 2 * own + 2 ? 3 : 2; // behind the reader: catch up, still in order
+        const speed = gap <= own + 0.4 ? 1.25 : gap > 2 * own + 2 ? 3 : 2; // behind the reader: catch up, still in order
         run = tl.tweenTo(goal, { duration: gap / speed, ease: "none" });
       };
+      const build = (k: number) => { if (k > built) built = k; sec.dataset.built = String(built); advance(built); };
 
-      let atStage = -1;
-      const go = (k: number) => {
-        if (k === atStage) return;
-        atStage = k;
-        sec.dataset.at = String(k);
-        showStage(k);
-        if (k > built) built = k;
-        sec.dataset.built = String(built);
-        advance(built);
+      // ---- the stage: cards and bars follow it both ways; the drawing is built up to it ----
+      let atStage = 0, held = false;
+      const count = counter(() => { if (held && atStage < LAST) go(atStage + 1); });
+      const go = (k: number, quiet = false) => {
+        k = Math.max(0, Math.min(LAST, k));
+        if (k !== atStage) { atStage = k; sec.dataset.at = String(k); showStage(k, quiet); }
+        if (quiet) { count.clear(); return; }
+        build(k);
+        count.start(k);
       };
-      if (built >= 0) { tl.seek(ends[built]); if (built === LAST) flowing(); }
-      atStage = 0; sec.dataset.at = "0"; showStage(0); // the first card waits; the drawing starts as the section arrives
-      const enter = ScrollTrigger.create({ trigger: sec, start: "top 65%", once: true, onEnter: () => { if (built < 0) { built = 0; sec.dataset.built = "0"; advance(0); } } });
+      if (built >= 0) { tl.seek(ends[built]); sec.dataset.built = String(built); if (built === LAST) flowing(); }
+      sec.dataset.at = "0"; showStage(0, true); // the first card waits; the drawing starts as the section arrives
+      const arrive = new IntersectionObserver(([e]) => { if (e.isIntersecting) { arrive.disconnect(); if (built < 0) build(0); } }, { rootMargin: "0px 0px -35% 0px" });
+      arrive.observe(sec);
 
-      // ---- hold and step: one gesture, one stage ----
-      // The section is a little taller than the screen, so its frame stays put (sticky) over a short stretch. The
-      // reader is "held" anywhere in that stretch: real browsers glide each scroll, so an exact stop point would be
-      // overshot. Held only when they came in from above; at the ends the page jumps past the stretch and scrolls on.
+      // ---- where the page is against the stretch ----
       const pin = sec.firstElementChild as HTMLElement;
-      const navTop = () => parseFloat(getComputedStyle(pin).top) || 0;
       const geo = () => {
-        const r = sec.getBoundingClientRect(), y = window.scrollY, n = navTop();
-        return { inside: r.top <= n + 2 && r.bottom >= innerHeight - 2, start: r.top + y - n, end: r.bottom + y - innerHeight };
+        const r = sec.getBoundingClientRect(), y = window.scrollY, n = parseFloat(getComputedStyle(pin).top) || 0;
+        return { y, inside: r.top <= n + 1 && r.bottom >= innerHeight - 1, start: r.top + y - n, end: r.bottom + y - innerHeight };
       };
-      let locked = false, released = false, wasInside = geo().inside, lastY = window.scrollY;
-      let lastStep = 0, lastWheel = 0, lastAbs = 0, wheelAt = 0;
-      let auto: Auto = { stop: () => {}, pause: () => {} };
+
+      // ---- gestures: wheel events grouped; each gesture can move one stage, once ----
+      type Gesture = { dir: 1 | -1; sum: number; used: boolean; peak: number; floor: number }; // peak, floor: speed at its height, and the lowest since
+      let ges: Gesture = { dir: 1, sum: 0, used: true, peak: 0, floor: 0 };
+      let lastT = -1e9, lastAbs = 0, wheelSeen = -1e9, readyAt = 0, later = 0;
       const hold = (on: boolean) => {
-        if (on === locked) return;
-        locked = on;
-        auto.pause("free", !on); // the count runs only while the section holds the screen
-        if (on) { recount(atStage); lastStep = performance.now() + 300; } // arriving: a little longer before the first step
+        if (on === held) return;
+        held = on;
+        if (on) sec.dataset.held = ""; else delete sec.dataset.held;
+        count.pause("free", !on);
+        window.clearTimeout(later);
+        if (on) { ges.used = true; readyAt = performance.now() + 250; build(atStage); count.start(atStage); } // the swipe that brought the reader in is spent
       };
-      const GAP = 900; // ms between steps: the card's slide (0.8 s) finishes first
+      // At an end: put the page on that edge of the stretch (nothing moves on screen) and let it scroll on from there
       const leave = (dir: 1 | -1) => {
-        hold(false); released = true;
         const g = geo();
-        window.scrollTo({ top: dir > 0 ? g.end + 2 : g.start - 2, behavior: "instant" }); // past the stretch, no dead scroll
+        hold(false); wasInside = false;
+        window.scrollTo({ top: dir > 0 ? g.end + 2 : g.start - 2, behavior: "instant" });
+        lastY = window.scrollY;
       };
-      const onScroll = () => {
-        const g = geo(), y = window.scrollY;
-        // Came in from above by wheel or trackpad: hold. A fast spin can jump the whole stretch in one frame, so a
-        // crossing of its start counts too. The page is set at the start of the stretch, which also stops the
-        // browser's smooth-scroll glide from carrying on through it. Scrollbar drags and the End key pass.
-        const wheeled = performance.now() - wheelAt < 400;
-        const crossed = wheeled && lastY < g.start - 1 && y > g.start + 1;
-        if (!released && !locked && y > lastY && ((g.inside && !wasInside) || crossed)) {
-          window.scrollTo({ top: g.start + 1, behavior: "instant" });
-          hold(true);
-          wasInside = true; lastY = window.scrollY;
-          return;
-        }
-        if (!g.inside) { hold(false); released = false; }
-        wasInside = g.inside; lastY = y;
+      const atEnd = (dir: 1 | -1) => (dir > 0 ? atStage >= LAST : atStage <= 0);
+      // Returns true when the page should scroll (the reader is leaving)
+      const take = (g: Gesture): boolean => {
+        g.used = true;
+        if (atEnd(g.dir)) { leave(g.dir); return true; }
+        readyAt = performance.now() + READY;
+        go(atStage + g.dir);
+        return false;
       };
-      if (wasInside) hold(true); // loaded (or came back) with the section on screen
-      const stepBy = (dir: 1 | -1) => { go(atStage + dir); recount(atStage); };
-      const onWheel = (e: WheelEvent) => {
-        wheelAt = performance.now();
-        if (!locked || e.ctrlKey) return; // ctrl + wheel is zoom
+      // Reading is passive and always on (it never delays the page); acting on it is the blocking listener below.
+      let isNotch = false, tracked: Event | null = null;
+      const track = (e: WheelEvent) => {
+        tracked = null;
+        if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // zoom, or a sideways swipe
         const d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * innerHeight : e.deltaY;
-        const now = performance.now(), abs = Math.abs(d), gap = now - lastWheel;
-        if (abs < 0.5) return;
-        // A new gesture, not the tail of the last one: after a pause with a real push, a sudden rise, or a mouse
-        // wheel notch (one big separate tick: a trackpad's stream comes every frame and fades). Before, notches
-        // 120 ms apart all read as one endless gesture: a mouse wheel was stuck in the section.
-        const notch = e.deltaMode !== 0 || (abs >= 40 && gap >= 45);
-        const fresh = (gap > 220 && abs >= 3) || abs > lastAbs * 1.8 + 8 || notch;
-        lastWheel = now; lastAbs = abs;
-        const dir = d > 0 ? 1 : -1;
-        if (fresh && now - lastStep > GAP) {
-          e.preventDefault();
-          if ((dir > 0 && atStage >= LAST) || (dir < 0 && atStage <= 0)) { leave(dir); return; } // the page scrolls on
-          lastStep = now; stepBy(dir); return;
+        const abs = Math.abs(d);
+        if (abs < 0.01) return;
+        const t = e.timeStamp, gap = t - lastT, dir = d > 0 ? 1 : -1;
+        lastT = t; wheelSeen = performance.now(); tracked = e;
+        // Speed, not size: when a frame is late the browser merges its wheel events into one bigger one, and judged by
+        // size that looked like a new push. Travel over time is the same either way.
+        const v = abs / (gap > QUIET ? 16 : Math.max(8, Math.min(48, gap))); // px per ms; the first event of a stream counts as one frame
+        // A mouse wheel sends separate notches of one fixed size (100, or a whole multiple when spun); a trackpad sends
+        // a stream that rises and fades, never the same big value twice. So a big event that is a whole multiple of
+        // the one before it, or line / page units, is a notch: each notch is its own gesture.
+        const ratio = lastAbs > 0 ? Math.max(abs, lastAbs) / Math.min(abs, lastAbs) : 0;
+        const notch = gap >= 40 && (e.deltaMode !== 0 || (abs >= 50 && Math.abs(ratio - Math.round(ratio)) < 0.01));
+        // A new push inside the last swipe's momentum: it had faded to under half its height and now clearly rises.
+        // (Without "had faded", the quick rise at the start of a hard swipe read as a second swipe: two stages for one.)
+        const again = ges.floor < ges.peak * 0.5 && v > ges.floor * 3 + 0.75;
+        lastAbs = abs;
+        if (gap > QUIET || (dir !== ges.dir && abs >= 2) || notch || again) ges = { dir, sum: 0, used: false, peak: v, floor: v };
+        else if (v >= ges.peak) { ges.peak = v; ges.floor = v; }
+        else ges.floor = Math.min(ges.floor, v);
+        ges.sum += abs;
+        isNotch = notch;
+      };
+      const onWheel = (e: WheelEvent) => {
+        if (tracked !== e || !held) return; // not ours to read, or free: the page scrolls
+        const now = performance.now();
+        if (!ges.used && ges.sum >= 3) {
+          if (now >= readyAt) { if (take(ges)) return; }
+          else if (isNotch) ges.used = true; // a wheel notch while the card is arriving is dropped, not saved up
+          else { // a swipe while the card is arriving: it plays when the card is up
+            const mine = ges;
+            window.clearTimeout(later);
+            later = window.setTimeout(() => { if (held && ges === mine && !mine.used) take(mine); }, readyAt - now);
+          }
         }
-        e.preventDefault(); // momentum of the last gesture: absorbed
+        e.preventDefault(); // held: the page stays; the rest of this gesture is absorbed
       };
       const onKey = (e: KeyboardEvent) => {
-        if (!locked || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest("input, textarea, select")) return;
-        const dir = ["ArrowDown", "PageDown", " "].includes(e.key) ? 1 : ["ArrowUp", "PageUp"].includes(e.key) ? -1 : 0;
+        if (!held || e.altKey || e.ctrlKey || e.metaKey || (e.target as HTMLElement).closest("input, textarea, select, [contenteditable]")) return;
+        const dir = ["ArrowDown", "PageDown", " "].includes(e.key) && !e.shiftKey ? 1 : ["ArrowUp", "PageUp"].includes(e.key) || (e.key === " " && e.shiftKey) ? -1 : 0;
         if (!dir) return;
+        if (atEnd(dir)) { leave(dir); return; } // not prevented: the key scrolls the page on
         e.preventDefault();
-        if ((dir > 0 && atStage >= LAST) || (dir < 0 && atStage <= 0)) { leave(dir as 1 | -1); return; }
-        lastStep = performance.now(); stepBy(dir as 1 | -1);
+        readyAt = performance.now() + READY;
+        go(atStage + dir);
       };
+
+      // ---- hold: on while the page is inside the stretch ----
+      let wasInside = false, lastY = window.scrollY;
+      const onScroll = () => {
+        const g = geo(), wheeled = performance.now() - wheelSeen < 500, down = g.y > lastY;
+        if (!held) {
+          // A hard flick can jump the whole stretch between two frames: that counts as arriving too
+          const jumped = wheeled && !g.inside && !wasInside && ((lastY < g.start && g.y > g.end) || (lastY > g.end && g.y < g.start));
+          if ((g.inside && !wasInside) || jumped) {
+            // Set the page just inside the stretch: nothing moves on screen, and it ends the browser's own glide
+            if (wheeled) window.scrollTo({ top: down ? g.start + 1 : g.end - 1, behavior: "instant" });
+            hold(true);
+            wasInside = true; lastY = window.scrollY;
+            return;
+          }
+          // Outside the stretch the stage follows the side the reader is on, with no slide: above it the first card
+          // waits, below it the last one. So it always starts at the right end, whichever way they come in.
+          // (After the arrival check: a flick that jumped the stretch is an arrival, not "below".)
+          if (!g.inside) { const below = g.y > g.end; go(below ? LAST : 0, true); if (below && built >= 0) build(LAST); }
+        } else if (!g.inside) {
+          // Carried out by the tail of a glide while held: bring it back. Anything else (scrollbar, touch, Home / End) is the reader leaving.
+          if (wheeled) { window.scrollTo({ top: g.y < g.start ? g.start + 1 : g.end - 1, behavior: "instant" }); lastY = window.scrollY; return; }
+          hold(false);
+        }
+        wasInside = g.inside; lastY = g.y;
+      };
+      // The blocking wheel listener lives only while the section is near the screen: the rest of the page scrolls freely
+      let near = false;
+      const watch = new IntersectionObserver(([e]) => {
+        if (e.isIntersecting === near) return;
+        near = e.isIntersecting;
+        if (near) { window.addEventListener("wheel", onWheel, { passive: false }); window.addEventListener("keydown", onKey); }
+        else { window.removeEventListener("wheel", onWheel); window.removeEventListener("keydown", onKey); }
+      }, { rootMargin: "150% 0px" });
+      watch.observe(sec);
+      window.addEventListener("wheel", track, { passive: true, capture: true });
       window.addEventListener("scroll", onScroll, { passive: true });
-      window.addEventListener("wheel", onWheel, { passive: false });
-      window.addEventListener("keydown", onKey);
-      bars.forEach((b, i) => { b.onclick = () => { go(i); recount(i); }; });
-      auto = autoplay(() => atStage, (k) => go(k), ["free"]);
-      if (locked) auto.pause("free", false);
+      bars.forEach((b, i) => { b.onclick = () => { readyAt = performance.now() + READY; go(i); }; });
+      count.pause("free", true);
+      // Pointer on the cards: the count waits, so a card being read is not taken away (founder, 24 Dec). It goes on
+      // from where it stopped when the pointer leaves. Swipes, keys and bar clicks still step at once.
+      const deck = sec.querySelector<HTMLElement>("ol")!;
+      const over = () => count.pause("hover", true), out = () => count.pause("hover", false);
+      deck.addEventListener("pointerenter", over); deck.addEventListener("pointerleave", out);
+      { const g = geo(); if (g.inside) { wasInside = true; hold(true); } else if (g.y > g.end) go(LAST, true); } // loaded, or came back, part-way down
 
       return () => {
-        enter.kill(); run?.kill(); auto.stop();
-        window.removeEventListener("scroll", onScroll); window.removeEventListener("wheel", onWheel); window.removeEventListener("keydown", onKey);
+        arrive.disconnect(); watch.disconnect(); run?.kill(); count.stop(); window.clearTimeout(later);
+        deck.removeEventListener("pointerenter", over); deck.removeEventListener("pointerleave", out);
+        window.removeEventListener("scroll", onScroll); window.removeEventListener("wheel", track, { capture: true }); window.removeEventListener("wheel", onWheel); window.removeEventListener("keydown", onKey);
         made.forEach((m) => m.remove());
         ghost.removeAttribute("clip-path");
         pieces.forEach((p) => p.removeAttribute("clip-path"));
-        delete sec.dataset.live; delete sec.dataset.at; delete sec.dataset.built;
+        delete sec.dataset.live; delete sec.dataset.at; delete sec.dataset.built; delete sec.dataset.held;
         unstack();
       };
     });
@@ -324,19 +384,21 @@ export function BuildMotion() {
       seen.observe(svg);
       return () => seen.disconnect();
     });
-    // Phones (with or without motion): one card at a time; bars and Previous / Next pick the stage
+    // Phones and touch screens (with or without motion): one card at a time; bars and Previous / Next pick the stage
     mm.add(STEPS, () => {
       sec.dataset.stack = "";
       sec.dataset.steps = "";
       let k = 0;
-      const set = (i: number) => { k = Math.max(0, Math.min(LAST, i)); showStage(k); };
-      const pick = (i: number) => { set(i); recount(k); };
+      const count = counter(() => pick(k + 1));
+      const pick = (i: number) => { k = Math.max(0, Math.min(LAST, i)); showStage(k); count.start(k); };
       bars.forEach((b, i) => { b.onclick = () => pick(i); });
       prevB.onclick = () => pick(k - 1);
       nextB.onclick = () => pick(k + 1);
-      set(0);
-      const auto = autoplay(() => k, set);
-      return () => { auto.stop(); unstack(); delete sec.dataset.steps; };
+      count.pause("view", true); // the count runs only while the cards are on screen
+      const seen = new IntersectionObserver(([e]) => count.pause("view", !e.isIntersecting), { threshold: 0.6 });
+      seen.observe(sec.querySelector("ol")!);
+      showStage(0); count.start(0);
+      return () => { seen.disconnect(); count.stop(); unstack(); delete sec.dataset.steps; };
     });
     return () => mm.revert();
   }, []);
