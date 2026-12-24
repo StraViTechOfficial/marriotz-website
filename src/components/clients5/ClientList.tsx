@@ -66,6 +66,7 @@ export function ClientList({ groups, children }: { groups: { sector: string; row
                     <Link href={r.href} prefetch={false} data-row="" data-on={i === on ? "" : undefined} onFocus={() => setOn(i)}
                       onPointerMove={(e) => { if (e.pointerType === "mouse" && (e.movementX || e.movementY)) setOn(i); }}>
                       <span className={s.thumb}><Image src={r.photo} alt="" width={72} height={72} /></span>
+                      {r.logos.length ? <span className={s.brand}>{r.logos.map((l) => <span key={l}><Image src={`/clients/${l}.webp`} alt="" fill sizes="120px" /></span>)}</span> : null}
                       <b>{r.name}</b>
                       <span className={s.job}>{r.work}</span>
                       <span className={s.rate}>{r.rating}</span>

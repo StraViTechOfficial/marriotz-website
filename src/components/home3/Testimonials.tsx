@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "@/components/ui/Link";
 import { TESTIMONIALS } from "@/content/m/testimonials";
 import { projectBySlug } from "@/content/m/projects";
-import { photos } from "@/content/photos";
 import { Cta } from "./kit";
 import { RailIndex } from "./RailIndex";
 import sh from "./shared.module.css";
@@ -15,22 +14,23 @@ import s from "./Testimonials.module.css";
   project's site photo (notched) with its title, the facts (status, voltage, place), the client's words in full,
   who said them and the project page. Centre: the heading and a way to start a project.
   Phones: the words first, on a sideways strip with an index that follows; the site photo closes each card.
-  Sai Electricals and YM Motors have no matching project: a photo of the same kind of work, captioned as such.
+  Photos are free stock showing the kind of work in the quote; the caption says so and never claims the project.
 */
-const SIMILAR: Record<string, { photo: string; caption: string }> = {
-  "Sai Electricals": { photo: photos.khedYard.src, caption: "33 kV yard, Khed" },
-  "YM Motors Pvt. Ltd.": { photo: photos.cableTrench.src, caption: "HT cables in trench, Iljin" },
+const PHOTO: Record<string, { photo: string; caption: string }> = {
+  "Zurich Infra Structures Pvt. Ltd.": { photo: "/photos/stock/home-quote-pune-towers.jpg", caption: "Transmission towers at sunset" },
+  "Sai Electricals": { photo: "/photos/stock/home-quote-substation-valley.jpg", caption: "Substation with its power lines" },
+  "Ajutech Pvt. Ltd.": { photo: "/photos/stock/home-quote-panel-wiring.jpg", caption: "Checking the wiring inside a panel" },
+  "Stani Enterprises": { photo: "/photos/stock/home-quote-breaker-check.jpg", caption: "Checking breaker connections" },
+  "Bramha Multicon Pvt. Ltd.": { photo: "/photos/stock/home-quote-lit-mill.jpg", caption: "Lighting in a textile mill" },
+  "YM Motors Pvt. Ltd.": { photo: "/photos/stock/home-quote-cable-connection.jpg", caption: "Connecting power cables" },
 };
-// The project photo that shows what the quote talks about (not a catalogue cutout)
-const PHOTO: Record<string, number> = { "nipro-shirwal": 1, "ajutech-rajgurunagar": 2, "stani-enterprises": 1, "bramha-multicon": 2 };
 
 type Card = { client: string; place: string; work: string; quote: string; photo: string; caption: string; facts: string[]; href?: string };
 const CARDS: Card[] = TESTIMONIALS.map(({ project, ...t }) => {
   const p = project ? projectBySlug(project) : undefined;
-  if (p) return { ...t, photo: p.photos[PHOTO[p.slug] ?? 0] ?? p.photos[0], caption: p.title,
-    facts: [p.status, p.voltage, p.place].filter((f): f is string => !!f), href: `/projects/${p.slug}` };
-  const sim = SIMILAR[t.client];
-  return { ...t, photo: sim.photo, caption: `Similar work by Marriotz: ${sim.caption}`, facts: [t.work, t.place.replace(", India", "")] };
+  const ph = { photo: PHOTO[t.client].photo, caption: `${PHOTO[t.client].caption} (representative photo)` };
+  if (p) return { ...t, ...ph, facts: [p.status, p.voltage, p.place].filter((f): f is string => !!f), href: `/projects/${p.slug}` };
+  return { ...t, ...ph, facts: [t.work, t.place.replace(", India", "")] };
 });
 // Right column (reads first, starts higher): 1st, 3rd, 5th. Left column: 2nd, 4th, 6th.
 const COLS = [CARDS.filter((_, i) => i % 2 === 0), CARDS.filter((_, i) => i % 2 === 1)];

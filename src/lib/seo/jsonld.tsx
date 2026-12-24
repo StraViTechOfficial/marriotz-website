@@ -3,7 +3,7 @@ import { ALSO_KNOWN_AS, GOOGLE_LISTING, PAGES, PROJECT_UPDATED, PROJECTS_UPDATED
 import { PROJECTS, type Project } from "@/content/m/projects";
 import { SERVICE_PAGES, type ServicePageData } from "@/content/m/service-pages";
 import { SHOTS } from "@/content/m/gallery";
-import { abs } from "./site";
+import { abs, ownPhotos } from "./site";
 
 // Structured data (schema.org) for search engines, in the page's HTML. It repeats only what the visitor can read on the site.
 // Left out on purpose until the client confirms them: founding year, opening hours, GSTIN, licence number. Never: ratings.
@@ -88,7 +88,7 @@ const TYPE: Partial<Record<PagePath, string>> = { "/about": "AboutPage", "/conta
 const more = (path: PagePath): Node => {
   if (path === "/services") return { mainEntity: list(SERVICE_PAGES.map((s) => ({ name: s.name, path: `/services/${s.slug}` }))) };
   if (path === "/projects") return { mainEntity: list(PROJECTS.map((p) => ({ name: p.title, path: `/projects/${p.slug}` }))) };
-  if (path === "/gallery") return { image: SHOTS.map((s) => ({ "@type": "ImageObject", contentUrl: abs(s.src), caption: [s.title, s.client, s.place].filter(Boolean).join(", ") })) };
+  if (path === "/gallery") return { image: SHOTS.filter((s) => ownPhotos([s.src]).length).map((s) => ({ "@type": "ImageObject", contentUrl: abs(s.src), caption: [s.title, s.client, s.place].filter(Boolean).join(", ") })) };
   return { about: ref(ORG) };
 };
 
@@ -126,11 +126,11 @@ export function serviceGraph(s: ServicePageData): Node[] {
 /** A project is work done at a place for a client, so: a page about a service, not a product, an article or a review. */
 export function projectGraph(p: Project): Node[] {
   const path = `/projects/${p.slug}`;
+  const own = ownPhotos(p.photos);
   const placed = p.place !== "Maharashtra"; // "Maharashtra" stands for "town not stated"
   return [
     page("WebPage", path, p.title, p.meta ?? p.summary, PROJECT_UPDATED[p.slug] ?? PROJECTS_UPDATED, {
-      primaryImageOfPage: { "@type": "ImageObject", contentUrl: abs(p.photos[0]) },
-      image: p.photos.map(abs),
+      ...(own.length ? { primaryImageOfPage: { "@type": "ImageObject", contentUrl: abs(own[0]) }, image: own.map(abs) } : {}),
       about: {
         "@type": "Service",
         name: p.title,

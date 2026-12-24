@@ -11,6 +11,19 @@ import s from "./Projects.module.css";
 // The cards rise in and their photos are uncovered as the section arrives (ProjectsMotion).
 // Without JS: the rail still scrolls sideways and every card shows its first photo.
 
+// Home shows each project's own photos, taken on the job (the cards are small enough for the client's 500 px files).
+// Vasai is the exception: its own three photos are blurred, so its card shows a stock line pole until the client sends one.
+const RAIL: Record<string, string[]> = {
+  "nipro-shirwal": ["/projects/Nipro-2.jpg"],
+  "khed-sez": ["/projects/about-18-1.jpg"],
+  "sms-vasai": ["/photos/stock/proj-sms-vasai.jpg"],
+  "lenzing-patalganga": ["/projects/Lenzing-1.jpg", "/projects/Lenzing-3.jpg"],
+  "iljin-kesurdi": ["/projects/Iljin-3.jpg", "/projects/Iljin-Shirwal-1.jpg"],
+  "msedcl-rastapeth": ["/projects/MSEDCL-Rastapeth-1.jpg", "/projects/MSEDCL-Rastapeth-3.jpg"],
+  "dct-global": ["/projects/dc-2.jpg", "/projects/dc-5.jpg"],
+};
+const CARDS = FEATURED.map((p) => ({ ...p, photos: RAIL[p.slug] ?? p.photos }));
+
 export function Projects() {
   const n = FEATURED.length;
   return (
@@ -36,7 +49,7 @@ export function Projects() {
       </div>
 
       <ul className={s.rail} data-rail>
-        {FEATURED.map((p, i) => (
+        {CARDS.map((p, i) => (
           <li key={p.slug} className={s.item} style={{ ["--i" as string]: i } as React.CSSProperties} data-rail-item>
             <article className={s.card}>
               <div className={`${s.photo} ${sh.notch}`} data-flip>

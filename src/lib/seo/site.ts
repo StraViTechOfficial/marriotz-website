@@ -54,3 +54,6 @@ export const OLD_ADDRESSES = [
   to("same", "contact\\.html", "/contact"),
   to("same", "privacy-policy\\.html", "/privacy-policy"),
 ];
+
+/** Photos we may tell Google belong to this page. Stock photos (/photos/stock/) are left out: they do not show Marriotz jobs. */
+export const ownPhotos = (list: string[]) => list.filter((src) => !src.startsWith("/photos/stock/"));

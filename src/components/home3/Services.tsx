@@ -8,10 +8,10 @@ import s from "./Services.module.css";
 
 // Photo per card, with a caption that says only what is known about it (src/content/photos.ts).
 const PHOTO: Record<string, { src: string; caption: string }> = {
-  "turnkey-electrical-projects": { src: "/photos/cable-tray.jpg", caption: "HT/LT cabling on tray, Capgemini, Hinjewadi" },
-  "ehv-substations-and-lines": { src: "/photos/switchyard.jpg", caption: "Outdoor switchyard: gantries, isolators and breakers" },
-  "panels-bus-duct-automation": { src: "/photos/bus-duct.jpg", caption: "LT panels with bus duct overhead" },
-  "approvals-and-liaisoning": { src: "/photos/iljin-gate.jpg", caption: "A new substation's gate on the day of charging, Iljin, Kesurdi MIDC" },
+  "turnkey-electrical-projects": { src: "/photos/stock/home-service-turnkey.jpg", caption: "A complete substation: line entry, switchyard and transformer" },
+  "ehv-substations-and-lines": { src: "/photos/stock/home-service-tower.jpg", caption: "Transmission tower: glass insulators hold the high-voltage wires" },
+  "panels-bus-duct-automation": { src: "/photos/stock/home-service-panels.jpg", caption: "A finished panel room, one row of switchgear" },
+  "approvals-and-liaisoning": { src: "/photos/stock/home-service-testing.jpg", caption: "Checking a protection relay on a breaker panel" },
 };
 const total = String(SERVICES.length).padStart(2, "0");
 

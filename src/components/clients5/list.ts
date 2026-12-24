@@ -8,14 +8,24 @@ const PHOTO: Record<string, string> = {
   "ajutech-rajgurunagar": "Ajutech-3", "iljin-kesurdi": "Iljin-3", "tech-mahindra": "Mahindra-3", "flip-spaces": "Flip-1", "bramha-multicon": "Bramha-1", walchandnagar: "Walchandnagar-1",
   "ts-wind-satara": "ts-3", "eon-hadapsar": "Eon-2", "ih-engineered": "IH-3", "dy-power-chakan": "Madhu-3", "stani-enterprises": "Stani-1", "capgemini-hinjewadi": "Cap-3", "tata-communications": "tata-1",
   "sharayu-toyota": "Sharayu-2", "hyatt-pune": "Hyatt-3", "orbittal-electromech": "Orbittal-Electromech-2", "shri-mahavir-akola": "Shri-1", "evio-cummins-nipro": "EVIO-3", "india-bulls": "India-Bulls-3",
-  "merlin-bhingarwala": "MERLIN-LT-2", "shanti-construction": "SHANTI-3", "sm-power-chinchwad": "sm-india-1", "bvg-india": "BVG-3", "aryan-enterprises": "Aryan-2", "efc-limited": "EFC-2", "white-hills": "HITE-1", "dct-global": "dc-2",
+  "merlin-bhingarwala": "MERLIN-LT-2", "shanti-construction": "SHANTI-2", "sm-power-chinchwad": "sm-india-1", "bvg-india": "BVG-3", "aryan-enterprises": "Aryan-2", "efc-limited": "EFC-2", "white-hills": "HITE-1", "dct-global": "dc-2",
 };
-export type Row = { name: string; work: string; rating: string; place: string; href: string; photo: string };
+// LOGO: each company's own logo, /clients/<name>.webp. A client without an entry has no official logo we could confirm: its row shows none.
+const LOGO: Record<string, string[]> = {
+  "evio-cummins-nipro": ["cummins", "nipro"], "dy-power-chakan": ["dy-power"], "iljin-kesurdi": ["iljin-india"], "lenzing-patalganga": ["lenzing"],
+  "nipro-shirwal": ["nipro"], "orbittal-electromech": ["orbittal"], "sm-power-chinchwad": ["sm-power"], walchandnagar: ["walchandnagar"],
+  "white-hills": ["whitehills"], "capgemini-hinjewadi": ["capgemini"], "efc-limited": ["efc"], "flip-spaces": ["flip-spaces"], "hyatt-pune": ["hyatt"],
+  "marvel-viman-nagar": ["marvel-realtors"], "sharayu-toyota": ["sharayu-toyota"], "tata-communications": ["tata-communications"],
+  "tech-mahindra": ["tech-mahindra"], "ahura-punawale": ["ahura"], "india-bulls": ["indiabulls"], "merlin-bhingarwala": ["merlin"],
+  "msedcl-lavasa": ["mahavitaran"], "bvg-india": ["bvg"], "dct-global": ["dct-global"], "khed-sez": ["khed-city"],
+};
+export type Row = { logos: string[];  name: string; work: string; rating: string; place: string; href: string; photo: string };
 export const SECTOR_ROWS: { sector: string; rows: Row[] }[] = DIRECTORY.map((g) => ({
   sector: g.sector,
   rows: g.entries.map((e) => {
     const p = projectBySlug(e.projects.find((x) => PHOTO[x.slug])!.slug)!, many = e.projects.length > 1;
     return {
+      logos: LOGO[p.slug] ?? [],
       name: e.name.replace(/ (Engineering Project )?Pvt\. Ltd\.| Ltd\.| Limited| LLP/g, ""), photo: `/projects/${PHOTO[p.slug]}.jpg`,
       href: many ? `/projects?sector=${g.sector}` : `/projects/${p.slug}`,
       work: many ? `${e.projects.length} projects: lines, substations and cabling` : p.work ?? p.title,

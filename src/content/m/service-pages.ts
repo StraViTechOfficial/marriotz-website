@@ -24,9 +24,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     short: "One contractor for the complete electrical scope of your site.",
     sub: "All the electrical work for factories, commercial buildings and housing, under one contract.",
     photo: {
-      src: "/services/turnkey.webp",
-      pos: "30% 35%",
-      alt: "Electrician in a yellow helmet working on a wall unit"
+      src: "/photos/stock/svc-turnkey-transformer.jpg",
+      pos: "50% 45%",
+      alt: "Large power transformer with its high-voltage connections"
     },
     heading: "One contractor for the complete electrical scope",
     overview: "We design, supply, install and test the complete system, and arrange the approvals it needs. Our own engineers run every stage, so you deal with one team from the first drawing to switch-on, and we can maintain it after handover.",
@@ -61,9 +61,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     items: [
       {
         id: "ht-and-lt-systems",
-        photo: "/services/bus-duct.webp",
+        photo: "/photos/stock/svc-panel-hall.jpg",
         pos: "50% 50%",
-        alt: "Panels and bus duct in a switch room",
+        alt: "Long row of control panels in a bright switch room",
         title: "HT and LT systems",
         text: "The full power system for your site, from the incoming high-voltage supply to the last distribution board.",
         points: [
@@ -261,9 +261,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "lilo-and-bay-extension",
-        photo: "/services/bushings.webp",
-        pos: "50% 60%",
-        alt: "High-voltage bushings in a yard",
+        photo: "/photos/stock/svc-line-entry.jpg",
+        pos: "50% 40%",
+        alt: "Overhead lines coming down to a steel frame in a substation yard",
         title: "LILO and bay extension",
         text: "Loop in, loop out: an existing line is opened and run through your substation. A bay extension adds one more connection point.",
         points: [
@@ -297,9 +297,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "ht-cable-rmu-and-metering",
-        photo: "/services/cable-trench.webp",
-        pos: "50% 60%",
-        alt: "Cable laid in an open trench",
+        photo: "/photos/stock/svc-ht-cable-drums.jpg",
+        pos: "50% 45%",
+        alt: "Drums of thick red power cable beside a road",
         title: "HT cable, RMU (ring main unit) and metering kiosk",
         text: "The cable, ring main unit and meter cabinet that bring 11 to 33 kV supply onto your site.",
         points: [
@@ -469,9 +469,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "motor-control-centre",
-        photo: "/services/motor-starters.webp",
-        pos: "50% 50%",
-        alt: "Motor starters with wiring",
+        photo: "/photos/stock/svc-mcc-panels.jpg",
+        pos: "60% 50%",
+        alt: "Long blue panel with a separate drawer and switch for each circuit",
         title: "MCC panels (motor control centre)",
         text: "One panel that starts, stops and protects many motors.",
         points: [
@@ -523,9 +523,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "plc-scada-and-control-desk",
-        photo: "/services/control-desk.webp",
-        pos: "50% 50%",
-        alt: "Operator control desk",
+        photo: "/photos/stock/svc-scada-room.jpg",
+        pos: "50% 45%",
+        alt: "Operator at a desk in front of a wall of control screens",
         title: "PLC panels, SCADA and control desk",
         text: "A PLC runs equipment automatically, SCADA shows it on a screen, and the desk is where the operator works.",
         points: [
@@ -555,9 +555,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "amf-changeover-and-synchronising-panels", // PHOTO: placeholder, team to choose a DG / changeover panel photo
-        photo: "/services/switch-room.webp",
-        pos: "50% 50%",
-        alt: "Finished switch room with a long row of panels",
+        photo: "/photos/stock/svc-generators-pune.jpg",
+        pos: "30% 50%",
+        alt: "Rows of green diesel generators in a yard",
         title: "AMF, changeover and DG synchronising panels",
         text: "Panels that start the generator when the grid fails, switch the load across, and run two or more generators together.",
         points: [
@@ -657,9 +657,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
     items: [
       {
         id: "load-sanction",
-        photo: "/services/metering-kiosk.webp",
-        pos: "50% 50%",
-        alt: "Metering kiosk at a site",
+        photo: "/photos/stock/svc-load-papers.jpg",
+        pos: "70% 50%",
+        alt: "Man at a desk checking papers with a pen",
         title: "Load sanction",
         text: "The utility's written agreement to supply the load you need.",
         points: [
@@ -675,9 +675,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "plan-approval",
-        photo: "/services/single-line-diagram.webp",
-        pos: "50% 50%",
-        alt: "Electrical single-line diagram",
+        photo: "/photos/stock/svc-plan-check.jpg",
+        pos: "60% 50%",
+        alt: "Engineer in a white helmet checking a large drawing",
         title: "Plan approval",
         text: "The Electrical Inspector (CEIG) checks the drawings before the work is built.",
         points: [
@@ -693,9 +693,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "testing",
-        photo: "/services/testing.webp",
-        pos: "50% 50%",
-        alt: "Two workers in helmets preparing equipment for testing",
+        photo: "/photos/stock/svc-panel-probe.jpg",
+        pos: "40% 50%",
+        alt: "Gloved hands testing a panel with meter probes",
         title: "Testing",
         text: "Checks that prove the equipment is safe and correct before power is switched on.",
         points: [
@@ -711,9 +711,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "electrical-inspection",
-        photo: "/services/switch-room.webp",
-        pos: "40% 50%",
-        alt: "Finished switch room with a long row of panels",
+        photo: "/photos/stock/svc-inspection-notes.jpg",
+        pos: "0% 50%",
+        alt: "Man writing notes in front of an open electrical panel",
         title: "Electrical inspection",
         text: "The Electrical Inspector visits and checks the finished work.",
         points: [
@@ -729,9 +729,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "charging-permission",
-        photo: "/services/iljin-gate.webp",
-        pos: "50% 60%",
-        alt: "Garland on the gate of a new high-voltage yard",
+        photo: "/photos/stock/svc-control-buttons.jpg",
+        pos: "55% 55%",
+        alt: "Control desk with green and red push buttons",
         title: "Charging permission",
         text: "Written permission to switch the installation on. It is the last step before power reaches your site.",
         points: [
@@ -747,9 +747,9 @@ export const SERVICE_PAGES: ServicePageData[] = [
       },
       {
         id: "maintenance", // PHOTO: placeholder, team to choose a maintenance / thermography photo
-        photo: "/services/ht-transformer.webp",
-        pos: "50% 50%",
-        alt: "Power transformer in a yard",
+        photo: "/photos/stock/svc-line-maintenance.jpg",
+        pos: "60% 50%",
+        alt: "Lineman in a helmet, face shield and harness working on high-voltage equipment",
         title: "Maintenance after switch-on",
         text: "Regular care for HT installations once they are live.",
         points: [

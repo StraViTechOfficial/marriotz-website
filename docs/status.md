@@ -3,10 +3,11 @@
 Replace this file's contents as work moves. Never append history.
 
 **Updated:** 24 December 2026, evening
-**Phase:** Home's logo opening and the film timing are built, tested and committed locally, **not pushed or published**. The live preview https://marriotz-website.vercel.app is at `119aed1` (hidden from Google). Next: publish, then move marriotz.com to it.
+**Phase:** **marriotz.com now serves this site** (since 24 Dec 2026), at `119aed1`: without the logo opening and still closed to Google. The opening and film timing are committed locally, not pushed or published.
 **Pages:** Home, /about, /services + 4, /projects + 40, /gallery, /quality-safety, /clients, /contact, /privacy-policy. /oldhome is deleted. All hidden from Google until launch.
 
 ## THIS ROUND
+- **Photos (24 Dec, evening):** Irfan's stock photos applied, mixed with the client's own; rule and choices in the last entry of `docs/decisions.md`. Main before it: branch `main-before-photos-2026-12-24` (to go back: point main at it). `tools/gallery-test.cjs` now expects 41 cards. Not yet judged: gallery frame pacing at 4x slower CPU (the machine was loaded); the `reduced motion` case of the gallery test is flaky. `tools/.desk-lock` was saved again after this round.
 - **Phones:** every page redesigned below 900 px; laptop unchanged except the footer's privacy link, the Quality safety photo and the two spellings. Rules: `docs/handoff/phone-brief.md`.
 - **Enquiry forms** send by SMTP: `src/app/actions/enquiry.ts`, `src/lib/mail.ts`, `src/components/forms/useEnquiry.tsx`. Tested with a dummy mailbox, not yet with Zoho. Settings: `.env.example`.
 - **Home's opening:** `src/components/home3/opening.ts`, run by `ui/HeadScript.tsx`. See it again with `/?opening`. Test: `OPENING=1 tools/phone.sh opening-test.cjs`; other tests treat it as seen (`tools/kit.cjs`). The hero film waits for it (`home2/HeroVideo.tsx`). The other ideas: `research/entrance-library/README.md`.
@@ -15,9 +16,9 @@ Replace this file's contents as work moves. Never append history.
 
 ## NEXT
 Read `research/domain-move.md` (internal: plan, records as found, the prompt for the browser extension).
-1. He was asked: "push and publish this version, then add marriotz.com and www to the Vercel project?" No answer yet. On his yes, do both.
+1. On his yes: publish the local commit and set `SITE_LIVE=1` (Production) in the same go. marriotz.com says noindex until then, so do not leave it long.
    Publish: push main, fresh clean clone of main in a scratch folder, `vercel link --project marriotz-website --scope krisha-project`, `vercel deploy --prod`. Never run `vercel` from this folder. The CLI is not on PATH: `~/.npm/_npx/67eb4586ca667318/node_modules/.bin/vercel` (signed in). Then test the public address with `BASE=`.
-2. Put Vercel's two DNS values into the prompt, give it to him, then check the domain, https, www, old links and email records.
+2. Domain moved and checked (https, www, old links, email records). Keep the old Firebase site a week or two.
 3. On his word: `SITE_LIVE=1`, deploy again, Search Console (`docs/seo.md`).
 4. He tries the site on a real phone. Never tested on one, nor on iPhone Safari.
 

@@ -42,7 +42,7 @@ export function AboutPage() {
             </dl>
             <div className={s.headCta} data-head-rise><Cta href="#contact">Discuss your project</Cta></div>
           </div>
-          <div className={s.headPhotos} data-deck data-par="-40" role="group" aria-roledescription="slideshow" aria-label="Marriotz site photos">
+          <div className={s.headPhotos} data-deck data-par="-40" role="group" aria-roledescription="slideshow" aria-label="Photos of electrical work">
             {HEAD.deck.map((p, i) => (
               <figure key={p.src} className={s.deckCard} data-card data-slot={i === 0 ? "big" : i === 1 ? "small" : "off"} aria-hidden={i > 1 ? true : undefined}>
                 <div className={s.deckIn} {...(i < 2 ? { "data-open": "" } : {})}>
@@ -65,7 +65,7 @@ export function AboutPage() {
       {/* 2. Our company: profile and the company at a glance */}
       <section className={s.who} aria-labelledby="company-title">
         <div className={`wrap ${s.whoGrid}`}>
-          <Photo src="/photos/yard-control-room.jpg" alt="A substation yard beside its control room" sizes="(max-width: 900px) 100vw, 40vw" cls={s.whoPhoto} />
+          <Photo src="/photos/stock/about-company-crew-2.jpg" alt="A crew in helmets and safety vests on a building site" sizes="(max-width: 900px) 100vw, 40vw" cls={s.whoPhoto} />
           <div className={s.whoText}>
             <h2 id="company-title" className={s.h2} data-rise>{COMPANY.title}</h2>
             {COMPANY.paras.map((t) => <p key={t.slice(0, 20)} className={s.body} data-rise>{t}</p>)}
@@ -88,7 +88,7 @@ export function AboutPage() {
             </figcaption>
           </figure>
           <div className={s.founderPhoto} data-settle>
-            <Photo src="/photos/unloading-transformer.jpg" alt="A Marriotz crew guiding a transformer off a truck" sizes="(max-width: 900px) 100vw, 36vw" />
+            <Photo src="/photos/stock/about-pune-towers.jpg" alt="Looking up at tall buildings in Pune" sizes="(max-width: 900px) 100vw, 36vw" />
           </div>
         </div>
       </section>
@@ -187,12 +187,12 @@ export function AboutPage() {
       <nav className={s.next} aria-label="More about Marriotz">
         <div className={`wrap ${s.nextGrid}`} data-rise-group>
           <Link href="/quality-safety" className={s.tile} data-rise>
-            <span className={s.tilePhoto}><Image src="/photos/breaker-board.jpg" alt="" fill sizes="160px" /></span>
+            <span className={s.tilePhoto}><Image src="/photos/stock/about-tile-helmet.jpg" alt="" fill sizes="160px" /></span>
             <span className={s.tileText}><b>Quality and safety</b><span>How work is checked, tested and done safely on site</span></span>
             <span className={s.tileGo} aria-hidden="true">→</span>
           </Link>
           <Link href="/projects?view=map#project-map" className={s.tile} data-rise>
-            <span className={s.tilePhoto}><Image src="/photos/rastapeth-dtc.jpg" alt="" fill sizes="160px" /></span>
+            <span className={s.tilePhoto}><Image src="/projects/dc-4.jpg" alt="" fill sizes="160px" /></span>
             <span className={s.tileText}><b>Our electrical projects</b><span>See them on the map, by district and kind of work</span></span>
             <span className={s.tileGo} aria-hidden="true">→</span>
           </Link>

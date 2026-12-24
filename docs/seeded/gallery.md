@@ -1,3 +1,5 @@
+> **Superseded on 24 Dec 2026 (evening).** The gallery is now 14 opening photos and 41 cards: stock plus 26 of the photos below. The current list is `src/content/m/gallery.ts`; the reasons are in `docs/decisions.md`. What follows describes the 73-photo page before that.
+
 # Gallery: what is shown and what was left out (24 Dec 2026)
 
 `/gallery` shows **73 photos**, all from marriotz.com. 67 are project photos (the project pages use 130); the rest are larger files from its services, slider and about pages. List and order: `src/content/m/gallery.ts`.

@@ -43,6 +43,7 @@
 .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: clamp(1.25rem, 3vw, 2rem); list-style: none; border-top: 1px solid var(--ink); }
 .steps li { display: grid; gap: 0.35rem; align-content: start; padding: 1.25rem clamp(1rem, 2.5vw, 2rem) 0 0; }
 .steps li + li { padding-left: clamp(1rem, 2.5vw, 2rem); border-left: 1px solid var(--line); }
+.stepPhoto { display: block; width: 100%; height: clamp(12rem, 20vw, 19rem); margin-bottom: 0.9rem; object-fit: cover; object-position: 50% 0; }
 .steps span { font-size: clamp(1.8rem, 2.8vw, 2.5rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1; color: var(--brand); font-variant-numeric: tabular-nums; }
 .steps b { margin-top: 0.4rem; font-size: 1.1rem; font-weight: 650; }
 .steps p { font-size: 0.94rem; line-height: 1.55; color: var(--muted); }
@@ -117,6 +118,7 @@
   .steps span { grid-row: 1 / 3; font-size: 1.9rem; }
   .steps b { margin-top: 0.25rem; }
   .steps p { grid-column: 2; font-size: 1rem; }
+  .stepPhoto { grid-column: 2; grid-row: 3; height: auto; aspect-ratio: 3 / 2; margin: 0.6rem 0 0; }
   .steps li:not(:last-child)::before, .steps li:not(:last-child)::after { content: ""; position: absolute; left: 0.95rem; top: 2.4rem; bottom: 0.5rem; width: 2px; background: var(--line); }
   .steps li:not(:last-child)::after { background: var(--brand); transform-origin: 50% 0; }
 

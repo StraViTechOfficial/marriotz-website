@@ -5,13 +5,13 @@ import sh from "@/components/home3/shared.module.css";
 import s from "./ProjectsPage.module.css";
 
 // /projects: every project named on marriotz.com, to browse by sector, kind of work, district and status.
-// Head (title, one line, three of the client's site photos), then the browser: a photo grid first, the district
+// Head (title, one line, three stock photos), then the browser: a photo grid first, the district
 // map one click away (the same explorer as Home), then the contact band. The one movement: after each filter
 // change the matching cards settle in. Without JS: all 40 cards.
 const PHOTOS = [
-  { src: "/photos/yard-control-room.jpg", alt: "Fenced switchyard with current transformers beside a small control room", w: 1000 },
-  { src: "/photos/whitehills-transformer.jpg", alt: "Crew working on top of a transformer just set on its plinth", w: 500 },
-  { src: "/photos/cable-trench.jpg", alt: "Two HT cables laid along a trench in red soil", w: 500 },
+  { src: "/photos/stock/proj-head-substation.jpg", alt: "Outdoor substation with steel structures, insulators and overhead wires", w: 1200 },
+  { src: "/photos/stock/proj-head-crew.jpg", alt: "Three men in helmets working on a power line from lift buckets", w: 1200 },
+  { src: "/photos/stock/proj-head-panel-open.jpg", alt: "Open electrical panel with neat rows of wiring", w: 1200 },
 ];
 
 export function ProjectsPage() {

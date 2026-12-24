@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CONTACT } from "@/content/m/company";
 import { Cta } from "@/components/home3/kit";
 import { Icon, WhatsAppGlyph } from "@/components/ui/Icon";
@@ -14,9 +15,9 @@ const MAP_CID = "11839823102170653776";
 const MAP_EMBED = `https://www.google.com/maps?cid=${MAP_CID}&z=15&output=embed`;
 const MAP_OPEN = `https://www.google.com/maps?cid=${MAP_CID}`;
 const STEPS = [
-  { title: "An engineer calls you back", text: "About the site, the load you need and the supply you have now." },
-  { title: "Site visit and load study", text: "Where the job needs it, before anything is priced." },
-  { title: "Scope and quotation", text: "What we will supply and do, the approvals it needs, and the price." },
+  { title: "An engineer calls you back", photo: "con-formal-call", alt: "A man in a suit on a phone call at a desk, writing notes", text: "About the site, the load you need and the supply you have now." },
+  { title: "Site visit and load study", photo: "con-site-notes", alt: "A man in a helmet and safety vest writing notes on a clipboard inside an industrial building", text: "Where the job needs it, before anything is priced." },
+  { title: "Scope and quotation", photo: "con-quotation", alt: "A man working out figures on a calculator, over technical drawings", text: "What we will supply and do, the approvals it needs, and the price." },
 ];
 
 export function ContactPage() {
@@ -44,7 +45,7 @@ export function ContactPage() {
           <h2 id="next-title" className={s.h3}>What happens after you send</h2>
           <ol className={s.steps}>
             {STEPS.map((st, i) => (
-              <li key={st.title}><span>{String(i + 1).padStart(2, "0")}</span><b>{st.title}</b><p>{st.text}</p></li>
+              <li key={st.title}><Image className={s.stepPhoto} src={`/photos/stock/${st.photo}.jpg`} alt={st.alt} width={1400} height={1050} sizes="(max-width: 899px) 90vw, 32vw" /><span>{String(i + 1).padStart(2, "0")}</span><b>{st.title}</b><p>{st.text}</p></li>
             ))}
           </ol>
         </div>

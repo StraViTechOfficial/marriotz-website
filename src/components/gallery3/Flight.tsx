@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { FLIGHT, GALLERY, SHOTS } from "@/content/m/gallery";
+import { CARDS, FLIGHT, GALLERY, SHOTS } from "@/content/m/gallery";
 import s from "./Gallery.module.css";
 
 /*
@@ -27,17 +27,24 @@ function pose(i: number, cam: number) {
 }
 
 /*
-  Upright screens get their own flight, from the same elements: eleven photos instead of twenty-four, nearly as wide as the screen,
+  Upright screens get their own flight, from the same elements: eleven photos instead of fourteen, nearly as wide as the screen,
   hung high and low in turn so both halves stay full. The last one stops in front of the reader, just above the statement.
   Nothing here runs on laptops. The first five are the laptop's first five, so they load early on both; the rest load as they come near.
 */
 const UPRIGHT = "(max-width: 899px) and (max-aspect-ratio: 1/1)";
 const P_GAP = 0.5, P_NEAR = 1.14, P_FAR = 3.6, P_HIDE = 0.58;
 const P_ROWS: [file: string, x: number, y: number, w: number, r: number][] = [
-  ["about-18-1", 7, 13, 92, 1.12], ["Iljin-3", -24, -33, 88, 0.86], ["switchyard", 27, -36, 96, 1.2],
-  ["Walchandnagar-1", -26, 34, 88, 1], ["EVIO-3", 24, 38, 88, 0.95], ["yard-control-room", -20, -33, 94, 1.05],
-  ["dc-2", 25, 31, 88, 0.86], ["Linear-3", 23, -34, 88, 0.86], ["bus-duct", -22, 33, 94, 1],
-  ["Accurate-1", -24, -34, 88, 0.86], ["services-5-15", 0, 9, 88, 0.76],
+  ["gal-transformer-pole", 7, 13, 92, 1.3],
+  ["gal-glass-insulators", -24, -33, 88, 1.3],
+  ["gal-panel-display", 27, -36, 90, 1.3],
+  ["gal-pole-switch", -26, 34, 80, 0.86],
+  ["gal-cable-pipes", 24, 38, 88, 1],
+  ["gal-transformer-crew", -20, -33, 88, 0.95],
+  ["gal-line-tower", 25, 31, 88, 1.3],
+  ["gal-panel-rack", 23, -34, 80, 0.86],
+  ["gal-breaker-poles", -22, 33, 88, 0.95],
+  ["gal-concrete-pole", -24, -34, 80, 0.9],
+  ["about-18-1", 0, 9, 88, 1.3],
 ];
 const PHONE = P_ROWS.map(([file, x, y, w, r]) => {
   const i = FLIGHT.findIndex((f) => SHOTS[f.shot].src.endsWith(`/${file}.jpg`));
@@ -134,7 +141,7 @@ export function Flight({ open }: { open: (shot: number) => void }) {
   return (
     <section ref={root} className={s.flight} aria-label="Opening">
       <div className={s.stage}>
-        {/* The same photos are cards further down, with names: here they are for the eye and the pointer only */}
+        {/* For the eye and the pointer. With a keyboard or a screen reader they come after the cards' own photos in the viewer */}
         <div aria-hidden="true" onPointerLeave={() => setName(undefined)}>
           {FLIGHT.map((f, i) => {
             const at = pose(i, 0), k = spot[i], up = k < 0 ? undefined : poseUpright(k, 0), shape = PHONE[k];
@@ -156,7 +163,7 @@ export function Flight({ open }: { open: (shot: number) => void }) {
         <div className={`wrap ${s.front}`}>
           <div ref={head}><h1>{GALLERY.title}</h1></div>
           <div className={s.row}>
-            <a href="#photos">Go to all {SHOTS.length} photos</a>
+            <a href="#photos">See {CARDS.length} more photos</a>
             <button type="button" className={s.pause} 
               onClick={() => { setPaused(!paused); dispatchEvent(new CustomEvent("sky-pause", { detail: !paused })); }}>
               {paused ? "Play motion" : "Pause motion"}

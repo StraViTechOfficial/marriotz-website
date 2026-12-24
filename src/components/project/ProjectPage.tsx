@@ -26,6 +26,10 @@ export function ProjectPage({ p }: { p: Project }) {
     { k: "Status", v: p.status },
   ].filter(Boolean) as { k: string; v: string }[];
   const [first, ...rest] = p.photos;
+  // A stock photo is tagged on the picture itself; the client's own photos need no tag
+  const stock = (src: string) => src.startsWith("/photos/stock/");
+  const alt = (src: string, n: number) => `${p.title}: ${stock(src) ? "representative photo" : "site photograph"}${n ? ` ${n + 1}` : ""}`;
+  const tag = (src: string) => (stock(src) ? <figcaption className={s.rep}>Representative photo</figcaption> : null);
   const related = relatedTo(p);
   const here = PROJECTS.indexOf(p), n = PROJECTS.length;
   const next = PROJECTS[(here + 1) % n], prev = PROJECTS[(here - 1 + n) % n];
@@ -51,9 +55,9 @@ export function ProjectPage({ p }: { p: Project }) {
 
       <div className={`wrap ${s.top}`}>
         <PhotoRail className={`${s.photos} ${rest.length ? "" : s.single}`} count={p.photos.length} label={`${p.title}: photographs`}>
-          <figure className={s.main}><Image src={first} alt={`${p.title}: site photograph`} fill priority sizes="(max-width: 899px) min(86vw, 24rem), 60vw" /></figure>
+          <figure className={s.main}><Image src={first} alt={alt(first, 0)} fill priority sizes="(max-width: 899px) min(86vw, 24rem), 60vw" />{tag(first)}</figure>
           {rest.map((src, i) => (
-            <figure key={src} className={i < 4 ? s.small : s.extra}><Image src={src} alt={`${p.title}: photograph ${i + 2}`} fill sizes="(max-width: 899px) min(86vw, 24rem), 20vw" /></figure>
+            <figure key={src} className={i < 4 ? s.small : s.extra}><Image src={src} alt={alt(src, i + 1)} fill sizes="(max-width: 899px) min(86vw, 24rem), 36vw" />{tag(src)}</figure>
           ))}
         </PhotoRail>
         <aside className={s.facts} aria-label="Project facts">

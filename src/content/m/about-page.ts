@@ -12,14 +12,14 @@ export const HEAD = {
     { v: "45+", k: "Clients served" },
     { v: "60+", k: "Team members" },
   ],
-  // The photo deck, people at work early. From marriotz.com; captions say what is in the frame.
+  // The photo deck, people at work early. Free stock except hv-breaker; captions say what is in the frame and never claim a project.
   deck: [
-    { src: "/projects/Sliderbanner-4.jpg", alt: "Line gantries, isolators and breakers in a substation yard" },
-    { src: "/projects/Iljin-3.jpg", alt: "Fitters on a line structure, Iljin Global India" },
-    { src: "/projects/Sliderbanner-1.jpg", alt: "LT panels in a switch room" },
-    { src: "/projects/Khed-2.jpg", alt: "An engineer in the Khed SEZ substation yard" },
+    { src: "/photos/stock/about-solar-crew-2.jpg", alt: "A crew with a solar panel" },
+    { src: "/photos/stock/about-yard.jpg", alt: "Line gantries in a substation yard" },
+    { src: "/photos/stock/about-panel-electrician.jpg", alt: "An electrician working inside a panel" },
+    { src: "/photos/stock/about-switch-room.jpg", alt: "Rows of panels in a switch room" },
     { src: "/photos/hv-breaker.jpg", alt: "HV breakers in a switchyard" },
-    { src: "/photos/bus-duct.jpg", alt: "Bus duct running over LT panels" },
+    { src: "/photos/stock/about-city-lines-2.jpg", alt: "Transmission towers beside a city" },
   ],
 };
 
@@ -59,13 +59,13 @@ export const LEADERSHIP = {
 // Mission, vision and commitment: tabs with the timed amber bar
 export type Statement = { tab: string; sub: string; text: string; more: string; photo: string; alt: string };
 export const PURPOSE: Statement[] = [
-  { tab: "Mission", sub: "Why we work", photo: "/projects/Khed-1.jpg", alt: "A 33/11 kV substation yard at Khed SEZ",
+  { tab: "Mission", sub: "Why we work", photo: "/photos/stock/about-mission-city.jpg", alt: "A city lit up in the evening",
     text: "To deliver superior solutions that enhance performance, ensure efficiency, and maximize operational capacity.", // marriotz.com
     more: "We specialize in executing turnkey electrification projects, built on a foundation of sincerity, technical expertise, and dedication." }, // marriotz.com
-  { tab: "Vision", sub: "Where we are going", photo: "/photos/switchyard.jpg", alt: "A switchyard under a clear sky",
+  { tab: "Vision", sub: "Where we are going", photo: "/photos/stock/about-vision-engineer.jpg", alt: "An engineer looking ahead in front of a power line tower",
     text: "To be the electrical contractor that industry, utilities and builders call first: for safe work, clean approvals and power switched on when promised.", // SEED (about.ts)
     more: "Growing from Pune across India, one well-built project at a time." }, // SEED
-  { tab: "Commitment", sub: "What we promise", photo: "/photos/whitehills-transformer.jpg", alt: "A transformer being set on its plinth",
+  { tab: "Commitment", sub: "What we promise", photo: "/photos/stock/about-commitment-engineer.jpg", alt: "An engineer in helmet and safety vest holding a checklist",
     text: "We are committed to engineering excellence and delivering results that speak for themselves.", // marriotz.com
     more: "Our commitment to excellence ensures optimal performance, efficiency, and long-term value for every client." }, // marriotz.com
 ];
@@ -73,13 +73,13 @@ export const PURPOSE: Statement[] = [
 // Values named on marriotz.com: "built on a foundation of sincerity, technical expertise, and dedication" and a
 // "client-focused approach". The line under each is SEED.
 export const VALUES = [
-  { title: "Sincerity", photo: "/photos/cable-trench.jpg", alt: "HT cables laid in a trench",
+  { title: "Sincerity", photo: "/photos/stock/about-plans-on-site.jpg", alt: "Two men going over drawings at a site",
     text: "Straight answers on scope, cost and time, and the work done the way it was agreed." },
-  { title: "Technical expertise", photo: "/photos/breaker-board.jpg", alt: "Breakers wired and labelled in a distribution board",
+  { title: "Technical expertise", photo: "/photos/stock/about-expertise-meter-2.jpg", alt: "Testing a panel with a meter, in protective gloves",
     text: "Design, estimation and supervision done in-house, from LT panels to EHV lines." },
-  { title: "Dedication", photo: "/photos/iljin-gate.jpg", alt: "A new substation gate garlanded on the day of charging",
+  { title: "Dedication", photo: "/photos/stock/about-site-worker.jpg", alt: "A worker in helmet and safety vest on a site",
     text: "A hard-working, experienced team that sees each job through to charging." },
-  { title: "Client focus", photo: "/photos/cable-tray.jpg", alt: "Cable trays installed in an office building",
+  { title: "Client focus", photo: "/photos/stock/about-client-handshake.jpg", alt: "Two men shaking hands outside a building",
     text: "A professional approach, measured by the client's complete satisfaction." },
 ];
 

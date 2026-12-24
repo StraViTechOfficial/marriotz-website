@@ -7,15 +7,15 @@
 export const Q_HEAD = {
   title: "Electrical testing, quality and safety",
   lead: "Our engineers test every installation before power goes on. For HT supply, the utility also checks the connection and the Electrical Inspector (CEIG) inspects the work. On site, crews work under a permit with a supervisor present.",
-  photo: { src: "/photos/men-on-transformer.jpg", alt: "Marriotz crew in helmets on a distribution transformer set on its plinth" },
+  photo: { src: "/photos/stock/qual-panel-engineer.jpg", alt: "An engineer in a helmet, gloves and safety glasses checking an electrical cabinet" },
 };
 
 export type Kit = { name: string; photo: string; alt: string; tests: string[]; record: string };
 export const TESTS: Kit[] = [
   {
     name: "Transformer",
-    photo: "/projects/Khed-3.jpg",
-    alt: "Power transformer in the Khed SEZ substation yard",
+    photo: "/photos/stock/qual-transformer-bushings.jpg",
+    alt: "Bushings on top of a power transformer under a blue sky",
     tests: [
       "Insulation resistance (megger) test and polarisation index",
       "Turns ratio test and vector group test",
@@ -28,8 +28,8 @@ export const TESTS: Kit[] = [
   },
   {
     name: "HT cable",
-    photo: "/photos/cable-trench.jpg",
-    alt: "Two HT cables laid along a trench in red soil",
+    photo: "/photos/stock/qual-ht-cable-prep.jpg",
+    alt: "Gloved hands preparing the end of a high-voltage cable in a trench",
     tests: [
       "Insulation resistance (megger) test before and after the high-voltage test",
       "High-voltage (hipot) test of the insulation, as specified",
@@ -40,8 +40,8 @@ export const TESTS: Kit[] = [
   },
   {
     name: "HT panels & VCB",
-    photo: "/projects/EVIO-4.jpg",
-    alt: "Row of HT panels in a switch room",
+    photo: "/photos/stock/qual-ht-panels-breaker.jpg",
+    alt: "A row of HT panels with a circuit breaker pulled out on its trolley",
     tests: [
       "Insulation resistance of breakers and busbars",
       "Breaker contact resistance test",
@@ -54,8 +54,8 @@ export const TESTS: Kit[] = [
   },
   {
     name: "Earthing",
-    photo: "/projects/orbittal-Alfa-3.jpg",
-    alt: "Earth mat conductors laid in a grid in the soil before backfilling",
+    photo: "/photos/stock/qual-earth-rod.jpg",
+    alt: "Green and yellow earth wire clamped to an earth rod in the ground",
     tests: [
       "Earth resistance test of each earth pit and the earth mat",
       "Continuity of every equipment earth connection",
@@ -65,8 +65,8 @@ export const TESTS: Kit[] = [
   },
   {
     name: "LT panels & bus duct",
-    photo: "/photos/bus-duct.jpg",
-    alt: "LT panels in a plant room with bus duct running overhead",
+    photo: "/photos/stock/qual-busbar-meter.jpg",
+    alt: "A gloved hand and a clamp meter at the busbars of an LT panel",
     tests: [
       "Insulation resistance of busbars and outgoing feeders",
       "Tightness of bolted busbar joints",
@@ -84,8 +84,7 @@ export const CHECKS = [
 ];
 
 export const SAFETY = {
-  // Stock photo, until the client sends one of a crew in full PPE
-  photo: { src: "/img/about/electrician-panel.jpg", alt: "An electrician in a helmet, safety glasses and gloves working on a meter" },
+  photo: { src: "/photos/stock/qual-harness.jpg", alt: "A worker in a helmet and full-body harness on a ladder" },
   points: [
     { title: "Permit to work and lockout (LOTO)", text: "No circuit is touched until it is isolated, locked, tested dead and earthed, under a written permit." },
     { title: "Toolbox talk", text: "A short briefing on the day's tasks and hazards before work starts." },

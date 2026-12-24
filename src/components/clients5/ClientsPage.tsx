@@ -11,14 +11,14 @@ import s from "./ClientsPage.module.css";
 
 // /clients (24 Dec 2026). Site photo with the title and every logo on the first screen; six major clients pass a
 // heading that stays; every client by sector, lighting up as the list goes by; what clients say; contact.
-// Facts are from projects.ts. Photos are 500 px, so no card is wider than about 420 px on a laptop.
+// Facts are from projects.ts. Every photo is the client's own, 500 px, so no card is wider than about 420 px on a laptop.
 const MAJOR = [
-  { logo: "khed-city", name: "Khed SEZ", facts: ["33/11 kV", "20 MVA"], work: "Two substations and a 33 kV overhead line", place: "Rajgurunagar, Pune", photo: "Khed-3", href: "/projects/khed-sez" },
-  { logo: "iljin-india", name: "Iljin Global India", facts: ["132 kV", "16 MVA"], work: "Supply upgraded from 22 kV", place: "Kesurdi MIDC, Satara", photo: "Iljin-1", href: "/projects/iljin-kesurdi" },
-  { logo: "tata-communications", name: "Tata Communications", facts: ["22 & 11 kV", "2.5 + 2 MVA"], work: "External and internal electrification", place: "Pune", photo: "tata-2", href: "/projects/tata-communications" },
-  { logo: "nipro", name: "Nipro India", facts: ["132 kV"], work: "Transmission line and substation bay", place: "Shirwal, Satara", photo: "Nipro-3", href: "/projects/nipro-shirwal" },
-  { logo: "mahavitaran", name: "MSEDCL (Mahavitaran)", facts: ["33 kV", "8 projects"], work: "Lines, substations and cabling", place: "Pune, Palghar, Thane and Ratnagiri", photo: "sms-1", href: "/projects?sector=Utility" },
-  { logo: "capgemini", name: "Capgemini India", facts: ["HT & LT"], work: "Cabling, panels and lighting", place: "Hinjewadi, Pune", photo: "Cap-1", href: "/projects/capgemini-hinjewadi" },
+  { logo: "khed-city", name: "Khed SEZ", facts: ["33/11 kV", "20 MVA"], work: "Two substations and a 33 kV overhead line", place: "Rajgurunagar, Pune", photo: "/projects/Khed-3.jpg", href: "/projects/khed-sez" },
+  { logo: "iljin-india", name: "Iljin Global India", facts: ["132 kV", "16 MVA"], work: "Supply upgraded from 22 kV", place: "Kesurdi MIDC, Satara", photo: "/projects/Iljin-3.jpg", href: "/projects/iljin-kesurdi" },
+  { logo: "tata-communications", name: "Tata Communications", facts: ["22 & 11 kV", "2.5 + 2 MVA"], work: "External and internal electrification", place: "Pune", photo: "/projects/tata-2.jpg", href: "/projects/tata-communications" },
+  { logo: "nipro", name: "Nipro India", facts: ["132 kV"], work: "Transmission line and substation bay", place: "Shirwal, Satara", photo: "/projects/Nipro-2.jpg", href: "/projects/nipro-shirwal" },
+  { logo: "mahavitaran", name: "MSEDCL (Mahavitaran)", facts: ["33 kV", "8 projects"], work: "Lines, substations and cabling", place: "Pune, Palghar, Thane and Ratnagiri", photo: "/projects/MSEDCL-Rastapeth-1.jpg", href: "/projects?sector=Utility" },
+  { logo: "capgemini", name: "Capgemini India", facts: ["HT & LT"], work: "Cabling, panels and lighting", place: "Hinjewadi, Pune", photo: "/projects/Cap-1.jpg", href: "/projects/capgemini-hinjewadi" },
 ];
 const QUOTES = ["Zurich Infra Structures Pvt. Ltd.", "Ajutech Pvt. Ltd.", "Bramha Multicon Pvt. Ltd.", "Stani Enterprises", "Sai Electricals", "YM Motors Pvt. Ltd."].map((n) => TESTIMONIALS.find((t) => t.client === n)!);
 const logo = (file: string) => LOGOS.find((l) => l.file === file)!;
@@ -63,7 +63,7 @@ export function ClientsPage() {
                   <Link href={c.href} prefetch={false}>
                     <span className={s.shot}>
                       <span className={s.shade} data-shade><span className={s.lift} data-lift>
-                        <Image data-drift="" src={`/projects/${c.photo}.jpg`} alt="" fill sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 420px" />
+                        <Image data-drift="" src={c.photo} alt="" fill sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 420px" />
                       </span></span>
                       <span className={s.mark}><Image src={`/clients/${l.file}.webp`} alt="" width={l.width} height={l.height} /></span>
                     </span>

@@ -43,8 +43,10 @@ export function PrivacyPage() {
           <p>{COMPANY.name}, {CONTACT.address.join(", ")}</p>
         </section>
         <section>
-          <h2>Photo credit</h2>
-          <p>The substation seen from above on the Home page: Saiphani02, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. It is not a Marriotz project.</p>
+          <h2>Photo credits</h2>
+          <p>The substation seen from above on the Services pages: Saiphani02, Wikimedia Commons, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
+          <p>Three photos on the Quality &amp; Safety page are from Wikimedia Commons, used under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. We changed them as noted, and our versions are shared under the same licence: <a href="https://commons.wikimedia.org/wiki/File:20200907-TransfoAbbruch029.jpg" target="_blank" rel="noopener">HT cable</a> by MHM55 (cropped), <a href="https://commons.wikimedia.org/wiki/File:Umspannwerk_Wienerberg_09.JPG" target="_blank" rel="noopener">HT panels</a> by Braveheart (cropped and brightened), and <a href="https://commons.wikimedia.org/wiki/File:Fil_de_terre_et_piquet_de_terre.jpg" target="_blank" rel="noopener">earth rod</a> by Cjp24 (cropped).</p>
+          <p>These photos do not show Marriotz projects.</p>
         </section>
       </div>
     </article>

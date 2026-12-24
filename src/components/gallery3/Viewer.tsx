@@ -87,10 +87,10 @@ export function Viewer({ list, at, go, close }: { list: number[]; at: number; go
       onCancel={(e) => { e.preventDefault(); close(); }}
       onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); }}
       onClick={(e) => { if (!(e.target as HTMLElement).closest("img, a, button, [data-text]")) close(); }}>
-      <div ref={track} className={s.big} data-large={x.big || undefined}
+      <div ref={track} className={s.big} data-large={x.large || undefined}
         onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY }; }}
         onPointerUp={(e) => { const o = down.current; down.current = null; if (!o || e.pointerType === "mouse" || innerWidth < 900) return; const dx = e.clientX - o.x; if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.clientY - o.y)) step(dx < 0 ? 1 : -1); }}>
-        {near.map((n) => <Image key={SHOTS[list[n]].src} src={SHOTS[list[n]].src} alt={n === at ? x.title : ""} aria-hidden={n !== at} data-on={n === at || undefined} data-side={n === at ? 0 : n === (at + 1) % list.length ? 1 : -1} fill loading="eager" sizes={SHOTS[list[n]].big ? "(max-width: 1100px) 100vw, 1100px" : "(max-width: 640px) 100vw, 640px"} draggable={false} />)}
+        {near.map((n) => <Image key={SHOTS[list[n]].src} src={SHOTS[list[n]].src} alt={n === at ? x.title : ""} aria-hidden={n !== at} data-on={n === at || undefined} data-side={n === at ? 0 : n === (at + 1) % list.length ? 1 : -1} fill loading="eager" sizes="(max-width: 1100px) 100vw, 1100px" draggable={false} />)}
       </div>
       <div className={s.foot}>
         <div data-text aria-live="polite">

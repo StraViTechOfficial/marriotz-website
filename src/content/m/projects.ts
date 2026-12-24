@@ -39,7 +39,7 @@ export const PROJECTS: Project[] = [
     meta: "132 kV transmission tower line, substation bay extension and MSETCL and MSEDCL approvals for Nipro India at Shirwal, Satara. Completed by Marriotz.",
     scope: "The approvals covered load sanction, plan approval and charging permission for the 132 kV substation, with MSETCL, MSEDCL, MIDC and PWD. On site, we extended the substation bay and built a 132 kV transmission tower line. The work gives Nipro a reliable, high-capacity supply for its operations.",
     deliverables: ["Liaisoning with MSETCL, MSEDCL, MIDC & PWD", "Load sanction & plan approvals", "Charging permission for 132 kV substation", "Substation bay extension", "132 kV transmission tower line"],
-    photos: ["/projects/Nipro-1.jpg", "/projects/Nipro-2.jpg", "/projects/Nipro-3.jpg"],
+    photos: ["/photos/stock/proj-tower-below.jpg", "/photos/stock/proj-yard-breakers.jpg", "/projects/Nipro-2.jpg"],
     featured: true,
   },
   {
@@ -56,7 +56,7 @@ export const PROJECTS: Project[] = [
     meta: "Two 33/11 kV substations with 5 MVA and 10 MVA transformers, bays and a 33 kV overhead line at Khed SEZ, Rajgurunagar, Pune. Completed by Marriotz.",
     scope: "The first substation has one incoming and six outgoing feeders, with two 5 MVA transformers. The second has two incoming and four outgoing feeders, with one 10 MVA transformer. The approvals covered load sanction, plan clearances and charging permission, with MSETCL, MSEDCL, MIDC and PWD.",
     deliverables: ["Liaisoning with MSETCL, MSEDCL, MIDC & PWD", "33/11 kV substation, 1 incomer & 6 outgoing, 2 × 5 MVA", "33/11 kV substation, 2 incomers & 4 outgoing, 1 × 10 MVA", "33/11 kV bay construction", "33 kV overhead line works"],
-    photos: ["/projects/Khed-1.jpg", "/projects/Khed-2.jpg", "/projects/Khed-3.jpg"],
+    photos: ["/projects/about-18-1.jpg", "/photos/stock/proj-substation-transformer.jpg"],
     featured: true,
   },
   {
@@ -72,7 +72,7 @@ export const PROJECTS: Project[] = [
     meta: "HT/LT lines, substations, feeder bays, RMUs and feeder pillars for MSEDCL's Vasai Division, Palghar, under the R-APDRP plan. Completed by Marriotz.",
     scope: "The work covered HT/LT lines, substations, feeder bays, ring main units (RMUs), feeder pillars and electrical panels. The aim of the plan was a more reliable supply, with lower losses, across the Vasai Division.",
     deliverables: ["HT/LT lines", "Substations & feeder bays", "Ring main units (RMUs)", "Feeder pillars", "Electrical panels"],
-    photos: ["/projects/sms-1.jpg", "/projects/sms-2.jpg", "/projects/sms-3.jpg"],
+    photos: ["/photos/stock/proj-sms-vasai.jpg", "/projects/sms-2.jpg"],
     featured: true,
   },
   {
@@ -88,7 +88,7 @@ export const PROJECTS: Project[] = [
     meta: "33 kV line shifting, a distribution transformer, a 22 kV system and MSEDCL load sanction for Lenzing Modi at Patalganga, Raigad. Completed by Marriotz.",
     scope: "We took down the existing 22 kV overhead lines to make room for the new layout. We then erected, tested and commissioned a 22 kV system for the plant.",
     deliverables: ["Liaisoning with MSEDCL for load sanction", "Shifting & erection of 33 kV line", "Distribution transformer centre (DTC)", "Dismantling of existing 22 kV lines", "Erection, testing & commissioning of 22 kV system"],
-    photos: ["/projects/Lenzing-1.jpg", "/projects/Lenzing-2.jpg", "/projects/Lenzing-3.jpg"],
+    photos: ["/photos/stock/proj-line-worker.jpg", "/photos/stock/proj-line-pole-blue.jpg", "/photos/stock/proj-line-monopole.jpg"],
     featured: true,
   },
   {
@@ -104,7 +104,7 @@ export const PROJECTS: Project[] = [
     meta: "22 kV and 11 kV overhead lines and distribution transformer centres for MSEDCL at Lavasa, Pune, under the RGGVY scheme. Completed by Marriotz.",
     scope: "The work covered erecting the poles, stringing the conductors and installing the transformers. MSEDCL's RPUC Pune Division ran the project.",
     deliverables: ["22 kV & 11 kV overhead lines", "Distribution transformer centres (DTCs)", "Pole erection & conductor stringing", "Transformer installation"],
-    photos: ["/projects/Msedcl-1.jpg", "/projects/Msedcl-2.jpg", "/projects/Msedcl-3.jpg"],
+    photos: ["/photos/stock/proj-tower-clouds.jpg", "/photos/stock/proj-concrete-pole.jpg", "/photos/stock/proj-pole-flowers.jpg"],
   },
   {
     slug: "jyoti-nagar-road",
@@ -120,7 +120,7 @@ export const PROJECTS: Project[] = [
     meta: "Substations, HT/LT lines, RMUs and feeder pillars for MSEDCL's Nagar Road and Rastapeth Divisions, Pune, with Jyoti Structures. Completed by Marriotz.",
     scope: "The work was part of MSEDCL's Infrastructure Plan Phase II. It covered new substations, feeder bays, ring main units (RMUs), feeder pillars and panels, and upgrades to the existing distribution network.",
     deliverables: ["HT/LT lines", "New substations & feeder bays", "Ring main units (RMUs)", "Feeder pillars & panels", "Upgrade of existing distribution network"],
-    photos: ["/projects/jyoti-1.jpg", "/projects/jyoti-2.jpg", "/projects/jyoti-3.jpg"],
+    photos: ["/photos/stock/proj-substation-sky.jpg", "/projects/jyoti-3.jpg"],
   },
   {
     slug: "ahura-punawale",
@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
     meta: "Turnkey electrical work for Ahura Builders' housing project at Punawale, Pune: HT/LT cabling, transformers, panels and lighting. Completed by Marriotz.",
     scope: "This was a turnkey contract, from design and supply to installation, testing and commissioning. It covered HT/LT cabling, transformers, panels and lighting.",
     deliverables: ["Liaisoning with MSEDCL", "HT/LT cabling", "Transformers & panels", "Lighting", "Testing & commissioning"],
-    photos: ["/projects/Ahura-1.jpg", "/projects/Ahura-2.jpg", "/projects/Ahura-3.jpg"],
+    photos: ["/photos/stock/proj-hazaribagh-flats.jpg", "/projects/Ahura-3.jpg", "/photos/stock/proj-bengaluru-homes.jpg"],
   },
   {
     slug: "marvel-viman-nagar",
@@ -150,7 +150,7 @@ export const PROJECTS: Project[] = [
     meta: "Turnkey electrical installation for Marvel Realtors at Viman Nagar, Pune: HT/LT cabling, transformers, panels and lighting. Completed by Marriotz.",
     scope: "This was a turnkey contract, from design and supply to installation, testing and commissioning. It covered HT/LT cabling, transformers, panels, lighting systems and related utilities.",
     deliverables: ["Liaisoning with MSEDCL & statutory authorities", "HT/LT cabling", "Transformers & panels", "Lighting systems & utilities"],
-    photos: ["/projects/Marvel-1.jpg", "/projects/Marvel-2.jpg", "/projects/Marvel-3.jpg"],
+    photos: ["/photos/stock/proj-mumbai-highrise.jpg", "/photos/stock/proj-white-board.jpg", "/photos/stock/proj-breaker-test.jpg"],
   },
   {
     slug: "ajutech-rajgurunagar",
@@ -164,7 +164,7 @@ export const PROJECTS: Project[] = [
     meta: "Load sanction, electrical plan approval, CEIG approval and charging permission for Ajutech at Rajgurunagar, Pune. Completed by Marriotz.",
     scope: "We dealt with MSEDCL, PWD and MIDC from start to finish, so the electrical system could be switched on safely and legally.",
     deliverables: ["Load sanction", "Electrical plan approvals", "CEIG approvals", "Charging permissions from MSEDCL, PWD & MIDC"],
-    photos: ["/projects/Ajutech-1.jpg", "/projects/Ajutech-2.jpg", "/projects/Ajutech-3.jpg"],
+    photos: ["/photos/stock/proj-signing-papers.jpg", "/projects/Ajutech-2.jpg", "/projects/Ajutech-3.jpg"],
   },
   {
     slug: "iljin-kesurdi",
@@ -180,7 +180,7 @@ export const PROJECTS: Project[] = [
     meta: "Upgrade from 22 kV to 132 kV for Iljin Global at Kesurdi MIDC, Satara: 16 MVA approvals and part of the tower line and substation. Completed by Marriotz.",
     scope: "The approvals covered the feasibility study, load sanction, plan approval and charging permission, with MSETCL, MSEDCL, PWD and MIDC. We also removed and reinstalled 22 kV cables, VCB panels, metering kiosks, transformers and earthing.",
     deliverables: ["Liaisoning with MSETCL, MSEDCL, PWD & MIDC", "Feasibility, load sanction & charging permission for 16 MVA", "Voltage upgrade from 22 kV to 132 kV", "Part EHV tower line & 132 kV substation", "Relocation of 22 kV 3C × 300 sq.mm cables, VCB panels & kiosks"],
-    photos: ["/projects/Iljin-1.jpg", "/projects/Iljin-2.jpg", "/projects/Iljin-3.jpg", "/projects/Iljin-Shirwal-1.jpg", "/projects/Iljin-Shirwal-2.jpg", "/projects/Iljin-Shirwal-3.jpg"],
+    photos: ["/photos/stock/proj-yard-equipment.jpg", "/projects/Iljin-Shirwal-1.jpg"],
     featured: true,
   },
   {
@@ -198,7 +198,7 @@ export const PROJECTS: Project[] = [
     meta: "Load sanction, CEIG approval and charging permission for Tech Mahindra: 22 kV metering kiosk, VCB panel, 1500 kVA transformer and DG set. Done by Marriotz.",
     scope: "The approvals covered a 22 kV metering kiosk, a VCB panel, a 1500 kVA transformer and a 1635 kVA DG set. We also got the electrical safety permission for a high-rise building and arranged the site inspections, with MSEDCL and PWD.",
     deliverables: ["Load sanction, plan, CEIG & charging approvals", "22 kV metering kiosk & VCB panel plan approval", "1500 kVA transformer plan approval", "High-rise building electrical safety permission", "1635 kVA DG set plan approval & charging"],
-    photos: ["/projects/Mahindra-1.jpg", "/projects/Mahindra-2.jpg", "/projects/Mahindra-3.jpg"],
+    photos: ["/photos/stock/proj-hyderabad-tech-park.jpg", "/projects/Mahindra-3.jpg", "/projects/Mahindra-2.jpg"],
   },
   {
     slug: "flip-spaces",
@@ -212,7 +212,7 @@ export const PROJECTS: Project[] = [
     meta: "Internal and external electrical installation for Flip Spaces in Mumbai: cabling, lighting, earthing and testing. Completed by Marriotz.",
     scope: "We supplied, installed, tested and commissioned the cabling, the lighting and the earthing system.",
     deliverables: ["Internal & external electrical installation", "Earthing systems", "Lighting installations", "Cabling works"],
-    photos: ["/projects/Flip-1.jpg", "/projects/Flip-2.jpg", "/projects/Flip-3.jpg"],
+    photos: ["/photos/stock/proj-control-box.jpg", "/projects/Flip-3.jpg"],
   },
   {
     slug: "bramha-multicon",
@@ -228,7 +228,7 @@ export const PROJECTS: Project[] = [
     meta: "22/11 kV indoor substation, 630 kVA transformers, DG sets and street lighting for Bramha Multicon's housing in Pune. Completed by Marriotz.",
     scope: "This was a turnkey contract, from survey and design to testing and commissioning. It covered 630 kVA distribution transformers, 630 kVA DG sets, breaker and control panels, feeder pillars, HT/LT cabling, meters, distribution boards and street lighting with poles.",
     deliverables: ["Liaisoning with MSEDCL, PMC & PWD", "22/11 kV indoor-type substation", "Breaker panels, feeder pillars & control panels", "630 kVA transformers & 630 kVA DG sets", "Street lighting with poles"],
-    photos: ["/projects/Bramha-1.jpg", "/projects/Bramha-2.jpg", "/projects/Bramha-3.jpg"],
+    photos: ["/photos/stock/proj-pune-flats.jpg", "/projects/Bramha-1.jpg", "/photos/stock/proj-green-panels.jpg"],
   },
   {
     slug: "walchandnagar",
@@ -244,7 +244,7 @@ export const PROJECTS: Project[] = [
     meta: "CEIG approval and electrical work for a 22 MW cogeneration plant at Walchandnagar Industries, Pune: HT/LT panels and transformers. Done by Marriotz.",
     scope: "We designed, supplied, installed, tested and commissioned the plant's electrical systems. They include HT/LT panels, transformers, power control centres, cabling and protection systems.",
     deliverables: ["CEIG approval", "HT/LT panels & transformers", "Power control centres", "Cabling & protection systems"],
-    photos: ["/projects/Walchandnagar-1.jpg", "/projects/Walchandnagar-2.jpg", "/projects/Walchandnagar-3.jpg"],
+    photos: ["/photos/stock/proj-power-yard.jpg", "/projects/Walchandnagar-1.jpg"],
   },
   {
     slug: "ts-wind-satara",
@@ -259,7 +259,7 @@ export const PROJECTS: Project[] = [
     meta: "33 kV and 22 kV single and double circuit lines and distribution transformer centres for T.S Wind Power at Satara. Completed by Marriotz.",
     scope: "The work covered single and double circuit lines at both voltages, and distribution transformer centres.",
     deliverables: ["33 kV single & double circuit lines", "22 kV single & double circuit lines", "Distribution transformer centres (DTCs)"],
-    photos: ["/projects/ts-1.jpg", "/projects/ts-2.jpg", "/projects/ts-3.jpg"],
+    photos: ["/photos/stock/proj-gujarat-windmill.jpg", "/photos/stock/proj-line-over-flowers.jpg"],
   },
   {
     slug: "accurate-ambernath",
@@ -275,7 +275,7 @@ export const PROJECTS: Project[] = [
     meta: "HT/LT overhead lines, underground cabling and distribution transformer centres at Ambernath, Thane, under MSEDCL's R-APDRP plan. Completed by Marriotz.",
     scope: "The work was part of MSEDCL's R-APDRP plan in the Kalyan Zone. The aim of the plan was a more reliable supply, with lower losses and fewer power cuts.",
     deliverables: ["HT/LT overhead lines", "Underground (UG) cabling", "Distribution transformer centres (DTCs)"],
-    photos: ["/projects/Accurate-1.jpg", "/projects/Accurate-2.jpg", "/projects/Accurate-3.jpg"],
+    photos: ["/photos/stock/proj-line-pole-sky.jpg", "/projects/Accurate-1.jpg", "/photos/stock/proj-concrete-line.jpg"],
   },
   {
     slug: "eon-hadapsar",
@@ -290,7 +290,7 @@ export const PROJECTS: Project[] = [
     meta: "Turnkey electrical work for Eon Hadapsar Infrastructures, Pune: load sanction, HT/LT cabling, transformers, LT panels and wiring. Done by Marriotz.",
     scope: "The external work covered HT/LT cabling, distribution transformers, feeder pillars and LT panels. The internal work covered distribution boards, lighting, power wiring, earthing and protection devices. All of it follows the IS and IEC standards.",
     deliverables: ["Survey & electrical system design", "Load sanction & approvals", "HT/LT cabling, transformers & feeder pillars", "LT panels, DBs, lighting & power wiring", "Earthing & protection devices"],
-    photos: ["/projects/Eon-1.jpg", "/projects/Eon-2.jpg", "/projects/Eon-3.jpg"],
+    photos: ["/photos/stock/proj-gurugram-offices.jpg", "/photos/stock/proj-breaker-wiring.jpg", "/photos/stock/proj-hyderabad-homes.jpg"],
   },
   {
     slug: "ih-engineered",
@@ -306,7 +306,7 @@ export const PROJECTS: Project[] = [
     meta: "Turnkey electrical work for IH Engineered Elements, Pune: HT overhead lines, HT/LT cabling, 200 kVA transformers and MSEDCL approvals. Done by Marriotz.",
     scope: "We supplied, installed, tested and commissioned HT/LT cabling, HT overhead lines and distribution transformer centres with 200 kVA transformers.",
     deliverables: ["Liaisoning with MSEDCL & PWD", "HT/LT cabling", "HT overhead lines", "Distribution transformer centres, 200 kVA"],
-    photos: ["/projects/IH-1.jpg", "/projects/IH-2.jpg", "/projects/IH-3.jpg"],
+    photos: ["/photos/stock/proj-line-insulators.jpg", "/photos/stock/proj-conductor.jpg"],
   },
   {
     slug: "dy-power-chakan",
@@ -322,7 +322,7 @@ export const PROJECTS: Project[] = [
     meta: "New 33 kV double circuit overhead transmission line for DY Power India at Chakan MIDC, Pune, from design to commissioning. Completed by Marriotz.",
     scope: "This was a turnkey contract, from design and supply to erection, testing and commissioning. We also coordinated the work with the local authorities.",
     deliverables: ["Design of 33 kV double circuit overhead line", "Supply & erection", "Testing & commissioning", "Coordination with local authorities"],
-    photos: ["/projects/Madhu-1.jpg", "/projects/Madhu-2.jpg", "/projects/Madhu-3.jpg"],
+    photos: ["/photos/stock/proj-double-line.jpg", "/photos/stock/proj-pole-top.jpg"],
   },
   {
     slug: "stani-enterprises",
@@ -337,7 +337,7 @@ export const PROJECTS: Project[] = [
     meta: "HT and LT cable laying, termination and testing, with feeder pillar installation, for Stani Enterprises in Pune. Completed by Marriotz.",
     scope: "We supplied, laid, terminated, tested and commissioned the cables. The work follows MSEDCL and electrical safety standards.",
     deliverables: ["HT/LT cable laying & termination", "Feeder pillar installation", "Testing & commissioning"],
-    photos: ["/projects/Stani-1.jpg", "/projects/Stani-2.jpg", "/projects/Stani-3.jpg"],
+    photos: ["/photos/stock/proj-outdoor-boxes.jpg", "/projects/Stani-1.jpg", "/projects/Stani-2.jpg"],
   },
   {
     slug: "capgemini-hinjewadi",
@@ -352,7 +352,7 @@ export const PROJECTS: Project[] = [
     meta: "HT/LT cabling, end terminations, panels, distribution boards and lighting for Capgemini at Hinjewadi Phase 3, Pune. Completed by Marriotz.",
     scope: "The work covered the cables and their end terminations, several types of panels, the distribution boards (DBs) and the lighting systems across the facility.",
     deliverables: ["HT/LT cabling & end terminations", "Panels & distribution boards", "Lighting systems"],
-    photos: ["/projects/Cap-1.jpg", "/projects/Cap-2.jpg", "/projects/Cap-3.jpg"],
+    photos: ["/photos/stock/proj-office-lights.jpg", "/projects/Cap-1.jpg", "/projects/Cap-2.jpg"],
   },
   {
     slug: "linear-mulshi",
@@ -368,7 +368,7 @@ export const PROJECTS: Project[] = [
     meta: "33 kV double circuit overhead line and 33 kV underground cabling for MSEDCL at Mulshi, Pune, from route survey to commissioning. Completed by Marriotz.",
     scope: "For the overhead line, we surveyed the route, prepared the foundations, put up the poles and strung the conductors. For the underground part, we laid, jointed and terminated the 33 kV cable. We then connected both to the existing network.",
     deliverables: ["Route survey & foundations", "Pole & hardware installation", "Conductor stringing", "33 kV cable laying, jointing & termination"],
-    photos: ["/projects/Linear-1.jpg", "/projects/Linear-2.jpg", "/projects/Linear-3.jpg"],
+    photos: ["/photos/stock/proj-linear-mulshi.jpg", "/projects/Linear-3.jpg", "/photos/stock/proj-double-circuit-tower.jpg"],
   },
   {
     slug: "tata-communications",
@@ -385,7 +385,7 @@ export const PROJECTS: Project[] = [
     meta: "2.5 MVA and 2 MVA transformers, HT, LT and APFC panels, cabling, earthing and lighting for Tata Communications, Pune. Completed by Marriotz.",
     scope: "The transformers are 11 kV, 2.5 MVA and 22 kV, 2 MVA. The work also covered HT, LT and APFC panels, HT/LT cabling, cable trays, earthing, light fittings and distribution boards.",
     deliverables: ["11 kV, 2.5 MVA & 22 kV, 2 MVA transformers", "HT, LT & APFC panels", "HT/LT cabling & cable trays", "Earthing, lighting & DBs"],
-    photos: ["/projects/tata-1.jpg", "/projects/tata-2.jpg", "/projects/tata-3.jpg"],
+    photos: ["/photos/stock/proj-ht-insulators.jpg", "/projects/tata-1.jpg", "/projects/tata-2.jpg"],
   },
   {
     slug: "sharayu-toyota",
@@ -400,7 +400,7 @@ export const PROJECTS: Project[] = [
     meta: "20 m high mast lights, LT panels, wiring, earthing, lightning protection and MSEDCL approvals for Sharayu Toyota at Bhosari, Pune. Completed by Marriotz.",
     scope: "The electrical work covered LT panels, cabling, distribution boards, lighting, wiring, earthing and lightning protection. We also moved and reinstalled the existing LT panels, distribution boards and cabling.",
     deliverables: ["Load sanction & plan approvals", "LT panels, cabling & DBs", "Lighting, wiring, earthing & lightning protection", "20 m high mast lights", "Shifting of LT panels & cabling"],
-    photos: ["/projects/Sharayu-1.jpg", "/projects/Sharayu-2.jpg", "/projects/Sharayu-3.jpg", "/projects/Sharayu-4.jpg"],
+    photos: ["/photos/stock/proj-ceiling-lights.jpg", "/projects/Sharayu-2.jpg"],
   },
   {
     slug: "hyatt-pune",
@@ -415,7 +415,7 @@ export const PROJECTS: Project[] = [
     meta: "Electrical work in the guest rooms of Hyatt Pune: cabling, distribution boards, lighting, wiring, earthing and lightning protection. Completed by Marriotz.",
     scope: "The work covered cabling, distribution boards, light fittings, main and sub-main wiring, earthing and lightning protection.",
     deliverables: ["Removal & reinstallation of existing systems", "Cabling & distribution boards", "Lighting fixtures & point wiring", "Earthing & lightning protection"],
-    photos: ["/projects/Hyatt-1.jpg", "/projects/Hyatt-2.jpg", "/projects/Hyatt-3.jpg"],
+    photos: ["/photos/stock/proj-hotel-lights.jpg", "/projects/Hyatt-1.jpg"],
   },
   {
     slug: "orbittal-electromech",
@@ -431,7 +431,7 @@ export const PROJECTS: Project[] = [
     meta: "2.6 MVA distribution transformer, HT, LT, MCC and APFC panels, cabling, cable trays and lighting for Orbittal Electromech, Pune. Completed by Marriotz.",
     scope: "The panels include HT, LT, MCC and APFC panels and distribution boards. We also did the cable terminations, steel fabrication, cable trays, and the internal and external lighting.",
     deliverables: ["2.6 MVA distribution transformer", "HT & LT cabling and terminations", "Steel fabrication & cable trays", "HT, LT, MCC & APFC panels, DBs", "Internal & external lighting"],
-    photos: ["/projects/Orbittal-Electromech-1.jpg", "/projects/Orbittal-Electromech-2.jpg", "/projects/Orbittal-Electromech-3.jpg", "/projects/Orbittal-Electromech-4.jpg"],
+    photos: ["/photos/stock/proj-transformer.jpg", "/projects/Orbittal-Electromech-2.jpg"],
   },
   {
     slug: "shri-mahavir-akola",
@@ -447,7 +447,7 @@ export const PROJECTS: Project[] = [
     meta: "2 MVA distribution transformer, APFC panels, HT/LT cabling, cable trays and lighting for Shri Mahavir Electromechanical at Akola. Completed by Marriotz.",
     scope: "This was a turnkey contract. It also covered cable terminations, distribution boards, steel fabrication, cable trays, and the internal and external lighting.",
     deliverables: ["2 MVA distribution transformer", "HT & LT cabling and terminations", "Steel fabrication & cable trays", "APFC panels & DBs", "Internal & external lighting"],
-    photos: ["/projects/Shri-1.jpg", "/projects/Shri-2.jpg", "/projects/Shri-3.jpg"],
+    photos: ["/photos/stock/proj-transformer-close.jpg", "/projects/Shri-1.jpg"],
   },
   {
     slug: "evio-cummins-nipro",
@@ -463,7 +463,7 @@ export const PROJECTS: Project[] = [
     meta: "Street lights and high masts at Cummins Phaltan; 22 kV transformers, APFC panels and bus ducts at Cummins Kothrud and Nipro Satara. Done by Marriotz.",
     scope: "At Cummins in Phaltan, we replaced the old street light poles and cables, and installed new external lighting and high masts. At Cummins in Kothrud and Nipro in Satara, we installed 22 kV distribution transformers, HT/LT lines, underground cabling, APFC panels, cable trays, bus ducts and earthing.",
     deliverables: ["Street light pole & cable replacement", "High-mast installations", "22 kV distribution transformers", "HT/LT lines, UG cabling & cable trays", "APFC panels, bus ducts & earthing"],
-    photos: ["/projects/EVIO-1.jpg", "/projects/EVIO-2.jpg", "/projects/EVIO-3.jpg", "/projects/EVIO-4.jpg", "/projects/EVIO-5.jpg", "/projects/EVIO-6.jpg"],
+    photos: ["/photos/stock/proj-orange-insulators.jpg", "/projects/EVIO-3.jpg", "/projects/EVIO-6.jpg"],
   },
   {
     slug: "india-bulls",
@@ -479,7 +479,7 @@ export const PROJECTS: Project[] = [
     meta: "Cable trays, HT/LT cabling, panels, distribution boards, conduits and lighting for India Bulls in Maharashtra. Completed by Marriotz.",
     scope: "The work covered conduits, lighting, steel fabrication, cable trays, HT/LT cabling and terminations, panels and distribution boards.",
     deliverables: ["Conduiting & lighting", "Steel fabrication & cable trays", "HT/LT cabling & terminations", "Panels & distribution boards"],
-    photos: ["/projects/India-Bulls-1.jpg", "/projects/India-Bulls-2.jpg", "/projects/India-Bulls-3.jpg"],
+    photos: ["/photos/stock/proj-mumbai-tower.jpg", "/projects/India-Bulls-3.jpg", "/projects/India-Bulls-2.jpg"],
   },
   {
     slug: "merlin-bhingarwala",
@@ -494,7 +494,7 @@ export const PROJECTS: Project[] = [
     meta: "LT cables, distribution boards, MCCBs and busbars for the external electrical work of Merlin Bhingarwala Developers. Completed by Marriotz.",
     scope: "We supplied, installed, tested and commissioned LT and LV cables in several sizes, distribution boards, MCCBs and busbars.",
     deliverables: ["LT & LV cables", "Distribution boards", "MCCBs & busbars"],
-    photos: ["/projects/MERLIN-LT-1.jpg", "/projects/MERLIN-LT-2.jpg", "/projects/MERLIN-LT-3.jpg"],
+    photos: ["/photos/stock/proj-bengaluru-flats.jpg"],
   },
   {
     slug: "shanti-construction",
@@ -510,7 +510,7 @@ export const PROJECTS: Project[] = [
     meta: "LT three-phase meters from 40 A to 200 A and 1000/5 A current transformers for Shanti Construction, with MSEDCL sanction. Completed by Marriotz.",
     scope: "The meters range from 40 A to 200 A, and the current transformers are rated 1000/5 A.",
     deliverables: ["LT 3-phase meters, 40 A to 200 A", "100 A meters", "1000/5 A current transformers", "MSEDCL meter sanction & testing"],
-    photos: ["/projects/SHANTI-1.jpg", "/projects/SHANTI-2.jpg", "/projects/SHANTI-3.jpg"],
+    photos: ["/projects/SHANTI-1.jpg", "/projects/SHANTI-2.jpg"],
   },
   {
     slug: "sm-power-chinchwad",
@@ -526,7 +526,7 @@ export const PROJECTS: Project[] = [
     meta: "400 A bus duct, cable trays, LT cabling, panels and distribution boards for S.M Power Solution at Chinchwad, Pune. Completed by Marriotz.",
     scope: "This was the internal electrical work for the site. It also covered steel fabrication, cable trays and cable terminations.",
     deliverables: ["400 A bus duct", "Steel fabrication & cable trays", "LT cabling & terminations", "Panels & distribution boards"],
-    photos: ["/projects/sm-india-1.jpg", "/projects/sm-india-2.jpg"],
+    photos: ["/photos/stock/proj-distribution-board.jpg", "/projects/sm-india-1.jpg", "/projects/sm-india-2.jpg"],
   },
   {
     slug: "prakash-ratnagiri",
@@ -542,7 +542,7 @@ export const PROJECTS: Project[] = [
     meta: "HT/LT lines, bigger transformers, new overhead lines, panels, RMUs and feeder pillars for MSEDCL's Ratnagiri Circle. Completed by Marriotz.",
     scope: "The work was part of MSEDCL's Infra Plan. We also increased transformer capacity and replaced old overhead lines.",
     deliverables: ["HT/LT lines", "Transformer augmentation", "Replacement of overhead lines", "Panels, RMUs & feeder pillars"],
-    photos: ["/projects/Prakash-1.jpg", "/projects/Prakash-2.jpg", "/projects/Prakash-3.jpg"],
+    photos: ["/photos/stock/proj-prakash-ratnagiri.jpg", "/photos/stock/proj-line-mast.jpg"],
   },
   {
     slug: "msedcl-rastapeth",
@@ -557,7 +557,7 @@ export const PROJECTS: Project[] = [
     meta: "LT overhead lines moved to underground cabling, and new distribution transformer centres, for MSEDCL Rastapeth, Pune. Completed by Marriotz.",
     scope: "This was a turnkey contract, from design and supply to erection, testing and commissioning. The underground cabling was in the St. Mary Sub-Division. The transformer centres and their cabling were in the Parvati Division, under the DPD scheme.",
     deliverables: ["Distribution transformer centres & cabling, DPD scheme, Parvati Division", "LT overhead to underground conversion, St. Mary Sub-Division", "Design, supply, erection, testing & commissioning"],
-    photos: ["/projects/MSEDCL-Rastapeth-1.jpg", "/projects/MSEDCL-Rastapeth-2.jpg", "/projects/MSEDCL-Rastapeth-3.jpg"],
+    photos: ["/photos/stock/proj-cables-down-pole.jpg", "/projects/MSEDCL-Rastapeth-1.jpg"],
     featured: true,
   },
   {
@@ -573,7 +573,7 @@ export const PROJECTS: Project[] = [
     meta: "Substations, HT/LT overhead lines, underground cables, RMUs and feeder pillars for MSEDCL in Maharashtra, with approvals. Completed by Marriotz.",
     scope: "The work was part of an MSEDCL Infra project. It also covered feeder bays, ring main units (RMUs), distribution transformer centres and several types of feeder pillar.",
     deliverables: ["Liaisoning with MSEDCL, MSETCL, MIDC & PWD", "HT/LT overhead lines & UG cables", "Substations & feeder bays", "RMUs, distribution transformer centres & feeder pillars"],
-    photos: ["/projects/msedcl-infra-1.jpg", "/projects/msedcl-infra-2.jpg", "/projects/msedcl-infra-3.jpg"],
+    photos: ["/photos/stock/proj-msedcl-infra.jpg", "/photos/stock/proj-tower-crew.jpg"],
   },
   {
     slug: "bvg-india",
@@ -588,7 +588,7 @@ export const PROJECTS: Project[] = [
     meta: "Substations, feeder bays, power and distribution transformers and HT/LT overhead lines for BVG India in Maharashtra. Completed by Marriotz.",
     scope: "The work also covered the feeder bays. It follows MSEDCL's standards and technical specifications.",
     deliverables: ["HT/LT overhead lines", "Substations & feeder bays", "Power & distribution transformers"],
-    photos: ["/projects/BVG-1.jpg", "/projects/BVG-2.jpg", "/projects/BVG-3.jpg"],
+    photos: ["/photos/stock/proj-yard-frames.jpg", "/projects/BVG-2.jpg", "/projects/BVG-3.jpg"],
   },
   {
     slug: "aryan-enterprises",
@@ -603,7 +603,7 @@ export const PROJECTS: Project[] = [
     meta: "HT, LT and UPS panels, HT/LT cabling, cable trays, distribution boards and lighting for Aryan Enterprises in Maharashtra. Completed by Marriotz.",
     scope: "This was a turnkey contract. It also covered cable terminations, steel fabrication, cable trays, distribution boards, and the internal and external lighting.",
     deliverables: ["HT & LT cabling and terminations", "Steel fabrication & cable trays", "Internal & external lighting", "HT, LT & UPS panels, DBs"],
-    photos: ["/projects/Aryan-1.jpg", "/projects/Aryan-2.jpg", "/projects/Aryan-3.jpg"],
+    photos: ["/photos/stock/proj-breaker-row.jpg", "/projects/Aryan-2.jpg", "/projects/Aryan-3.jpg"],
   },
   {
     slug: "efc-limited",
@@ -618,7 +618,7 @@ export const PROJECTS: Project[] = [
     meta: "LT panels, cabling, lighting, earthing and lightning protection for EFC Limited, with MSEDCL plan approval and load reduction. Under way by Marriotz.",
     scope: "This is a turnkey contract. It covers LT panels, distribution boards, cabling, light fittings, wiring, earthing and lightning protection.",
     deliverables: ["Plan approval, tariff change, load reduction & name change", "LT panels, DBs & cabling", "Lighting & point wiring", "Earthing & lightning protection"],
-    photos: ["/projects/EFC-1.jpg", "/projects/EFC-2.jpg", "/projects/EFC-3.jpg"],
+    photos: ["/photos/stock/proj-office-desks.jpg", "/projects/EFC-1.jpg", "/projects/EFC-2.jpg"],
   },
   {
     slug: "white-hills",
@@ -634,7 +634,7 @@ export const PROJECTS: Project[] = [
     meta: "22 kV, 4000 kVA power supply for White Hills: load sanction, RMUs, metering kiosk, VCB panels, OLTC transformer and 6300 A bus duct. Under way by Marriotz.",
     scope: "This is a turnkey contract, from supply to commissioning. It covers 22 kV RMUs, metering kiosks, 1250 A outdoor VCB panels, a 4000 kVA OLTC transformer, LT panels and a 6300 A outdoor sandwich bus duct.",
     deliverables: ["Load sanction & plan approval for 22 kV, 4000 kVA", "22 kV RMUs & metering kiosk", "22 kV 1250 A outdoor VCB HT panels", "22 kV 4000 kVA OLTC transformer", "LT panels & 6300 A sandwich bus duct"],
-    photos: ["/projects/HITE-1.jpg", "/projects/HITE-2.jpg", "/projects/HITE-3.jpg", "/projects/HITE-4.jpg"],
+    photos: ["/photos/stock/proj-ht-isolators.jpg", "/projects/HITE-1.jpg"],
   },
   {
     slug: "dct-global",
@@ -650,7 +650,7 @@ export const PROJECTS: Project[] = [
     meta: "11 kV, 2000 kVA power supply for a DC&T Global data centre: load sanction, RMUs, VCB panels, OLTC transformer and earthing. Under way by Marriotz.",
     scope: "This is a turnkey contract, from supply to commissioning. It covers 11 kV RMUs, metering kiosks, 1250 A outdoor VCB panels, a 2000 kVA OLTC transformer, LT distribution panels and maintenance-free chemical earthing.",
     deliverables: ["Load sanction & plan approval for 11 kV, 2000 kVA", "11 kV RMUs & metering kiosk", "11 kV 1250 A outdoor VCB HT panels", "11 kV 2000 kVA OLTC transformer", "LT panels & chemical earthing"],
-    photos: ["/projects/dc-1.jpg", "/projects/dc-2.jpg", "/projects/dc-3.jpg", "/projects/dc-4.jpg", "/projects/dc-5.jpg"],
+    photos: ["/projects/dc-2.jpg", "/projects/dc-5.jpg"],
   },
 ];
 

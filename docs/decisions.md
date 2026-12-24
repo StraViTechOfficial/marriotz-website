@@ -201,3 +201,13 @@ Changes he will notice: stretch is one screen (section 200svh); dwell 4 s (was 5
 - Only the opening is new: the page, film, text and buttons under it stay as they were, with no added movement.
 - The hero film loads during the opening but waits on its first frame, and starts as the opening ends or is skipped.
 - Plays on landing on Home, once per tab, about 2.3 s; any input ends it; none with reduced motion. All ideas and research: `research/entrance-library/` (internal).
+
+## 24 Dec 2026: photo round (Irfan's handover, then the founder: "keep the current images and these")
+- Irfan's handover (stock photos for the whole site, 11 logos, credits) is applied on `main`. His list, with each photo's source and licence: `docs/handoff/photos-handover-irfan-2026-12-24.md`. Main as it was before: branch `main-before-photos-2026-12-24`.
+- Founder left the choices to us. The rule we used: **stock for large slots, the client's own photos wherever a client or a project is named.** The client's files are 500 px, so they are only shown small (cards, side photos, lists).
+- Own photos again: Home's three hero frames and project cards, the Clients page (six cards and the sector list), the three project cards on service pages, About's three team photos (stock people beside real names read as staff).
+- Project pages: stock leads where it is the only sharp photo and carries a visible "Representative photo" tag; own photos carry none. Khed, DC&T and Shanti now lead with their own photos.
+- Gallery: stock opening, then 41 cards, 25 of them the client's own (24 with client and place). No "Show all".
+- Left out for good: stock that shows American or Japanese equipment (round socket meters, pole-mounted cans). 48 unused stock files were deleted; they are in Irfan's zip.
+- Exception: Vasai's own three photos are blurred, so its Home card shows stock. Ask the client for one.
+- Still open from Irfan's list: permission for logos; S.M Power, White Hills and Indiabulls may be the wrong companies; an engineer reads the captions.

@@ -10,7 +10,7 @@ export function About() {
     <section className={`${sh.black} ${sh.pad} ${sh.onBlack}`} aria-labelledby="about-title">
       <div className={`wrap ${s.grid}`}>
         <div className={`${s.big} ${sh.notch}`}>
-          <Image src="/photos/yard-from-above.jpg" alt="An outdoor substation seen from above, blue transformers and breakers on gravel" fill sizes="(max-width: 860px) 100vw, 45vw" />
+          <Image src="/photos/stock/home-about-lineman.jpg" alt="Lineman in helmet, face shield and harness fixing a line clamp at height" fill style={{ objectPosition: "50% 25%" }} sizes="(max-width: 860px) 100vw, 45vw" />
         </div>
         <div className={s.copy}>
           <h2 id="about-title" className={sh.h2}>All electrification, from liaisoning to handover</h2>
@@ -22,7 +22,7 @@ export function About() {
               <div className={s.act}><Cta href="/about">About us</Cta></div>
             </div>
             <div className={`${s.small} ${sh.notch}`}>
-              <Image src="/photos/men-on-transformer.jpg" alt="Marriotz team working on a power transformer" fill sizes="(max-width: 860px) 45vw, 220px" />
+              <Image src="/photos/stock/home-about-drawings.jpg" alt="Project drawings with a helmet, tape measure and level" fill sizes="(max-width: 860px) 45vw, 220px" />
             </div>
           </div>
         </div>
