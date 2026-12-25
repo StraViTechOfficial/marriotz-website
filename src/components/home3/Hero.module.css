@@ -19,6 +19,20 @@
 .pickName { display: block; margin-top: 0.4rem; font-size: 0.7rem; letter-spacing: 0.04em; color: rgb(255 255 255 / 0.75); }
 .pick:hover .pickName { color: var(--brand); }
 
+/* Tall screens from 900 px up: tablets held upright, and phones showing the "desktop site". The film stands above the words, its right side
+   kept, so the closing logo is whole; no taller than 110vw, or the logo would be wider than the screen. Larger type fills the height. */
+@media (min-width: 900px) and (max-aspect-ratio: 1/1) {
+  .hero { display: flex; flex-direction: column; padding-top: 0; }
+  .hero::before { content: none; }
+  .film { position: relative; inset: auto; flex: 1 1 auto; width: 100%; min-height: 22rem; max-height: 110vw; }
+  .film img, .film video { object-position: 100% 50%; }
+  .film::after { content: ""; position: absolute; inset: 0 0 -1px; background: linear-gradient(180deg, rgb(12 13 14 / 0.6), transparent 22%, transparent 70%, var(--black)); }
+  .inner { flex: none; margin-block: auto 0; padding-top: 1.5rem; }
+  .copy { max-width: none; }
+  .title { margin-top: 0; font-size: clamp(4.4rem, 8.6vw, 6.5rem) !important; text-wrap: balance; }
+  .lead { max-width: 40rem; font-size: 1.35rem; }
+}
+
 /* Phones: the copy sits lower on the film and the three projects become a sideways row under it, the next one showing */
 @media (max-width: 899px) {
   .hero { min-height: max(100svh, 30rem); padding: calc(var(--nav-h) + 5rem) 0 1.25rem; }

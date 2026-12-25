@@ -6,7 +6,7 @@ import { projectShot } from "@/content/m/seo";
 import { JsonLd, projectGraph } from "@/lib/seo/jsonld";
 import { pageMeta } from "@/lib/seo/meta";
 
-// One page per project, made at build time from content/m/projects.ts (40 pages). Any other address is a 404.
+// One page per project, made at build time from content/m/projects.ts (41 pages). Any other address is a 404.
 export const dynamicParams = false;
 
 export function generateStaticParams() {

@@ -16,8 +16,8 @@ export function Hero() {
     <section className={s.hero} aria-labelledby="hero-title">
       <div className={s.film} aria-hidden="true">
         <picture>
-          <source type="image/avif" srcSet="/video/film-still-768.avif 768w, /video/film-still-1280.avif 1280w, /video/film-still-1920.avif 1920w" sizes="100vw" />
-          <img src="/video/film-still.jpg" alt="" width={1600} height={900} fetchPriority="high" />
+          <source type="image/avif" srcSet="/video/film3-still-768.avif 768w, /video/film3-still-1280.avif 1280w, /video/film3-still-1920.avif 1920w" sizes="100vw" />
+          <img src="/video/film3-still.jpg" alt="" width={1600} height={900} fetchPriority="high" />
         </picture>
         <HeroVideo />
       </div>

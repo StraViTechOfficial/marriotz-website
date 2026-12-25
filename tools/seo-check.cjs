@@ -6,7 +6,7 @@ const BASE = (process.env.BASE || "http://localhost:8090").replace(/\/$/, "");
 const SITE = (process.env.SITE || "https://marriotz.com").replace(/\/$/, "");
 const LIVE = process.env.LIVE === "1";
 const MAX = +process.env.MAX || (BASE.includes("localhost") ? 3 : 12); // requests at once: the dev server is shared, go easy
-const PUBLIC = 53; // Home, 8 main pages, 4 services, 40 projects
+const PUBLIC = 54; // Home, 8 main pages, 4 services, 41 projects
 const fails = [], notes = [];
 const fail = (p, m) => fails.push(`FAIL ${p}: ${m}`), note = (p, m) => notes.push(`note ${p}: ${m}`);
 

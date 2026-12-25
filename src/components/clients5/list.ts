@@ -19,18 +19,24 @@ const LOGO: Record<string, string[]> = {
   "tech-mahindra": ["tech-mahindra"], "ahura-punawale": ["ahura"], "india-bulls": ["indiabulls"], "merlin-bhingarwala": ["merlin"],
   "msedcl-lavasa": ["mahavitaran"], "bvg-india": ["bvg"], "dct-global": ["dct-global"], "khed-sez": ["khed-city"],
 };
+// A client with several projects gets one row: its words, and the project list filtered to its jobs
+const MANY: Record<string, Pick<Row, "work" | "rating" | "place" | "href">> = {
+  "msedcl-lavasa": { work: "8 projects: lines, substations and cabling", rating: "33, 22 & 11 kV", place: "Pune, Palghar, Thane, Ratnagiri", href: "/projects?sector=Utility" },
+  "efc-limited": { work: "2 office projects, both under way", rating: "LT", place: "Mundhwa, Pune", href: "/projects?sector=Commercial&status=Ongoing" },
+};
 export type Row = { logos: string[];  name: string; work: string; rating: string; place: string; href: string; photo: string };
 export const SECTOR_ROWS: { sector: string; rows: Row[] }[] = DIRECTORY.map((g) => ({
   sector: g.sector,
   rows: g.entries.map((e) => {
-    const p = projectBySlug(e.projects.find((x) => PHOTO[x.slug])!.slug)!, many = e.projects.length > 1;
+    const p = projectBySlug(e.projects.find((x) => PHOTO[x.slug])!.slug)!;
     return {
       logos: LOGO[p.slug] ?? [],
-      name: e.name.replace(/ (Engineering Project )?Pvt\. Ltd\.| Ltd\.| Limited| LLP/g, ""), photo: `/projects/${PHOTO[p.slug]}.jpg`,
-      href: many ? `/projects?sector=${g.sector}` : `/projects/${p.slug}`,
-      work: many ? `${e.projects.length} projects: lines, substations and cabling` : p.work ?? p.title,
-      rating: many ? "33, 22 & 11 kV" : [p.voltage, p.capacity].filter(Boolean).join(", "),
-      place: many ? "Pune, Palghar, Thane, Ratnagiri" : p.place,
+      name: e.name.replace(/ \(I\)| (Engineering Project )?Pvt\. Ltd\.| Ltd\.| Limited| LLP/g, ""), photo: `/projects/${PHOTO[p.slug]}.jpg`,
+      href: `/projects/${p.slug}`,
+      work: p.work ?? p.title,
+      rating: [p.voltage, p.capacity].filter(Boolean).join(", "),
+      place: p.place,
+      ...(e.projects.length > 1 ? MANY[p.slug] : {}),
     };
   }),
 }));

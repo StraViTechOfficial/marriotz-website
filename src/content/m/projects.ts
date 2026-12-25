@@ -1,5 +1,5 @@
-// Every project on marriotz.com (source/text/projects.txt), 40 in all: the old site's Iljin card appears twice
-// and is merged here, its photos joined. `title`, `summary`, `scope` and `meta` (the Google description)
+// 41 projects: the 40 on marriotz.com (source/text/projects.txt; the old site's Iljin card appears twice and is merged
+// here, its photos joined) and MD India, Mundhwa, given by the founder on 25 Dec 2026. `title`, `summary`, `scope` and `meta` (the Google description)
 // were rewritten for search on 23 Dec from the old site's text, which stays in source/text/projects.txt; `work` and
 // `deliverables` are short forms of it. Status follows the old
 // site's Completed / Ongoing tabs. Places marked "Maharashtra" are not stated on the old site (see docs/seeded/).
@@ -606,15 +606,29 @@ export const PROJECTS: Project[] = [
     photos: ["/photos/stock/proj-breaker-row.jpg", "/projects/Aryan-2.jpg", "/projects/Aryan-3.jpg"],
   },
   {
+    slug: "md-india-mundhwa",
+    client: "EFC (I) Limited",
+    title: "MD India Network Office Electrification, Mundhwa",
+    category: "Commercial",
+    status: "Ongoing",
+    place: "Ahura, Mundhwa, Pune",
+    work: "Electrical infrastructure & internal electrification",
+    summary: "For EFC (I) Limited, we are doing the electrical infrastructure and internal electrification of the MD India Network office at Ahura, Mundhwa, Pune.",
+    meta: "Internal electrification of the MD India Network office at Ahura, Mundhwa, Pune, for EFC: distribution, lighting, switchgear and earthing. Under way.",
+    scope: "This is commercial internal electrification work. It covers electrical distribution, lighting, power points, wiring, cable containment, switchgear and earthing. We test and commission the installation at the end.",
+    deliverables: ["Electrical distribution & switchgear", "Lighting & power points", "Wiring & cable containment", "Earthing", "Testing & commissioning"],
+    photos: ["/photos/efc/office-floor.jpg", "/photos/efc/reception.jpg", "/photos/stock/proj-breaker-wiring.jpg", "/photos/efc/workstations.jpg", "/photos/efc/breakout.jpg"],
+  },
+  {
     slug: "efc-limited",
-    client: "EFC Limited",
+    client: "EFC (I) Limited",
     title: "Office Electrical Installation & Approvals, EFC",
     category: "Commercial",
     status: "Ongoing",
     place: "Maharashtra",
     voltage: "LT",
     work: "Liaisoning & turnkey electrification",
-    summary: "For EFC Limited, we are doing the complete external and internal electrical work. We are also handling the plan approval, tariff change, load reduction and name change with MSEDCL.",
+    summary: "For EFC (I) Limited, we are doing the complete external and internal electrical work. We are also handling the plan approval, tariff change, load reduction and name change with MSEDCL.",
     meta: "LT panels, cabling, lighting, earthing and lightning protection for EFC Limited, with MSEDCL plan approval and load reduction. Under way by Marriotz.",
     scope: "This is a turnkey contract. It covers LT panels, distribution boards, cabling, light fittings, wiring, earthing and lightning protection.",
     deliverables: ["Plan approval, tariff change, load reduction & name change", "LT panels, DBs & cabling", "Lighting & point wiring", "Earthing & lightning protection"],
@@ -684,9 +698,9 @@ export function servicesOf(p: Project): string[] {
   return SERVICE_KEYS.filter((k) => projectsFor(k).includes(p));
 }
 export const projectBySlug = (slug: string) => PROJECTS.find((p) => p.slug === slug);
-/** Two others to show on a project's page: same district and sector first, then same sector. */
+/** Two others to show on a project's page: same client first, then same district and sector, then same sector. */
 export function relatedTo(p: Project, n = 2): Project[] {
   const d = districtOf(p);
-  const score = (q: Project) => (q.category === p.category ? 2 : 0) + (d && districtOf(q) === d ? 1 : 0) + (q.featured ? 0.5 : 0);
+  const score = (q: Project) => (q.client === p.client ? 4 : 0) + (q.category === p.category ? 2 : 0) + (d && districtOf(q) === d ? 1 : 0) + (q.featured ? 0.5 : 0);
   return PROJECTS.filter((q) => q !== p).sort((a, b) => score(b) - score(a)).slice(0, n);
 }

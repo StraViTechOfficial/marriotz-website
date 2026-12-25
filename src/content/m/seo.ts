@@ -40,7 +40,7 @@ export const PAGES = {
   "/projects": {
     title: "Electrical Projects: Substations, Lines & Panels",
     description: "Electrical projects by Marriotz across Maharashtra: 132 kV and 33/11 kV substations, transmission and 33 kV lines, transformers, panels and MSEDCL works.",
-    crumb: "Projects", photo: "/photos/stock/proj-head-substation.jpg", updated: "2026-12-24",
+    crumb: "Projects", photo: "/photos/stock/proj-head-substation.jpg", updated: "2026-12-25",
   },
   "/gallery": {
     title: "Electrical Work Photos: Substations & Panels",
@@ -55,7 +55,7 @@ export const PAGES = {
   "/clients": {
     title: "Industrial Electrical Contractor: Our Clients",
     description: "Factories, IT offices, builders and MSEDCL: the clients Marriotz has worked for across Maharashtra, including Nipro, Capgemini and Tata Communications.",
-    crumb: "Clients", photo: "/photos/stock/cli-line-poles-mohali.jpg", updated: "2026-12-24",
+    crumb: "Clients", photo: "/photos/stock/cli-line-poles-mohali.jpg", updated: "2026-12-25",
   },
   "/contact": {
     title: "Contact Us: Get an Electrical Work Quotation",
@@ -81,11 +81,12 @@ export const serviceTitle = (slug: string) => { const p = SERVICE_PAGES.find((x)
 
 /** Projects changed together (wording of 23 Dec). When one changes later, give it its own day here. */
 export const PROJECTS_UPDATED = "2026-12-24";
-export const PROJECT_UPDATED: Record<string, string> = {};
+export const PROJECT_UPDATED: Record<string, string> = { "md-india-mundhwa": "2026-12-25", "efc-limited": "2026-12-25" };
 
 /** A project's share photo: the first photo on its page (stock ones are representative, not from the job). None: the page shares the Projects image. */
 const JOB_PHOTO: Record<string, string> = {
   "khed-sez": "/projects/about-18-1.jpg",
+  "md-india-mundhwa": "/photos/efc/office-floor.jpg",
   "tata-communications": "/photos/stock/proj-ht-insulators.jpg",
   "evio-cummins-nipro": "/photos/stock/proj-orange-insulators.jpg",
   "walchandnagar": "/photos/stock/proj-power-yard.jpg",

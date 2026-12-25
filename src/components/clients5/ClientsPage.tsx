@@ -3,27 +3,32 @@ import { SHIMMER } from "@/lib/shimmer";
 import { photoAlt } from "@/lib/seo/alt";
 import Link from "@/components/ui/Link";
 import { Contact } from "@/components/home3/Contact";
-import { CLIENTS_HEAD, LOGOS } from "@/content/m/clients-list";
+import { CLIENTS_HEAD, LOGOS, ROW_LOGOS } from "@/content/m/clients-list";
 import { TESTIMONIALS } from "@/content/m/testimonials";
 import { photos } from "@/content/photos";
 import { ClientList } from "./ClientList";
+import { LogoRows } from "./LogoRows";
 import { CONTRACTORS, SECTOR_ROWS } from "./list";
 import { ClientsScroll } from "./ClientsScroll";
 import s from "./ClientsPage.module.css";
 
-// /clients (24 Dec 2026). Site photo with the title and every logo on the first screen; six major clients pass a
+// /clients (24 Dec 2026). Site photo with the title and moving rows of logos on the first screen; eight major clients pass a
 // heading that stays; every client by sector, lighting up as the list goes by; what clients say; contact.
-// Facts are from projects.ts. Every photo is the client's own, 500 px, so no card is wider than about 420 px on a laptop.
-const MAJOR = [
+// Facts are from projects.ts. The photos are the client's own, 500 px, so no card is wider than about 420 px on a laptop.
+// `now`: a job under way, tagged so. Keep an even number of cards, so the last row is full.
+const MAJOR: { logo: string; name: string; facts: string[]; work: string; place: string; photo: string; href: string; now?: boolean }[] = [
   { logo: "khed-city", name: "Khed SEZ", facts: ["33/11 kV", "20 MVA"], work: "Two substations and a 33 kV overhead line", place: "Rajgurunagar, Pune", photo: "/projects/Khed-3.jpg", href: "/projects/khed-sez" },
+  { logo: "efc", name: "EFC, MD India Network", facts: ["Office electrification"], work: "Distribution, lighting, power points, wiring, switchgear and earthing", place: "Ahura, Mundhwa, Pune", photo: "/photos/efc/office-floor.jpg", href: "/projects/md-india-mundhwa", now: true },
   { logo: "iljin-india", name: "Iljin Global India", facts: ["132 kV", "16 MVA"], work: "Supply upgraded from 22 kV", place: "Kesurdi MIDC, Satara", photo: "/projects/Iljin-3.jpg", href: "/projects/iljin-kesurdi" },
   { logo: "tata-communications", name: "Tata Communications", facts: ["22 & 11 kV", "2.5 + 2 MVA"], work: "External and internal electrification", place: "Pune", photo: "/projects/tata-2.jpg", href: "/projects/tata-communications" },
   { logo: "nipro", name: "Nipro India", facts: ["132 kV"], work: "Transmission line and substation bay", place: "Shirwal, Satara", photo: "/projects/Nipro-2.jpg", href: "/projects/nipro-shirwal" },
   { logo: "mahavitaran", name: "MSEDCL (Mahavitaran)", facts: ["33 kV", "8 projects"], work: "Lines, substations and cabling", place: "Pune, Palghar, Thane and Ratnagiri", photo: "/projects/MSEDCL-Rastapeth-1.jpg", href: "/projects?sector=Utility" },
   { logo: "capgemini", name: "Capgemini India", facts: ["HT & LT"], work: "Cabling, panels and lighting", place: "Hinjewadi, Pune", photo: "/projects/Cap-1.jpg", href: "/projects/capgemini-hinjewadi" },
+  { logo: "dct-global", name: "DC&T Global", facts: ["11 kV", "2000 kVA"], work: "Power supply and electrical work for a data centre", place: "Maharashtra", photo: "/projects/dc-2.jpg", href: "/projects/dct-global", now: true },
 ];
 const QUOTES = ["Zurich Infra Structures Pvt. Ltd.", "Ajutech Pvt. Ltd.", "Bramha Multicon Pvt. Ltd.", "Stani Enterprises", "Sai Electricals", "YM Motors Pvt. Ltd."].map((n) => TESTIMONIALS.find((t) => t.client === n)!);
-const logo = (file: string) => LOGOS.find((l) => l.file === file)!;
+const DCT = { name: "DC&T Global", file: "dct-global", width: 144, height: 44 }; // in the rows of logos its parent, Belding, stands for it
+const logo = (file: string) => LOGOS.find((l) => l.file === file) ?? DCT;
 
 export function ClientsPage() {
   return (
@@ -38,23 +43,13 @@ export function ClientsPage() {
         </div>
       </section>
 
-      <section className={s.logos} aria-label="Client logos">
-        <ul className="wrap">
-          {LOGOS.map((l) => (
-            <li key={l.file}>
-              <Link href={l.file === "mahavitaran" ? "/projects?sector=Utility" : `/projects/${l.projects[0]}`} prefetch={false}>
-                <Image src={`/clients/${l.file}.webp`} alt={l.name} width={l.width} height={l.height} loading="eager" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <LogoRows logos={ROW_LOGOS} />
 
       <section className={s.major} aria-labelledby="major-title">
         <div className={`wrap ${s.split}`} data-major>
           <div className={s.side}>
             <h2 id="major-title">Work for our major clients</h2>
-            <p>Six of the companies we have worked for, from load sanction and approvals to testing and commissioning.</p>
+            <p>Eight of the companies we work for, from load sanction and approvals to testing and commissioning.</p>
             <a className={s.jump} href="#all-clients">See clients by sector</a>
           </div>
           <ul className={s.cards}>
@@ -67,6 +62,7 @@ export function ClientsPage() {
                       <span className={s.shade} data-shade><span className={s.lift} data-lift>
                         <Image data-drift="" src={c.photo} alt={photoAlt(c.name, c.photo)} fill placeholder={SHIMMER} sizes="(max-width: 599px) 100vw, (max-width: 899px) 50vw, 420px" />
                       </span></span>
+                      {c.now ? <span className={s.now}>Ongoing</span> : null}
                       <span className={s.mark}><Image src={`/clients/${l.file}.webp`} alt={`${l.name} logo`} width={l.width} height={l.height} /></span>
                     </span>
                     <b>{c.name}</b>

@@ -8,7 +8,7 @@ import s from "./ProjectsPage.module.css";
 // /projects: every project named on marriotz.com, to browse by sector, kind of work, district and status.
 // Head (title, one line, three stock photos), then the browser: a photo grid first, the district
 // map one click away (the same explorer as Home), then the contact band. The one movement: after each filter
-// change the matching cards settle in. Without JS: all 40 cards.
+// change the matching cards settle in. Without JS: every card.
 const PHOTOS = [
   { src: "/photos/stock/proj-head-substation.jpg", alt: "Outdoor substation with steel structures, insulators and overhead wires", w: 1200 },
   { src: "/photos/stock/proj-head-crew.jpg", alt: "Three men in helmets working on a power line from lift buckets", w: 1200 },

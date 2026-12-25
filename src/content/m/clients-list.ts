@@ -1,4 +1,4 @@
-// Clients page (v3, 19 Dec 2026). Built from marriotz.com only: the 17 logos (src/content/clients.ts), the 40
+// Clients page (v3, 19 Dec 2026). Built from marriotz.com: the 17 logos (src/content/clients.ts), the
 // projects (projects.ts, client and main contractor as the old site names them) and the six testimonials.
 // Each logo links to the projects done for or through that firm; the mapping is ours, from the project texts.
 // The unnamed logo stays out until the client names it. Permission to show every logo: client to confirm.
@@ -26,7 +26,22 @@ const WORK: Record<string, { role: string; projects: string[] }> = {
   "madhu-electricals": { role: "Main contractor", projects: ["tech-mahindra", "dy-power-chakan"] },
 };
 
-export const LOGOS: Logo[] = clients.filter((c) => c.name && WORK[c.file]).map((c) => ({ ...c, ...WORK[c.file] }));
+// Added by the founder on 25 Dec 2026, logos from each company's own site. Belding is the parent of DC&T Global (its logo
+// says so), so it links to that project. TCC Concept has no project named yet: its logo is not a link.
+const ADDED: Logo[] = [
+  { name: "EFC", file: "efc", width: 150, height: 33, role: "Client", projects: ["md-india-mundhwa", "efc-limited"] },
+  { name: "Belding India", file: "belding", width: 150, height: 40, role: "Parent company of DC&T Global", projects: ["dct-global"] },
+  { name: "TCC Concept", file: "tcc-concept", width: 106, height: 61, role: "Client", projects: [] },
+];
+export const LOGOS: Logo[] = [...clients.filter((c) => c.name && WORK[c.file]).map((c) => ({ ...c, ...WORK[c.file] })), ...ADDED];
+
+// The moving rows on the Clients page, in the order they pass; LogoRows.tsx cuts the list into rows. Wide and tall logos alternate.
+const ORDER = ["tata-communications", "nipro", "efc", "mahavitaran", "capgemini", "sharayu-toyota", "iljin-india", "tech-mahindra", "khed-city", "belding",
+  "ahura", "jyoti-structures", "bvg", "flip-spaces", "accurate", "marvel-realtors", "tcc-concept", "madhu-electricals", "orbittal"];
+export const ROW_LOGOS = ORDER.map((file) => {
+  const { name, width, height, projects } = LOGOS.find((l) => l.file === file)!;
+  return { name, file, width, height, href: file === "mahavitaran" ? "/projects?sector=Utility" : projects[0] && `/projects/${projects[0]}` };
+});
 
 // The directory: every client named on the project list, grouped by sector. MSEDCL's divisions are one client.
 const ownerOf = (p: Project) => (/MSEDCL/.test(p.client) ? "MSEDCL (Mahavitaran)" : p.client.replace(/ for MSEDCL$/, ""));

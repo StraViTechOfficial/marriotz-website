@@ -8,14 +8,25 @@
 .words p { max-width: 34rem; margin-top: 1rem; font-size: 1.0625rem; line-height: 1.55; color: rgb(255 255 255 / 0.88); }
 
 .logos { background: var(--white); }
-.logos ul { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); list-style: none; }
-.logos li { border-left: 1px solid var(--line); }
-.logos li:nth-child(8n + 1) { border-left: 0; }
-.logos li:nth-child(n + 9) { border-top: 1px solid var(--line); }
-.logos a { display: grid; place-items: center; height: 6.2rem; padding: 0.75rem 1.1rem; transition: background 0.2s; }
-.logos a:hover { background: var(--wash); }
-.logos a:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
-.logos img { width: auto; height: auto; max-width: 100%; max-height: 3.4rem; }
+/* Moving rows of logos (LogoRows.tsx). A row's list is exactly as wide as the window, so every client is always in view. */
+.logos { --time: 46s; background: var(--white); border-bottom: 1px solid var(--line); }
+.logos > [data-set="middle"], .logos > [data-set="narrow"] { display: none; }
+.row { overflow: clip; mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent); }
+.row + .row { border-top: 1px solid var(--line); }
+.track { display: flex; width: 200%; animation: logos var(--time) linear infinite; }
+.row[data-row-to="right"] .track { animation-direction: reverse; }
+.row ul { display: flex; flex: 0 0 50%; min-width: 0; list-style: none; }
+.row li { flex: 1 1 0; min-width: 0; border-left: 1px solid var(--line); }
+.row :is(a, span) { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; height: 6.2rem; padding: 0.75rem clamp(0.5rem, 0.95vw, 1.5rem); transition: background 0.2s; }
+.row a:hover { background: var(--wash); }
+.row a:focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.row img { width: auto; height: auto; max-width: 100%; max-height: 3.4rem; }
+@media (hover: hover) { .logos:hover .track { animation-play-state: paused; } }
+.row:has(:focus-visible) .track { animation: none; }
+@keyframes logos { to { transform: translateX(-50%); } }
+@media (max-width: 1150px) { .logos { --time: 38s; } .logos > [data-set="wide"] { display: none; } .logos > [data-set="middle"] { display: block; } .row :is(a, span) { height: 5rem; } .row img { max-height: 2.9rem; } }
+@media (max-width: 699px) { .logos { --time: 26s; } .logos > [data-set="middle"] { display: none; } .logos > [data-set="narrow"] { display: block; } .row :is(a, span) { height: 4rem; padding: 0.5rem; } .row img { max-height: 2.4rem; } }
+@media (prefers-reduced-motion: reduce) { .track { animation: none; } }
 
 /* 2. Major clients */
 .major { background: var(--paper) var(--grain); padding-block: clamp(4rem, 9vw, 7.5rem) clamp(4.5rem, 10vw, 8.5rem); }
@@ -32,6 +43,8 @@
 .lift img { inset: -6% 0 !important; height: 112% !important; object-fit: cover; }
 .mark { position: absolute; left: 0; bottom: 0; display: grid; place-items: center; min-width: 9rem; height: 4rem; padding: 0.6rem 1.25rem; background: var(--white); }
 .mark img { width: auto; height: auto; max-width: 8.5rem; max-height: 2.8rem; }
+/* A job under way: tagged as on the Projects page */
+.now { position: absolute; top: 0.8rem; left: 0.8rem; padding: 0.3rem 0.65rem; background: var(--brand); color: var(--ink); font-size: 0.8rem; font-weight: 650; line-height: 1.2; }
 .cards b { font-size: clamp(1.5rem, 2.1vw, 1.9rem); font-stretch: var(--display-stretch); font-weight: 600; line-height: 1.1; }
 .work { margin-top: 0.4rem; font-size: 1.0625rem; line-height: 1.45; }
 .place { margin-top: 0.3rem; font-size: 0.9375rem; color: var(--muted); }
@@ -82,7 +95,6 @@
 .said b { color: var(--ink); font-weight: 650; }
 .said a { margin-top: 0.35rem; font-weight: 600; color: var(--ink); text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
 
-@media (max-width: 1150px) { .logos ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } .logos li:nth-child(4n + 1) { border-left: 0; } .logos li:nth-child(n + 5) { border-top: 1px solid var(--line); } .logos a { height: 5.5rem; } }
 @media (max-width: 899px) {
   .head { min-height: max(26rem, 68svh); }
   .photo::after { background: linear-gradient(180deg, rgb(12 13 14 / 0.1), rgb(12 13 14 / 0.35) 35%, rgb(12 13 14 / 0.92) 82%); }
@@ -93,7 +105,7 @@
   .side { position: static; }
   .all, .said { padding-block: 3.5rem; }
   .view { display: none; }
-  .sector a { grid-template-columns: 4.5rem auto minmax(0, 1fr); gap: 0.1rem 1rem; align-content: center; padding: 0.8rem 0; }
+  .sector a { grid-template-columns: 4.5rem fit-content(50%) minmax(min-content, 1fr); gap: 0.1rem 1rem; align-content: center; padding: 0.8rem 0; }
   .sector a > :not(.thumb) { grid-column: 2 / -1; }
   .sector a > .rate { grid-column: 2; }
   .sector a > .brand { grid-area: 4 / 2 / auto / -1; justify-self: start; width: 7rem; margin-top: 0.5rem; }
@@ -112,11 +124,9 @@
   .side h2, .said h2 { font-size: clamp(2.35rem, 11vw, 3.6rem); }
 }
 @media (max-width: 599px) {
-  .logos ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .logos li:nth-child(odd) { border-left: 0; } .logos li:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .cards { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
   .cards b { font-size: 1.75rem; }
-  .facts { font-size: 2.4rem; }
+  .facts { font-size: min(2.4rem, 8.6vw); } /* the longest pair of figures fits its card, so all cards are one width */
   .said ul { grid-template-columns: minmax(0, 1fr); }
   .said li:nth-child(-n + 2) { grid-column: auto; }
   .through ul { grid-template-columns: minmax(0, 1fr); }

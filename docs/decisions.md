@@ -223,3 +223,20 @@ Changes he will notice: stretch is one screen (section 200svh); dwell 4 s (was 5
 - Quality & Safety, laptops: the tabs are drawn from the first paint (they used to fold after the script loaded and moved the page).
 - **Home film replaced (founder, same night):** his own film (bare land, survey, approved drawing, the substation built and lit, the MEEP logo; 25.5 s, loops). Files `public/video/film*.mp4` (wide 3.2 MB AV1 / 5.2 MB H.264; phone 960 px, 1.3 / 1.8 MB) and `film-still*`; the still is the film's first frame, so film and still match. Not rotated or trimmed. The first film's files (`hero*.mp4`, `still*`) stay in the folder, unused. Told him: the film carries an AI-generator mark bottom right, its own captions and logo card sit under the headline, and the still is bare land.
 
+
+## 25 Dec 2026: three client logos and the MD India project (founder)
+- EFC, Belding and TCC Concept logos added to the Clients page, taken from efclimited.in, belding.ltd and tccltd.in. Not added to Home's logo strip (he asked for the Clients page). List: `ADDED` in `src/content/m/clients-list.ts`.
+- Belding links to the DC&T Global project: DC&T's own logo says "A Belding India Company". TCC Concept has no project named, so its logo is not a link and it is not in the list by sector.
+- New ongoing project `/projects/md-india-mundhwa` (41st), words from his note only. Client EFC (I) Limited; the older EFC project now uses the same full name, so EFC is one client with two projects.
+- Its photos are the four EFC interiors he sent (`public/photos/efc/`) and one stock photo of breakers and wiring. All carry "Representative photo": they show finished offices and the job is under way.
+- efclimited.in lists Whitehills as its own interiors company, so our White Hills logo is probably the right one. Client to confirm.
+
+## 25 Dec 2026, evening: new Home film, moving client logos (founder)
+- **Home film replaced again:** his new film (digging, survey, approved drawing, the substation built and lit, the MEEP logo; 117 MB, 32.8 s, with sound). Served as `public/video/film3*`, made by `tools/film-encode.mjs`, no sound. `film*` and `hero*` stay in the folder, unused.
+- The only change to the picture: it ended by fading into the *older* opening shot, a jump at every loop; the fade is remade into its own first shot.
+- **Laptops: headline and film logo stay as he made them.** A version with the logo smaller and further right, for a wider gap, was built and he had it reverted. Do not bring it back.
+- **Tall screens** (his phone shows the "desktop site", 980 px wide, where the logo was cut and ran into the headline): from 900 px up and taller than wide, the film stands above the words with the whole logo, and the type is larger. Test: `tools/hero-gap-test.cjs`.
+- **Clients page logos:** rows moving in opposite directions, and **all 19 clients on the screen at every moment**, no waiting: each row's list is exactly one window wide. 2 rows on laptops, 3 on tablets, 5 on phones (`clients5/LogoRows.tsx`, order in `clients-list.ts`). A first version with a longer strip was rejected. Test: `tools/logo-rows-test.cjs`.
+- Home's "Trusted by" strip: its logos loaded only as they slid in, so on a phone it passed blank. They now load with the page.
+- **Clients page, major clients:** eight equal cards in four rows. MD India (EFC) is second, tagged "Ongoing"; DC&T Global, also under way, was added to fill the new row. A large card across both columns was rejected by the founder: keep the cards one size.
+- His answers: TCC Concept's job, skip (logo stays without a link); MD India is a separate project; its missing site photos and load are no issue.
